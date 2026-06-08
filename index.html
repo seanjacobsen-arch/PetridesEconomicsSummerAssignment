@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Foundations — A Personal Finance Summer Series</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0b4ba0; --navy-dark: #1A2744; --red: #7A0000;
+      --cream: #F5F2EC; --white: #fff; --muted: #555; --border: #D8D4CC;
+      --green: #1B5E1B; --green-bg: #EFF7EF; --red-bg: #FDF0F0; --amber: #FFF3CD;
+    }
+    body { font-family: 'Source Sans 3', sans-serif; background: var(--cream); color: #1A1A1A; line-height: 1.6; font-size: 16px; }
+
+    /* NAV */
+    .navbar { background: var(--navy-dark); color: white; padding: 0.75rem 1.5rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+    .navbar-brand { font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+    .navbar-sub { font-size: 0.72rem; opacity: 0.65; margin-top: 0.1rem; letter-spacing: 0.03em; }
+    .navbar-student { font-size: 0.85rem; text-align: right; display: none; }
+    .navbar-student-label { font-size: 0.65rem; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.08em; }
+    .navbar-student-name { font-weight: 700; }
+
+    /* HERO */
+    .hero { background: linear-gradient(140deg, var(--navy-dark) 0%, #1a5bc4 100%); color: white; padding: 4.5rem 1.5rem 3.5rem; text-align: center; }
+    .hero-eyebrow { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.18em; opacity: 0.7; margin-bottom: 1.1rem; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.1; margin-bottom: 1rem; }
+    .hero-subtitle { font-size: 1.1rem; opacity: 0.85; max-width: 580px; margin: 0 auto 2.25rem; font-weight: 300; line-height: 1.7; }
+    .hero-badges { display: flex; justify-content: center; gap: 0.65rem; flex-wrap: wrap; }
+    .hero-badge { background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.25); border-radius: 20px; padding: 0.3rem 0.9rem; font-size: 0.78rem; letter-spacing: 0.04em; }
+
+    /* LAYOUT */
+    .container { max-width: 860px; margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 2.75rem 0; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 1.65rem; color: var(--navy-dark); margin-bottom: 0.35rem; }
+    .section-sub { color: var(--muted); margin-bottom: 1.75rem; font-size: 0.93rem; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* HOW IT WORKS */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 1rem; }
+    .step-card { background: white; border-radius: 8px; padding: 1.5rem 1.25rem; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.04); text-align: center; }
+    .step-num { width: 42px; height: 42px; background: var(--navy); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; margin: 0 auto 1rem; }
+    .step-title { font-weight: 700; color: var(--navy-dark); margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .step-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.55; }
+
+    /* PROGRESS */
+    .progress-box { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; margin: 2rem 0; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .progress-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.87rem; font-weight: 600; color: var(--navy-dark); margin-bottom: 0.65rem; }
+    .progress-track { background: #E5E5E5; border-radius: 4px; height: 9px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--navy) 0%, #3B82D4 100%); border-radius: 4px; transition: width 0.6s ease; }
+    .progress-note { font-size: 0.78rem; color: var(--muted); margin-top: 0.55rem; }
+
+    /* PASSPORT CALLOUT */
+    .passport-callout { background: var(--navy-dark); color: white; border-radius: 10px; padding: 2rem 2rem 2rem 1.75rem; display: flex; gap: 1.5rem; align-items: flex-start; margin-bottom: 2.5rem; }
+    .passport-icon { font-size: 2.75rem; flex-shrink: 0; line-height: 1; margin-top: 0.1rem; }
+    .passport-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .passport-desc { font-size: 0.9rem; opacity: 0.85; line-height: 1.65; }
+    .passport-saved-notice { margin-top: 1rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 0.7rem 1rem; font-size: 0.84rem; display: none; }
+
+    /* TIERS */
+    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
+    .tier-card { background: white; border-radius: 8px; border: 1px solid var(--border); padding: 1.3rem; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .tier-label { font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; margin-bottom: 0.35rem; }
+    .tier-name { font-weight: 700; font-size: 1.08rem; color: var(--navy-dark); margin-bottom: 0.5rem; }
+    .tier-detail { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+    .t1 .tier-label { color: var(--red); }
+    .t2 .tier-label { color: #8B6914; }
+    .t3 .tier-label { color: var(--green); }
+    .t1 { border-top: 3px solid var(--red); }
+    .t2 { border-top: 3px solid #C49A1A; }
+    .t3 { border-top: 3px solid var(--green); }
+
+    /* LESSONS */
+    .lessons-list { display: flex; flex-direction: column; gap: 0.8rem; }
+    .lesson-card { background: white; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; align-items: stretch; overflow: hidden; text-decoration: none; color: inherit; transition: box-shadow 0.2s, transform 0.15s; }
+    .lesson-card:hover { box-shadow: 0 5px 18px rgba(11,75,160,0.13); transform: translateY(-1px); }
+    .lesson-num { background: var(--navy); color: white; font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700; min-width: 72px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .lesson-body { padding: 1rem 1.25rem; flex: 1; }
+    .lesson-meta { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.3rem; flex-wrap: wrap; }
+    .arc-badge { font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 10px; }
+    .arc-plan   { background: #E8F0FB; color: var(--navy); }
+    .arc-earn   { background: #EFF7EF; color: var(--green); }
+    .arc-store  { background: #E3F2F9; color: #1565A0; }
+    .arc-borrow { background: var(--amber); color: #7A5000; }
+    .arc-grow   { background: #E6F4E6; color: #2E7D32; }
+    .arc-protect{ background: var(--red-bg); color: var(--red); }
+    .arc-ahead  { background: #F3E8FC; color: #6A1B9A; }
+    .time-tag { font-size: 0.7rem; color: var(--muted); border: 1px solid var(--border); padding: 0.15rem 0.5rem; border-radius: 10px; }
+    .lesson-title { font-weight: 700; font-size: 1.05rem; color: var(--navy-dark); margin-bottom: 0.18rem; }
+    .lesson-desc { font-size: 0.83rem; color: var(--muted); }
+    .lesson-status-col { padding: 0 1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; min-width: 110px; }
+    .status-pill { font-size: 0.7rem; font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 12px; text-align: center; white-space: nowrap; }
+    .s-not-started { background: #F0F0F0; color: #888; }
+    .s-complete { background: var(--green-bg); color: var(--green); }
+    .s-start { background: #E8F0FB; color: var(--navy); }
+
+    /* SUBMISSION */
+    .sub-box { background: white; border-radius: 10px; border: 1px solid var(--border); padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .sub-list { list-style: none; counter-reset: sc; margin-top: 0.75rem; }
+    .sub-list li { counter-increment: sc; display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .sub-list li:last-child { border-bottom: none; }
+    .sub-list li::before { content: counter(sc); background: var(--navy); color: white; border-radius: 50%; width: 23px; height: 23px; font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.1rem; }
+
+    /* FOOTER */
+    footer { background: var(--navy-dark); color: rgba(255,255,255,0.65); padding: 2.25rem 1.5rem; text-align: center; font-size: 0.82rem; margin-top: 1rem; }
+    footer strong { color: white; }
+
+    @media (max-width: 580px) {
+      .lesson-num { min-width: 52px; font-size: 1.4rem; }
+      .lesson-status-col { min-width: 80px; padding: 0 0.6rem; }
+      .passport-callout { flex-direction: column; gap: 0.85rem; }
+      .hero { padding: 3rem 1rem 2.5rem; }
+      .steps { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 400px) {
+      .steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div>
+    <div class="navbar-brand">Financial Foundations</div>
+    <div class="navbar-sub">AP Comparative Government · Personal Finance · Summer 2026</div>
+  </div>
+  <div class="navbar-student" id="nav-student">
+    <div class="navbar-student-label">Student</div>
+    <div class="navbar-student-name" id="nav-name"></div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">Summer 2026 Assignment</div>
+  <h1 class="hero-title">Financial Foundations</h1>
+  <p class="hero-subtitle">Ten lessons. One character. The money skills that actually matter before college.</p>
+  <div class="hero-badges">
+    <span class="hero-badge">📚 AP Comparative Government</span>
+    <span class="hero-badge">💰 Economics Credit</span>
+    <span class="hero-badge">☀️ Summer 2026</span>
+    <span class="hero-badge">⏱ ~1 hour per lesson</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <section>
+    <h2 class="section-title">How This Works</h2>
+    <p class="section-sub">Do it at your own pace. One lesson at a time. You don't have to sit through it all at once.</p>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-title">Create a Google Doc</div>
+        <div class="step-desc">Title it <em>Financial Foundations — [Your Name]</em>. This is where all your work lives.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-title">Start with Lesson 1</div>
+        <div class="step-desc">Lesson 1 creates your character and generates your Character Passport. Copy it into your Doc.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-title">Bring Your Passport</div>
+        <div class="step-desc">Each lesson asks for your character info at the start. Paste it in — your choices carry forward.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-title">Export & Submit</div>
+        <div class="step-desc">Copy each lesson's export into your Doc. Submit the full Doc at the end of August.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section>
+    <div class="progress-box">
+      <div class="progress-row">
+        <span>Your Progress</span>
+        <span id="progress-text">0 of 10 lessons complete</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+      <div class="progress-note" id="progress-note">Begin with Lesson 1 — that's where you create your character and get your Passport.</div>
+    </div>
+
+    <div class="passport-callout">
+      <div class="passport-icon">🪪</div>
+      <div>
+        <div class="passport-title">Your Character Passport</div>
+        <div class="passport-desc">
+          In Lesson 1, you'll build a character: give them a name, choose their situation, and lock in their starting finances. That character travels with you through all 10 lessons — the decisions you make in summer ripple into fall. The Passport is a short text block you paste into each lesson so your progress carries across sessions, days, and devices. <strong style="color:white">Always save it to your Google Doc. If you close the browser without saving, you'll start fresh.</strong>
+        </div>
+        <div class="passport-saved-notice" id="passport-notice">
+          ✅ <strong>Passport detected on this device:</strong> <span id="passport-name"></span>. Your completion status is being tracked here. Still copy your exports to Google Doc as backup.
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Your Character's Starting Point</h2>
+    <p class="section-sub" style="margin-bottom:1.25rem">In Lesson 1 you'll choose one of three economic situations. Pick the one that feels real to you — or the one you're most curious to explore. All three tiers face genuine tradeoffs. The lessons are designed so there's no easy path.</p>
+    <div class="tiers">
+      <div class="tier-card t1">
+        <div class="tier-label">Tier 1</div>
+        <div class="tier-name">Tight</div>
+        <div class="tier-detail">One working parent or guardian. $175/week summer job. $300 in savings. No family financial cushion. Every decision matters.</div>
+      </div>
+      <div class="tier-card t2">
+        <div class="tier-label">Tier 2</div>
+        <div class="tier-name">Managing</div>
+        <div class="tier-detail">Two-income household. $275/week. $800 in savings. Occasional family help — but nothing guaranteed.</div>
+      </div>
+      <div class="tier-card t3">
+        <div class="tier-label">Tier 3</div>
+        <div class="tier-name">Comfortable</div>
+        <div class="tier-detail">Stable household. $375/week. $1,500 in savings. Some parental support available. Still hits hard in Lessons 5 through 10.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section>
+    <h2 class="section-title">The Ten Lessons</h2>
+    <p class="section-sub">Complete them in order. Each one builds on the last.</p>
+    <div class="lessons-list" id="lessons-list"></div>
+  </section>
+
+  <hr class="divider">
+
+  <section>
+    <h2 class="section-title">How to Submit</h2>
+    <p class="section-sub">Your Google Doc is your only deliverable.</p>
+    <div class="sub-box">
+      <ul class="sub-list">
+        <li>Title your Google Doc: <strong>Financial Foundations — [First and Last Name]</strong></li>
+        <li>Paste your Character Passport at the very top of the Doc after completing Lesson 1. Keep it updated.</li>
+        <li>After each lesson, add a heading (e.g., <em>Lesson 3 — Banking & Your Safety Net</em>) and paste the full export text below it.</li>
+        <li>When all 10 lessons are done, share the Doc with your teacher and submit through Google Classroom.</li>
+        <li>Due: <strong>First week of September 2026.</strong> Check Google Classroom for the exact date.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <strong>Financial Foundations</strong> · AP Comparative Government · Summer 2026 Economics Credit<br>
+  <span style="display:block;margin-top:0.4rem;opacity:0.5;font-size:0.75rem">The Michael J. Petrides School · Staten Island, New York</span>
+</footer>
+
+<script>
+  const LESSONS = [
+    { n:1,  title:"Budgeting & Cash Flow",           desc:"Your summer starts now. Plan where every dollar goes before it disappears.",                    arc:"plan",    arcLabel:"Plan",       file:"lesson-01.html" },
+    { n:2,  title:"Your First Paycheck",              desc:"First payday from the summer job. Gross vs. net — and why the numbers never match.",            arc:"earn",    arcLabel:"Earn",       file:"lesson-02.html" },
+    { n:3,  title:"Careers & Earning Potential",      desc:"Looking past this summer. Salary vs. hourly, benefits, negotiation, gig work.",                 arc:"earn",    arcLabel:"Earn",       file:"lesson-03.html" },
+    { n:4,  title:"Banking & Your Safety Net",        desc:"Where the money lives. Accounts, fees, overdraft traps, and the emergency fund.",               arc:"store",   arcLabel:"Store",      file:"lesson-04.html" },
+    { n:5,  title:"Credit: Scores & Cards",           desc:"The first card offers show up. What builds a score — and how interest traps you.",              arc:"borrow",  arcLabel:"Borrow",     file:"lesson-05.html" },
+    { n:6,  title:"Debt: Good, Bad & Student Loans",  desc:"Fall arrives. FAFSA, real loan numbers, and what repayment actually looks like.",               arc:"borrow",  arcLabel:"Borrow",     file:"lesson-06.html" },
+    { n:7,  title:"Inflation & Investing",            desc:"Why keeping cash is losing money — and what to do about it.",                                    arc:"grow",    arcLabel:"Grow",       file:"lesson-07.html" },
+    { n:8,  title:"Insurance",                        desc:"Health, auto, renters. Premiums, deductibles, and why you pay for what you hope not to use.",   arc:"protect", arcLabel:"Protect",    file:"lesson-08.html" },
+    { n:9,  title:"The True Cost of a Car",           desc:"Sticker price is just the beginning. Depreciation, insurance, loans — the full number.",        arc:"ahead",   arcLabel:"Look Ahead", file:"lesson-09.html" },
+    { n:10, title:"Renting vs. Buying",               desc:"Post-college housing: leases, deposits, mortgages, and the real math behind the decision.",      arc:"ahead",   arcLabel:"Look Ahead", file:"lesson-10.html" },
+  ];
+
+  function lsKey(n) { return `fs_lesson_${String(n).padStart(2,'0')}_complete`; }
+  function isComplete(n) { try { return localStorage.getItem(lsKey(n)) === 'true'; } catch(e) { return false; } }
+  function storedName() { try { return localStorage.getItem('fs_student_name') || ''; } catch(e) { return ''; } }
+  function storedPassport() { try { return localStorage.getItem('fs_passport') || ''; } catch(e) { return ''; } }
+
+  function render() {
+    const list = document.getElementById('lessons-list');
+    let done = 0;
+
+    LESSONS.forEach(l => {
+      const complete = isComplete(l.n);
+      if (complete) done++;
+
+      let pillHTML;
+      if (complete) pillHTML = `<div class="status-pill s-complete">✓ Complete</div>`;
+      else if (l.n === 1) pillHTML = `<div class="status-pill s-start">Start Here →</div>`;
+      else pillHTML = `<div class="status-pill s-not-started">Not Started</div>`;
+
+      const a = document.createElement('a');
+      a.href = l.file;
+      a.className = 'lesson-card';
+      a.innerHTML = `
+        <div class="lesson-num">${String(l.n).padStart(2,'0')}</div>
+        <div class="lesson-body">
+          <div class="lesson-meta">
+            <span class="arc-badge arc-${l.arc}">${l.arcLabel}</span>
+            <span class="time-tag">⏱ ~1 hour</span>
+          </div>
+          <div class="lesson-title">${l.title}</div>
+          <div class="lesson-desc">${l.desc}</div>
+        </div>
+        <div class="lesson-status-col">${pillHTML}</div>
+      `;
+      list.appendChild(a);
+    });
+
+    // Progress
+    const pct = (done / 10) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-text').textContent = `${done} of 10 lessons complete`;
+    const noteEl = document.getElementById('progress-note');
+    if (done === 0) noteEl.textContent = 'Begin with Lesson 1 — that\'s where you create your character and get your Passport.';
+    else if (done === 10) noteEl.textContent = '🎉 All done! Copy your final exports to your Google Doc and submit.';
+    else noteEl.textContent = `Keep going — ${10 - done} lesson${10 - done === 1 ? '' : 's'} remaining.`;
+
+    // Student name in nav
+    const name = storedName();
+    if (name) {
+      document.getElementById('nav-student').style.display = 'block';
+      document.getElementById('nav-name').textContent = name;
+    }
+
+    // Passport notice
+    const passport = storedPassport();
+    if (passport && name) {
+      document.getElementById('passport-notice').style.display = 'block';
+      document.getElementById('passport-name').textContent = name;
+    }
+  }
+
+  render();
+</script>
+</body>
+</html>

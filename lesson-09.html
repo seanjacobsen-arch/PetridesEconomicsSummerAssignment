@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 9 — The True Cost of a Car | Financial Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#0b4ba0;--navy-dark:#1A2744;--red:#7A0000;--cream:#F5F2EC;--white:#fff;--muted:#555;--border:#D8D4CC;--green:#1B5E1B;--green-bg:#EFF7EF;--red-bg:#FDF0F0;--amber:#FFF3CD;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:#1A1A1A;line-height:1.6;font-size:16px;}
+#sticky{position:sticky;top:0;z-index:100;background:var(--navy-dark);color:white;padding:.65rem 1.25rem;display:none;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+#sticky.on{display:flex;}.s-brand{font-family:'Playfair Display',serif;font-size:.95rem;}.s-sub{font-size:.68rem;opacity:.6;margin-top:.1rem;}.s-right{font-size:.78rem;text-align:right;}
+.container{max-width:860px;margin:0 auto;padding:1.5rem 1.25rem;}
+.phase-hdr{background:linear-gradient(140deg,var(--navy-dark) 0%,var(--navy) 100%);color:white;padding:2.75rem 1.5rem 2.25rem;text-align:center;}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;opacity:.65;margin-bottom:.6rem;}
+.phase-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.1;margin-bottom:.55rem;}
+.phase-sub{font-size:1rem;opacity:.82;font-weight:300;}
+.psteps{display:flex;margin-bottom:2rem;border-bottom:2px solid var(--border);}
+.pstep{flex:1;text-align:center;padding:.45rem .2rem;font-size:.72rem;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;}
+.pstep.active{border-bottom-color:var(--navy);color:var(--navy);}.pstep.done{border-bottom-color:var(--green);color:var(--green);}
+.card{background:white;border-radius:8px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);padding:1.5rem;margin-bottom:1.25rem;}
+.card-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.6rem;}
+.btn{display:inline-block;padding:.7rem 1.5rem;border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;border:none;min-height:44px;transition:opacity .15s,transform .1s;text-decoration:none;}
+.btn:hover{opacity:.88;transform:translateY(-1px);}.btn:active{transform:translateY(0);}
+.btn-primary{background:var(--navy);color:white;}.btn-secondary{background:white;color:var(--navy);border:2px solid var(--navy);}
+.btn-full{width:100%;text-align:center;display:block;}.btn-sm{padding:.45rem .9rem;font-size:.84rem;}
+.field-label{display:block;font-weight:600;font-size:.87rem;color:var(--navy-dark);margin-bottom:.4rem;}
+.field-input{width:100%;padding:.7rem .9rem;border:2px solid var(--border);border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:1rem;background:white;color:#1A1A1A;min-height:44px;}
+.field-input:focus{outline:none;border-color:var(--navy);}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.85rem;margin:1rem 0;}
+.tier-opt{border:2px solid var(--border);border-radius:8px;padding:1.1rem;cursor:pointer;transition:border-color .15s,background .15s;background:white;text-align:left;width:100%;}
+.tier-opt:hover{border-color:var(--navy);background:#f0f5ff;}.tier-opt.selected{border-color:var(--navy);background:#E8F0FB;}
+.ttag{font-size:.64rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:.25rem;}
+.tname{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:.25rem;}.tdetail{font-size:.78rem;color:var(--muted);line-height:1.45;}
+.t1{border-top:3px solid var(--red);}.t2{border-top:3px solid #C49A1A;}.t3{border-top:3px solid var(--green);}
+.t1 .ttag{color:var(--red);}.t2 .ttag{color:#8B6914;}.t3 .ttag{color:var(--green);}
+.tgl-row{display:flex;gap:.65rem;margin:.65rem 0;flex-wrap:wrap;}
+.tgl{border:2px solid var(--border);border-radius:6px;padding:.55rem 1rem;cursor:pointer;font-size:.88rem;font-weight:600;background:white;color:var(--muted);transition:all .15s;min-height:44px;}
+.tgl:hover{border-color:var(--navy);color:var(--navy);}.tgl.on{border-color:var(--navy);background:var(--navy);color:white;}
+.char-box{background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin:1rem 0;}
+.cb-name{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:.2rem;}
+.cb-tag{font-size:.7rem;opacity:.65;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;}
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;}
+.cb-stat{background:rgba(255,255,255,.08);border-radius:6px;padding:.65rem .85rem;}
+.cb-label{font-size:.62rem;opacity:.6;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem;}.cb-val{font-weight:700;font-size:.9rem;}
+.read-art{background:white;border-radius:10px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);overflow:hidden;margin-bottom:1.25rem;}
+.read-hdr{background:var(--navy);color:white;padding:1.5rem;}
+.read-tag{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7;margin-bottom:.4rem;}
+.read-ttl{font-family:'Playfair Display',serif;font-size:1.5rem;line-height:1.2;}
+.read-body{padding:1.5rem;}
+.read-body p{margin-bottom:1rem;font-size:.93rem;line-height:1.7;color:#2A2A2A;}
+.read-body h3{font-weight:700;font-size:1rem;color:var(--navy-dark);margin:1.4rem 0 .5rem;}
+.pq{background:var(--amber);border-left:4px solid #C49A1A;padding:1rem 1.25rem;margin:1.25rem 0;border-radius:0 6px 6px 0;font-style:italic;font-size:.95rem;color:#5A3C00;line-height:1.65;}
+.depr-bars{margin:1.25rem 0;}
+.db-row{display:flex;align-items:center;gap:.85rem;margin-bottom:.55rem;}
+.db-label{font-size:.8rem;color:var(--muted);min-width:70px;text-align:right;}
+.db-wrap{flex:1;background:#E5E5E5;border-radius:4px;height:30px;position:relative;}
+.db-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:.6rem;font-size:.74rem;font-weight:700;color:white;}
+.db-val{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:.78rem;font-weight:700;color:var(--navy-dark);}
+.tco-table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.84rem;}
+.tco-table th{background:var(--navy-dark);color:white;padding:.6rem .85rem;text-align:left;font-size:.73rem;text-transform:uppercase;letter-spacing:.06em;}
+.tco-table td{padding:.55rem .85rem;border-bottom:1px solid var(--border);}
+.tco-table tr:last-child td{border-bottom:none;font-weight:700;font-size:.9rem;background:var(--red-bg);color:var(--red);}
+.tco-table tr:nth-child(even) td{background:#FAFAFA;}
+.loan-compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0;}
+.lc-col{border-radius:8px;overflow:hidden;border:2px solid var(--border);}
+.lc-hdr{padding:.75rem 1rem;font-weight:700;font-size:.88rem;color:white;}
+.lc-hdr.short{background:var(--green);}.lc-hdr.long{background:var(--red);}
+.lc-body{padding:.85rem 1rem;}
+.lc-row{font-size:.83rem;padding:.3rem 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;}
+.lc-row:last-child{border-bottom:none;font-weight:700;}.lc-row.win{color:var(--green);}.lc-row.lose{color:var(--red);}
+.lease-buy{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.83rem;}
+.lease-buy th{background:#1A2744;color:white;padding:.55rem .75rem;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;}
+.lease-buy td{padding:.5rem .75rem;border-bottom:1px solid var(--border);vertical-align:top;}
+.lease-buy tr:last-child td{border-bottom:none;}
+.lease-buy tr:nth-child(even) td{background:#FAFAFA;}
+.car-card{background:white;border:2px solid var(--border);border-radius:8px;padding:1.1rem;margin:.75rem 0;}
+.cc-type{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:.3rem;}
+.cc-price{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--navy-dark);}
+.cc-detail{font-size:.8rem;color:var(--muted);margin-top:.3rem;line-height:1.5;}
+.loan-box{background:white;border:1px solid var(--border);border-radius:8px;padding:1.1rem;margin:.75rem 0;}
+.lb-title{font-weight:700;font-size:.88rem;color:var(--navy-dark);margin-bottom:.65rem;}
+.lb-row{display:flex;justify-content:space-between;font-size:.84rem;padding:.3rem 0;border-bottom:1px solid var(--border);}
+.lb-row:last-child{border-bottom:none;font-weight:700;}
+.lb-row.win{color:var(--green);}.lb-row.lose{color:var(--red);}
+.addon-list{background:var(--red-bg);border:1px solid #EEB8B8;border-radius:8px;padding:1.1rem;margin:.75rem 0;}
+.al-title{font-weight:700;color:var(--red);font-size:.88rem;margin-bottom:.65rem;}
+.al-row{display:flex;justify-content:space-between;font-size:.84rem;padding:.3rem 0;border-bottom:1px solid #F5D5D5;}
+.al-row:last-child{border-bottom:none;font-weight:700;margin-top:.3rem;padding-top:.4rem;border-top:2px solid #EEB8B8;}
+.maint-box{background:var(--amber);border:1px solid #E5CB6A;border-radius:8px;padding:1.1rem;margin:.75rem 0;}
+.mb2-title{font-weight:700;color:#7A5000;font-size:.88rem;margin-bottom:.6rem;}
+.mb2-row{display:flex;justify-content:space-between;font-size:.84rem;padding:.3rem 0;border-bottom:1px solid #E5CB6A;}
+.mb2-row:last-child{border-bottom:none;font-weight:700;}
+.budget-box{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.1rem;margin:.75rem 0;}
+.bb-title{font-weight:700;color:var(--navy-dark);font-size:.88rem;margin-bottom:.65rem;}
+.bb-row{display:flex;justify-content:space-between;font-size:.85rem;padding:.3rem 0;border-bottom:1px solid #BDD0F5;}
+.bb-row:last-child{border-bottom:none;font-weight:700;color:var(--navy-dark);margin-top:.3rem;padding-top:.4rem;border-top:2px solid #BDD0F5;}
+.yn-box{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.25rem;margin:1.25rem 0;}
+.yn-title{font-weight:700;color:var(--navy-dark);margin-bottom:.75rem;font-size:.95rem;}
+.yn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;}
+.yn-item{background:white;border-radius:6px;padding:.7rem;text-align:center;border:1px solid #BDD0F5;}
+.yn-val{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--navy);}
+.yn-label{font-size:.68rem;color:var(--muted);margin-top:.2rem;}
+.qcard{background:white;border-radius:10px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.qnum{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.4rem;font-weight:600;}
+.qq{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:1rem;line-height:1.45;}
+.qopts{display:flex;flex-direction:column;gap:.5rem;}
+.qopt{padding:.7rem 1rem;border:2px solid var(--border);border-radius:6px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:.9rem;background:white;transition:border-color .15s,background .15s;text-align:left;min-height:44px;line-height:1.4;width:100%;}
+.qopt:hover:not(:disabled){border-color:var(--navy);background:#f0f5ff;}
+.qopt.correct{border-color:var(--green)!important;background:var(--green-bg)!important;color:var(--green);font-weight:700;}
+.qopt.incorrect{border-color:var(--red)!important;background:var(--red-bg)!important;color:var(--red);}
+.qfb{margin-top:.75rem;padding:.75rem 1rem;border-radius:6px;font-size:.87rem;display:none;line-height:1.55;}
+.qfb.show{display:block;}.qfb.ok{background:var(--green-bg);color:var(--green);border:1px solid #A8D5A8;}.qfb.bad{background:var(--red-bg);color:var(--red);border:1px solid #EEB8B8;}
+#dashboard{background:white;border-radius:8px;border:1px solid var(--border);padding:1rem 1.25rem;margin-bottom:1.25rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.drow{display:flex;gap:1rem;flex-wrap:wrap;}
+.ditem{flex:1;min-width:110px;}
+.dlabel{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.3rem;font-weight:600;}
+.dval{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy-dark);}
+.dval.sm{font-family:'Source Sans 3',sans-serif;font-size:.88rem;}
+.btrack{background:#E5E5E5;border-radius:3px;height:6px;margin-top:.3rem;overflow:hidden;}
+.bfill{height:100%;border-radius:3px;transition:width .4s ease,background .4s;}
+.rhdr{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;}
+.rbadge{background:var(--navy);color:white;font-family:'Playfair Display',serif;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;flex-shrink:0;}
+.rmonth{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+.rtitle-el{font-weight:700;font-size:1.1rem;color:var(--navy-dark);}
+.situation{background:#F0F4F8;border-left:4px solid var(--navy);border-radius:0 6px 6px 0;padding:1rem 1.25rem;margin:1rem 0;font-size:.93rem;line-height:1.65;color:#2A2A2A;}
+.ctxbox{background:var(--amber);border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;line-height:1.55;color:#5A3C00;}
+.ctxbox strong{color:#3A2000;}
+.nogood{background:var(--red-bg);border:1px solid #EEB8B8;border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;color:var(--red);}
+.olist{display:flex;flex-direction:column;gap:.65rem;margin:1rem 0;}
+.obtn{border:2px solid var(--border);border-radius:8px;padding:1rem 1.1rem;cursor:pointer;text-align:left;background:white;font-family:'Source Sans 3',sans-serif;transition:border-color .15s,background .15s,opacity .15s;min-height:44px;width:100%;}
+.obtn:not(:disabled):hover{border-color:var(--navy);background:#f0f5ff;}
+.obtn:disabled{opacity:.4;cursor:not-allowed;background:#f8f8f8;}
+.otag{display:inline-block;font-size:.62rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700;padding:.12rem .5rem;border-radius:8px;margin-bottom:.3rem;}
+.tag-balanced{background:#E8F0FB;color:var(--navy);}.tag-disciplined{background:var(--green-bg);color:var(--green);}.tag-risky{background:var(--red-bg);color:var(--red);}
+.tag-savvy{background:#E3F2F9;color:#1565A0;}.tag-social{background:#FCE8F3;color:#9A1B6A;}.tag-neutral{background:#F0F0F0;color:#555;}
+.tag-cautious{background:var(--green-bg);color:var(--green);}.tag-unavailable{background:#F0F0F0;color:#999;}
+.olabel{font-weight:700;font-size:.97rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.odetail{font-size:.82rem;color:var(--muted);line-height:1.45;}
+#consequence-card{display:none;margin-top:1rem;}
+.cbanner{padding:1.1rem 1.25rem;border-radius:8px;margin-bottom:1rem;}
+.cbanner.ok{background:var(--green-bg);border:1px solid #A8D5A8;}.cbanner.warning{background:var(--amber);border:1px solid #E5CB6A;}.cbanner.danger{background:var(--red-bg);border:1px solid #EEB8B8;}
+.ctitle{font-weight:700;font-size:1rem;margin-bottom:.35rem;}
+.cbanner.ok .ctitle{color:var(--green);}.cbanner.warning .ctitle{color:#7A5000;}.cbanner.danger .ctitle{color:var(--red);}
+.ctext{font-size:.88rem;line-height:1.6;}
+#save-panel{display:none;background:white;border:2px dashed var(--border);border-radius:8px;padding:1.25rem;margin:.75rem 0;}
+.stitle{font-weight:700;font-size:.95rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.ssub{font-size:.79rem;color:var(--muted);margin-bottom:.75rem;}
+#save-out{width:100%;height:80px;font-family:monospace;font-size:.76rem;border:1px solid var(--border);border-radius:4px;padding:.5rem;resize:none;color:#2A2A2A;background:#FAFAFA;}
+.sbtns{display:flex;gap:.6rem;margin-top:.6rem;flex-wrap:wrap;}
+.fsc{background:var(--navy-dark);color:white;border-radius:10px;padding:2rem;text-align:center;margin-bottom:1.25rem;}
+.fslabel{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;opacity:.65;margin-bottom:.5rem;}
+.fsnum{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:700;line-height:1;margin-bottom:.4rem;}
+.fsname{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;}
+.fsdesc{font-size:.87rem;opacity:.82;line-height:1.6;max-width:480px;margin:0 auto;}
+.fstats{margin-top:1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;}
+.fstat{background:rgba(255,255,255,.1);border-radius:6px;padding:.75rem;}
+.fstat-label{font-size:.62rem;opacity:.65;text-transform:uppercase;letter-spacing:.08em;}
+.fstat-val{font-weight:700;font-size:.95rem;margin-top:.2rem;}
+.ref-card{background:white;border-radius:8px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem;}
+.ref-q{font-weight:700;color:var(--navy-dark);margin-bottom:.65rem;font-size:.95rem;line-height:1.45;}
+.ref-ta{width:100%;border:2px solid var(--border);border-radius:6px;padding:.75rem;font-family:'Source Sans 3',sans-serif;font-size:.9rem;line-height:1.55;resize:vertical;min-height:80px;}
+.ref-ta:focus{outline:none;border-color:var(--navy);}
+.ref-item{margin-bottom:1.25rem;}.ref-item:last-child{margin-bottom:0;}
+.exp-sec{background:white;border-radius:10px;border:2px solid var(--navy);padding:1.75rem;margin-bottom:1.25rem;}
+.exp-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.3rem;}
+.exp-sub{font-size:.83rem;color:var(--muted);margin-bottom:1rem;line-height:1.5;}
+#export-out{width:100%;height:300px;font-family:monospace;font-size:.74rem;border:1px solid var(--border);border-radius:4px;padding:.75rem;resize:vertical;background:#FAFAFA;color:#2A2A2A;}
+.logitem{padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.84rem;color:#2A2A2A;line-height:1.5;}
+.logitem:last-child{border-bottom:none;}
+.nlcard{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.5rem;text-align:center;margin-bottom:2rem;}
+@media(max-width:580px){.tier-grid,.loan-compare,.fstats{grid-template-columns:1fr;}.cb-grid{grid-template-columns:1fr;}.yn-grid{grid-template-columns:1fr 1fr;}.psteps{font-size:.62rem;}.tco-table,.lease-buy{font-size:.77rem;}}
+</style>
+</head>
+<body>
+<div id="sticky">
+  <div><div class="s-brand">Financial Foundations</div><div class="s-sub">Lesson 9 · The True Cost of a Car</div></div>
+  <div class="s-right"><div id="s-name"></div><div id="s-round" style="opacity:.65;font-size:.72rem;margin-top:.1rem"></div></div>
+</div>
+
+<div id="phase-passport">
+  <div id="pp0">
+    <div class="phase-hdr">
+      <div class="eyebrow">Financial Foundations · Lesson 9 of 10</div>
+      <h1 class="phase-title">The True Cost of a Car</h1>
+      <p class="phase-sub">Sticker price is just the beginning. The real number is 2–3× higher.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep active">Your Name</div><div class="pstep">Character</div><div class="pstep">Confirm</div></div>
+      <div class="card" style="background:#E8F0FB;border-color:#BDD0F5">
+        <div class="card-title" style="color:var(--navy)">🪪 Bring Your Character Passport</div>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65">Get your Passport from your Google Doc. This lesson uses your savings and career path to calculate realistic car ownership numbers.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">What should your teacher call you?</div>
+        <label class="field-label" for="name-input">Your Name</label>
+        <input class="field-input" id="name-input" type="text" placeholder="First Last" autocomplete="name">
+        <div style="margin-top:1.25rem"><button class="btn btn-primary btn-full" id="btn-pp0">Continue →</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="pp1" style="display:none">
+    <div class="phase-hdr">
+      <div class="eyebrow">Lesson 9 · Step 2 of 3</div>
+      <h1 class="phase-title">Enter Your Character Info</h1>
+      <p class="phase-sub">Copy from your Passport.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep active">Character</div><div class="pstep">Confirm</div></div>
+      <div class="card">
+        <label class="field-label" for="inp-cname">Character Name</label>
+        <input class="field-input" id="inp-cname" type="text" placeholder="e.g. Jordan Rivera" autocomplete="off" style="margin-bottom:1rem">
+        <div class="card-title" style="margin-top:.5rem">Economic Tier</div>
+        <div class="tier-grid">
+          <button class="tier-opt t1" id="t-btn-1"><div class="ttag">Tier 1</div><div class="tname">Tight</div><div class="tdetail">$175/week</div></button>
+          <button class="tier-opt t2" id="t-btn-2"><div class="ttag">Tier 2</div><div class="tname">Managing</div><div class="tdetail">$275/week</div></button>
+          <button class="tier-opt t3" id="t-btn-3"><div class="ttag">Tier 3</div><div class="tname">Comfortable</div><div class="tdetail">$375/week</div></button>
+        </div>
+        <label class="field-label" for="inp-savings" style="margin-top:.75rem">Current Savings (from Passport)</label>
+        <input class="field-input" id="inp-savings" type="number" placeholder="e.g. 3500" min="0" max="99999" style="margin-bottom:1rem">
+        <div style="margin-bottom:.75rem">
+          <div class="field-label">Career path from Lesson 3?</div>
+          <div class="tgl-row">
+            <button class="tgl" data-grp="career" data-val="high">College — high-demand</button>
+            <button class="tgl" data-grp="career" data-val="passion">College — passion field</button>
+            <button class="tgl" data-grp="career" data-val="trade">Trade school</button>
+            <button class="tgl" data-grp="career" data-val="work">Working</button>
+          </div>
+        </div>
+        <div>
+          <div class="field-label">Emergency fund established?</div>
+          <div class="tgl-row">
+            <button class="tgl" data-grp="ef" data-val="false">No</button>
+            <button class="tgl" data-grp="ef" data-val="true">Yes</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-pp1" disabled>Continue →</button>
+    </div>
+  </div>
+  <div id="pp2" style="display:none">
+    <div class="phase-hdr">
+      <div class="eyebrow">Lesson 9 · Step 3 of 3</div>
+      <h1 class="phase-title">Character Confirmed</h1>
+      <p class="phase-sub">Here's who you're bringing into Lesson 9.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep done">Character</div><div class="pstep active">Confirm</div></div>
+      <div id="char-confirm-box"></div>
+      <div class="card" style="background:#E8F0FB;border-color:#BDD0F5">
+        <div class="card-title" style="color:var(--navy)">What Lesson 9 covers</div>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65">New vs. used vs. lease, loan term math, dealer add-on traps, down payments, year-one maintenance surprises, the negative equity trap, and a final transportation budget audit — 8 rounds. About 1 hour.</p>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-pp2">Start Reading →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-read" style="display:none">
+  <div class="phase-hdr">
+    <div class="eyebrow">Lesson 9 · Before You Simulate</div>
+    <h1 class="phase-title">The $30,000 Decision That Costs $45,000</h1>
+    <p class="phase-sub">Why the sticker price is the least important number in a car purchase.</p>
+  </div>
+  <div class="container">
+    <div class="read-art">
+      <div class="read-hdr">
+        <div class="read-tag">Personal Finance · Transportation &amp; Major Purchases</div>
+        <div class="read-ttl">Depreciation, TCO, and the Loan That Costs More Than the Car</div>
+      </div>
+      <div class="read-body">
+        <p>A car is not an investment. The moment you drive a new car off the lot, it's worth less than you paid. Transportation is a necessary expense for most people — the goal isn't to eliminate the cost, it's to understand it clearly and make choices that don't quietly drain the budget for years.</p>
+
+        <h3>Depreciation: The Hidden Wealth Transfer</h3>
+        <p>A new $30,000 car loses approximately 20% of its value in the first year — $6,000 — just from being driven off the lot. It continues to lose 10–15% annually after that.</p>
+        <div class="depr-bars">
+          <div class="db-row"><div class="db-label">New (yr 0)</div><div class="db-wrap"><div class="db-fill" style="width:100%;background:var(--navy-dark)">$30,000</div></div></div>
+          <div class="db-row"><div class="db-label">After 1 yr</div><div class="db-wrap"><div class="db-fill" style="width:80%;background:var(--navy)">$24,000</div><div class="db-val" style="color:var(--red)">−$6,000</div></div></div>
+          <div class="db-row"><div class="db-label">After 2 yrs</div><div class="db-wrap"><div class="db-fill" style="width:64%;background:#1565A0">$19,200</div><div class="db-val" style="color:var(--red)">−$10,800</div></div></div>
+          <div class="db-row"><div class="db-label">After 3 yrs</div><div class="db-wrap"><div class="db-fill" style="width:51%;background:#1976C4">$15,360</div></div></div>
+          <div class="db-row"><div class="db-label">After 5 yrs</div><div class="db-wrap"><div class="db-fill" style="width:33%;background:#64B5F6">$9,830</div><div class="db-val" style="color:var(--muted)">CPO/used buy-in</div></div></div>
+        </div>
+        <p>A 5-year-old version of that same car costs about $9,800 — 33 cents on the dollar. Someone else paid the $20,000 in depreciation. Buying used captures the value after the steepest decline. The car performs the same function; the cost is dramatically different.</p>
+
+        <h3>True Monthly Cost: Every Number You Need</h3>
+        <p>The sticker price is one-time. The true cost of a car runs every month. Here's the full picture for a used $14,500 car financed over 5 years:</p>
+        <table class="tco-table">
+          <tr><th>Cost Component</th><th>Monthly</th><th>5-Year Total</th></tr>
+          <tr><td>Loan payment (5yr, 6% APR on $12K)</td><td>$232</td><td>$13,920</td></tr>
+          <tr><td>Auto insurance</td><td>$110</td><td>$6,600</td></tr>
+          <tr><td>Gas (12,000 mi/yr, 28mpg, $3.50/gal)</td><td>$125</td><td>$7,500</td></tr>
+          <tr><td>Maintenance (oil changes, tires, brakes)</td><td>$85</td><td>$5,100</td></tr>
+          <tr><td>Registration &amp; fees</td><td>$22</td><td>$1,320</td></tr>
+          <tr><td><strong>Total true cost</strong></td><td><strong>$574/mo</strong></td><td><strong>$34,440</strong></td></tr>
+        </table>
+        <p>A $14,500 car costs $34,440 over five years — 2.4× the sticker price. Transportation is often the second-largest expense after housing. Most people plan for the loan payment and forget about the other $342/month.</p>
+
+        <div class="pq">"The two most important financial decisions most people make are housing and transportation. Almost everyone thinks about housing carefully. Almost no one thinks about transportation carefully."</div>
+
+        <h3>Loan Term: The Number That Quietly Costs Thousands</h3>
+        <p>Dealers push long loan terms because they lower the monthly payment — which makes you feel like you're getting a deal. You're not.</p>
+        <div class="loan-compare">
+          <div class="lc-col">
+            <div class="lc-hdr short">48 Months at 5.9%</div>
+            <div class="lc-body">
+              <div class="lc-row win"><span>Monthly payment</span><span>$467</span></div>
+              <div class="lc-row win"><span>Total paid</span><span>$22,416</span></div>
+              <div class="lc-row win"><span>Interest paid</span><span>$2,416</span></div>
+              <div class="lc-row win"><span>Loan-to-value after yr 1</span><span>Positive equity ✓</span></div>
+            </div>
+          </div>
+          <div class="lc-col">
+            <div class="lc-hdr long">72 Months at 7.9%</div>
+            <div class="lc-body">
+              <div class="lc-row"><span>Monthly payment</span><span>$352</span></div>
+              <div class="lc-row lose"><span>Total paid</span><span>$25,344</span></div>
+              <div class="lc-row lose"><span>Interest paid</span><span>$5,344</span></div>
+              <div class="lc-row lose"><span>Loan-to-value after yr 1</span><span>Underwater ⚠</span></div>
+            </div>
+          </div>
+        </div>
+        <p>The 72-month loan costs $2,928 more in interest. And the longer term means the car's value depreciates faster than the loan balance shrinks — leaving the borrower "underwater" (owing more than the car is worth). If it's totaled or sold, they still owe money on a car they no longer have.</p>
+
+        <h3>Lease vs. Buy: What the Numbers Actually Show</h3>
+        <table class="lease-buy">
+          <tr><th></th><th>Leasing</th><th>Buying (used)</th></tr>
+          <tr><td>Monthly payment</td><td>Lower ($300–350)</td><td>Higher ($350–450)</td></tr>
+          <tr><td>Equity after 3 years</td><td>$0 — return the car</td><td>$8,000–12,000 asset</td></tr>
+          <tr><td>Flexibility</td><td>New car every 3 years</td><td>Keep, sell, trade anytime</td></tr>
+          <tr><td>Mileage limits</td><td>10–15K miles/yr cap</td><td>No limit</td></tr>
+          <tr><td>Best for</td><td>Business deductions; high-income earners who want new</td><td>Most people — builds equity, no mileage trap</td></tr>
+        </table>
+
+        <div class="yn-box">
+          <div class="yn-title" id="yn-title">Your Character's Car Budget</div>
+          <div class="yn-grid">
+            <div class="yn-item"><div class="yn-val" id="yn-salary">—</div><div class="yn-label">Annual Salary</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-car-budget">—</div><div class="yn-label">10% Car Budget/mo</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-rec-price">—</div><div class="yn-label">Recommended Max Price</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-savings">—</div><div class="yn-label">Available for Down Pmt</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-tco-5yr">—</div><div class="yn-label">Est. 5-yr TCO</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-tco-pct">—</div><div class="yn-label">Transport % of Income</div></div>
+          </div>
+        </div>
+        <p style="font-size:.82rem;color:var(--muted)">Rule of thumb: total monthly transportation costs (loan + insurance + gas + maintenance) should stay below 15–20% of take-home pay. The 10% car budget above is the loan payment only.</p>
+      </div>
+    </div>
+
+    <div style="background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin-bottom:1.25rem">
+      <div style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:.35rem">Check Your Understanding</div>
+      <div style="font-size:.85rem;opacity:.8">Three questions. All correct to proceed.</div>
+    </div>
+
+    <div class="qcard" id="qcard-0">
+      <div class="qnum">Question 1 of 3</div>
+      <div class="qq">A brand-new $30,000 car loses approximately what percentage of its value in the first year?</div>
+      <div class="qopts" id="qopts-0">
+        <button class="qopt" data-q="0" data-a="false">5–10% — depreciation is gradual</button>
+        <button class="qopt" data-q="0" data-a="true">About 20% — roughly $6,000 just from driving off the lot</button>
+        <button class="qopt" data-q="0" data-a="false">30–40% — new cars are terrible investments</button>
+        <button class="qopt" data-q="0" data-a="false">The value stays stable until you trade it in</button>
+      </div>
+      <div class="qfb" id="qfb-0"></div>
+    </div>
+
+    <div class="qcard" id="qcard-1" style="display:none">
+      <div class="qnum">Question 2 of 3</div>
+      <div class="qq">Financing $20,000: Option A is 48 months at 5.9% ($467/month). Option B is 72 months at 7.9% ($352/month). Which option costs more in total?</div>
+      <div class="qopts" id="qopts-1">
+        <button class="qopt" data-q="1" data-a="false">Option A — the higher monthly payment means paying more</button>
+        <button class="qopt" data-q="1" data-a="true">Option B — the longer term and higher rate costs about $2,900 more in total interest</button>
+        <button class="qopt" data-q="1" data-a="false">They're equivalent — the lower monthly payment on B saves money</button>
+        <button class="qopt" data-q="1" data-a="false">Can't tell without knowing the down payment</button>
+      </div>
+      <div class="qfb" id="qfb-1"></div>
+    </div>
+
+    <div class="qcard" id="qcard-2" style="display:none">
+      <div class="qnum">Question 3 of 3</div>
+      <div class="qq">Which statement about leasing a car is TRUE?</div>
+      <div class="qopts" id="qopts-2">
+        <button class="qopt" data-q="2" data-a="false">Leasing always costs more than buying over any time period</button>
+        <button class="qopt" data-q="2" data-a="false">At the end of a lease, you have equity in the vehicle you can apply to the next purchase</button>
+        <button class="qopt" data-q="2" data-a="true">Leasing typically offers lower monthly payments but you build no equity — at the end, you return the car and start over</button>
+        <button class="qopt" data-q="2" data-a="false">Leasing is only for luxury vehicles or business use</button>
+      </div>
+      <div class="qfb" id="qfb-2"></div>
+    </div>
+
+    <div id="quiz-complete" style="display:none">
+      <div class="card" style="background:var(--green-bg);border:1px solid #A8D5A8;text-align:center">
+        <div style="font-size:1.8rem;margin-bottom:.5rem">✓</div>
+        <div style="font-weight:700;color:var(--green);font-size:1.05rem;margin-bottom:.35rem">Reading complete.</div>
+        <div style="font-size:.87rem;color:var(--muted)" id="quiz-summary"></div>
+      </div>
+      <button class="btn btn-primary btn-full btn-start" id="btn-start-sim" style="margin-top:.75rem">Start the Simulation →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-sim" style="display:none">
+  <div id="main" class="container" style="padding-top:1.25rem">
+    <div id="dashboard">
+      <div class="drow">
+        <div class="ditem"><div class="dlabel">Savings</div><div class="dval" id="d-savings">$—</div></div>
+        <div class="ditem"><div class="dlabel">Financial Health</div><div class="dval" id="d-fh">—</div><div class="btrack"><div class="bfill" id="d-fh-bar" style="width:50%"></div></div></div>
+        <div class="ditem"><div class="dlabel">Monthly Car Cost</div><div class="dval sm" id="d-car-mo">—</div></div>
+        <div class="ditem"><div class="dlabel">Total Car Spend</div><div class="dval sm" id="d-car-total">$0</div></div>
+      </div>
+    </div>
+    <div class="card" id="round-card"></div>
+    <div id="consequence-card">
+      <div id="cq-area"><div class="cbanner" id="con-banner"><div class="ctitle" id="con-title"></div><div class="ctext" id="con-text"></div></div></div>
+      <div id="save-panel">
+        <div class="stitle">💾 Save Your Progress</div>
+        <div class="ssub">Copy this into your Google Doc before closing the browser.</div>
+        <textarea id="save-out" readonly></textarea>
+        <div class="sbtns">
+          <button class="btn btn-secondary btn-sm" id="save-gen-btn">Refresh Snapshot</button>
+          <button class="btn btn-primary btn-sm" id="save-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="next-btn" style="margin-top:.75rem">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-final" style="display:none">
+  <div class="phase-hdr"><div class="eyebrow">Lesson 9 Complete</div><h1 class="phase-title">Car Ownership Report</h1><p class="phase-sub">Total cost, key decisions, and what they mean long-term.</p></div>
+  <div class="container">
+    <div class="fsc" id="final-card"></div>
+    <div class="card"><div class="card-title">Decision Log</div><div id="f-log"></div></div>
+    <div class="ref-card">
+      <div class="card-title" style="margin-bottom:1rem">Reflection Questions</div>
+      <div class="ref-item rq"><div class="ref-q">1. Explain "total cost of ownership" in your own words. Using the numbers from <span class="ref-cn"></span>'s experience, what was the true 5-year cost compared to the sticker price?</div><textarea class="ref-ta" id="ref1" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">2. Why does a 72-month loan at 7.9% cost more than a 48-month loan at 5.9%, even though the monthly payment is lower? What does this teach you about how loan terms work?</div><textarea class="ref-ta" id="ref2" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">3. <span class="ref-cn"></span>'s transportation cost as a percentage of income came out to a specific number. Is that sustainable? What would you recommend to someone spending 25%+ of their income on transportation?</div><textarea class="ref-ta" id="ref3" placeholder="Write your answer here..."></textarea></div>
+    </div>
+    <div class="exp-sec">
+      <div class="exp-title">🪪 Updated Character Passport + Lesson 9 Export</div>
+      <div class="exp-sub">Copy everything below into your Google Doc under a "Lesson 9" heading. Update the Passport block at the top. You'll need this for Lesson 10.</div>
+      <textarea id="export-out" readonly></textarea>
+      <div style="display:flex;gap:.75rem;margin-top:.85rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="export-gen-btn">Generate Passport &amp; Export</button>
+        <button class="btn btn-secondary" id="export-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+      </div>
+    </div>
+    <div class="nlcard">
+      <div style="font-weight:700;color:var(--navy-dark);margin-bottom:.35rem">Up Next: Lesson 10 — Renting vs. Buying</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">Leases, security deposits, your first mortgage, and the rent-vs-own calculation — the final lesson. Bring your Passport.</div>
+      <a href="lesson-10.html" class="btn btn-primary btn-sm">Go to Lesson 10 →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const TIERS={1:{label:'Tight',income:175},2:{label:'Managing',income:275},3:{label:'Comfortable',income:375}};
+const SALARIES={high:65000,passion:42000,trade:55000,work:38000,'':45000};
+const CAR_PRICES={new:28500,cpo:21000,used:14500,lease:0};
+const QE=[
+  {ok:'Correct — new cars lose roughly 20% in year one. On a $30,000 car, that\'s $6,000 just from driving off the lot. The first year is by far the steepest.',bad:'About 20% is correct — roughly $6,000 on a $30,000 car in the first year. This is why buying a 1–2-year-old used car avoids the worst depreciation hit while still getting a relatively new vehicle.'},
+  {ok:'Correct — Option B costs $25,344 total vs. $22,416 for Option A — about $2,928 more, despite the lower monthly payment. Longer terms at higher rates always cost more in total interest.',bad:'Option B costs more in total. $352 × 72 = $25,344. $467 × 48 = $22,416. The "lower payment" option costs nearly $3,000 more. Loan length and interest rate together determine total cost — not just the monthly number.'},
+  {ok:'Correct — leasing gives lower monthly payments but zero equity. At the end you return the car and have nothing to show for the payments. Buying builds an asset.',bad:'At the end of a lease, you return the car with zero equity. There\'s no trade-in value and no asset — just the option to start another lease. Buying costs more monthly but builds equity you can apply to the next vehicle.'}
+];
+let char={studentName:'',charName:'',tier:0,tierLabel:'',savings:0,careerPath:'',hasEF:false};
+let state={};
+let quizScore=0,currentQ=0,currentRound=0,log=[],selTier=0;
+const ppFlags={career:null,ef:null};
+const $=id=>document.getElementById(id);
+function show(id){const e=$(id);if(e)e.style.display='block';}
+function hide(id){const e=$(id);if(e)e.style.display='none';}
+function fmt(n){return '$'+Math.round(n).toLocaleString();}
+function clamp(n,a,b){return Math.max(a,Math.min(b,n));}
+function calcPayment(principal,annualRate,months){
+  if(principal<=0||months<=0)return 0;
+  const r=annualRate/12;
+  return Math.round(principal*(r*Math.pow(1+r,months))/(Math.pow(1+r,months)-1));
+}
+
+function initState(){
+  if(!char.tier)char.tier=1;
+  if(!char.charName)char.charName='Alex';
+  const t=TIERS[char.tier]||TIERS[1];
+  const sal=SALARIES[char.careerPath]||45000;
+  state={
+    savings:char.savings||t.income*2,
+    income:t.income,
+    salary:sal,
+    score:100,fh:55,
+    hasEF:char.hasEF,
+    carType:'',
+    carPrice:0,
+    downPayment:0,
+    loanAmt:0,
+    loanTerm:0,
+    loanRate:0,
+    monthlyPayment:0,
+    addOns:0,
+    hasGap:false,
+    negativeEquity:false,
+    monthlyIns:110,
+    monthlyGas:125,
+    monthlyMaint:85,
+    totalCarSpend:0,
+    transportPct:0,
+    tradeUpRollover:false
+  };
+  log=[];
+}
+
+function totalMonthlyTransport(){
+  return state.monthlyPayment+(state.carType==='lease'?0:0)+state.monthlyIns+state.monthlyGas+state.monthlyMaint;
+}
+
+function updateDash(){
+  $('d-savings').textContent=fmt(state.savings);
+  $('d-fh').textContent=state.fh+'/100';
+  const p=clamp(state.fh,0,100);
+  const bar=$('d-fh-bar');
+  bar.style.width=p+'%';
+  bar.style.background=p>=60?'var(--green)':p>=35?'#C49A1A':'var(--red)';
+  const mo=totalMonthlyTransport();
+  $('d-car-mo').textContent=mo>0?fmt(mo)+'/mo':'No car yet';
+  const pct=mo>0?Math.round(mo/(state.salary/12)*100):0;
+  $('d-car-mo').style.color=pct>20?'var(--red)':pct>15?'#C49A1A':'inherit';
+  $('d-car-total').textContent=fmt(state.totalCarSpend);
+  $('s-name').textContent=char.charName;
+}
+function updateSticky(t){$('s-round').textContent=t;$('sticky').className='on';}
+
+$('name-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-pp0').click();});
+$('inp-cname').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-pp1').click();});
+
+$('btn-pp0').onclick=function(){
+  const n=$('name-input').value.trim();if(!n){$('name-input').focus();return;}
+  char.studentName=n;hide('pp0');show('pp1');
+};
+[1,2,3].forEach(t=>{
+  $('t-btn-'+t).onclick=function(){
+    document.querySelectorAll('.tier-opt').forEach(el=>el.classList.remove('selected'));
+    this.classList.add('selected');selTier=t;checkReady();
+  };
+});
+document.querySelectorAll('.tgl').forEach(btn=>{
+  btn.onclick=function(){
+    const g=this.dataset.grp;
+    document.querySelectorAll('.tgl[data-grp="'+g+'"]').forEach(el=>el.classList.remove('on'));
+    this.classList.add('on');ppFlags[g]=this.dataset.val;checkReady();
+  };
+});
+function checkReady(){
+  const cn=$('inp-cname').value.trim();
+  const ok=selTier&&cn&&ppFlags.career!==null&&ppFlags.ef!==null;
+  const b=$('btn-pp1');b.disabled=!ok;if(ok)b.textContent='Continue →';
+}
+$('inp-cname').addEventListener('input',checkReady);
+
+$('btn-pp1').onclick=function(){
+  const cn=$('inp-cname').value.trim();if(!cn||!selTier)return;
+  char.charName=cn;char.tier=selTier;char.tierLabel=TIERS[selTier].label;
+  char.savings=parseInt($('inp-savings').value)||TIERS[selTier].income*2;
+  char.careerPath=ppFlags.career||'';
+  char.hasEF=ppFlags.ef==='true';
+  buildConfirm();hide('pp1');show('pp2');
+};
+function buildConfirm(){
+  const sal=SALARIES[char.careerPath]||45000;
+  const monthBudget=Math.round(sal/12*.10);
+  const recPrice=Math.round(monthBudget*48*.7);
+  $('char-confirm-box').innerHTML=`<div class="char-box"><div class="cb-name">${char.charName}</div><div class="cb-tag">Lesson 9 Entry · Tier ${char.tier} — ${char.tierLabel}</div><div class="cb-grid"><div class="cb-stat"><div class="cb-label">Savings</div><div class="cb-val">${fmt(char.savings)}</div></div><div class="cb-stat"><div class="cb-label">Annual Salary</div><div class="cb-val">${fmt(sal)}</div></div><div class="cb-stat"><div class="cb-label">10% Car Budget</div><div class="cb-val">${fmt(monthBudget)}/mo</div></div><div class="cb-stat"><div class="cb-label">Recommended Max Price</div><div class="cb-val">${fmt(recPrice)}</div></div></div></div>`;
+}
+$('btn-pp2').onclick=function(){hide('pp2');startReading();};
+
+function startReading(){
+  const sal=SALARIES[char.careerPath]||45000;
+  const monthBudget=Math.round(sal/12*.10);
+  const recPrice=Math.round(monthBudget*48*.7);
+  const tco5yr=Math.round(recPrice*.3+6600+7500+5100+1320);
+  const tpPct=Math.round((monthBudget+235)/(sal/12)*100);
+  $('yn-title').textContent=char.charName+"'s Car Budget";
+  $('yn-salary').textContent=fmt(sal);
+  $('yn-car-budget').textContent=fmt(monthBudget)+'/mo';
+  $('yn-rec-price').textContent=fmt(recPrice);
+  $('yn-savings').textContent=fmt(Math.round(char.savings*.3));
+  $('yn-tco-5yr').textContent=fmt(tco5yr);
+  $('yn-tco-pct').textContent=tpPct+'% of income';
+  $('yn-tco-pct').style.color=tpPct>20?'var(--red)':tpPct>15?'#C49A1A':'var(--green)';
+  show('phase-read');
+}
+
+document.querySelectorAll('.qopt').forEach(btn=>{
+  btn.onclick=function(){
+    const q=parseInt(this.dataset.q);if(q!==currentQ)return;
+    const opts=document.querySelectorAll('#qopts-'+q+' .qopt');
+    const fb=$('qfb-'+q);const correct=this.dataset.a==='true';
+    opts.forEach(o=>o.disabled=true);
+    this.className='qopt '+(correct?'correct':'incorrect');
+    fb.className='qfb show '+(correct?'ok':'bad');
+    if(correct){
+      quizScore++;
+      fb.innerHTML=`✓ ${QE[q].ok} <button class="btn btn-primary btn-sm" id="qnext-${q}" style="margin-top:.6rem;display:block">${q<2?'Next Question →':'See Results →'}</button>`;
+      $('qnext-'+q).onclick=()=>advQ(q);
+    } else {
+      fb.innerHTML=`✗ ${QE[q].bad} <button class="btn btn-secondary btn-sm" id="qretry-${q}" style="margin-top:.6rem;display:block">Try Again</button>`;
+      $('qretry-'+q).onclick=()=>retryQ(q);
+    }
+  };
+});
+function retryQ(q){document.querySelectorAll('#qopts-'+q+' .qopt').forEach(o=>{o.disabled=false;o.className='qopt';});$('qfb-'+q).className='qfb';}
+function advQ(q){
+  if(q<2){hide('qcard-'+q);currentQ=q+1;show('qcard-'+currentQ);}
+  else{hide('qcard-2');$('quiz-summary').textContent=`You got ${quizScore} out of 3. `+(quizScore===3?'Perfect. Now buy the car.':quizScore===2?'Solid — the simulation covers the rest.':'The simulation will make this concrete.');show('quiz-complete');}
+}
+$('btn-start-sim').onclick=function(){hide('phase-read');initState();startSim();};
+
+const ROUNDS=[
+  {month:'March · Car Shopping',title:'New, CPO, Used, or Lease?',noGood:false,
+   situation:()=>`${char.charName} needs reliable transportation for the new job. Same make and model is available in four versions at the same dealership. Budget guidance: with a ${fmt(state.salary)}/year salary, monthly car payment shouldn't exceed ${fmt(Math.round(state.salary/12*.10))}.`,
+   context:'Depreciation hits hardest in year one. Buying used shifts that cost to someone else. The CPO (Certified Pre-Owned) sweet spot: recent model year, under warranty, most depreciation already absorbed.',
+   extra:()=>`<div class="car-card"><div class="cc-type" style="color:var(--red)">New — 2024 Model</div><div class="cc-price">$28,500</div><div class="cc-detail">Full warranty · Zero miles · Highest depreciation year ahead · 5yr loan at 6.9% = ${fmt(calcPayment(28500-2000,.069,60))}/mo (with $2k down)</div></div><div class="car-card"><div class="cc-type" style="color:#C49A1A">Certified Pre-Owned — 2022 Model</div><div class="cc-price">$21,000</div><div class="cc-detail">2 years old · 24,000 miles · Certified warranty · 5yr loan at 6.5% = ${fmt(calcPayment(21000-2000,.065,60))}/mo (with $2k down)</div></div><div class="car-card"><div class="cc-type" style="color:var(--green)">Used — 2019 Model</div><div class="cc-price">$14,500</div><div class="cc-detail">5 years old · 58,000 miles · No warranty · 5yr loan at 7.2% = ${fmt(calcPayment(14500-1500,.072,60))}/mo (with $1.5k down)</div></div><div class="car-card"><div class="cc-type" style="color:var(--navy)">Lease — 2024 Model</div><div class="cc-price">$320/mo for 36 months</div><div class="cc-detail">$0 equity at end · 12,000 miles/yr limit · $2,500 due at signing · Return and start over after 3 years</div></div>`,
+   options:[
+    {label:'Buy the used car — best value, depreciation already absorbed',detail:'$14,500. Someone else paid the steepest depreciation. Lower monthly payment.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.carType='used';state.carPrice=14500;state.score+=12;state.fh+=8;log.push('Car choice: Bought used 2019 — $14,500, depreciation already absorbed');return{type:'ok',title:'The financially optimal choice.',text:`${char.charName} bought the 5-year-old version. The $20,500 in depreciation since new was paid by the original buyer. The car performs the same function. The monthly payment will be hundreds less than buying new. The main tradeoff: higher mileage and no factory warranty.`};}},
+    {label:'Buy the CPO — slight premium for warranty and recency',detail:'$21,000. More recent, certified warranty. Moderate depreciation already absorbed.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.carType='cpo';state.carPrice=21000;state.score+=8;state.fh+=5;log.push('Car choice: Bought CPO 2022 — $21,000, certified warranty');return{type:'ok',title:'The middle ground — reasonable choice.',text:`${char.charName} chose the certified pre-owned option. Two years of depreciation are already absorbed — the first year's steep drop is gone. The certified warranty provides protection. The premium over a fully used car is real but defensible.`};}},
+    {label:'Buy new — full warranty, zero miles, latest safety features',detail:'$28,500. Immediate 20% depreciation hit. Highest monthly payment.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.carType='new';state.carPrice=28500;state.score-=3;state.fh-=2;log.push('Car choice: Bought new 2024 — $28,500, highest depreciation ahead');return{type:'warning',title:'Predictable — but expensive.',text:`${char.charName} bought new. The full warranty and zero miles are real benefits. So is the $5,700 in first-year depreciation that starts the moment the car leaves the lot. New cars are not bad purchases — they're just the most expensive version of the same transportation.`};}},
+    {label:'Lease — lower monthly payment, new car every 3 years',detail:'$320/month. Zero equity at the end. No ownership.',tag:'neutral',unavail:()=>null,
+     apply:()=>{state.carType='lease';state.carPrice=0;state.monthlyPayment=320;state.totalCarSpend+=320;state.score-=2;state.fh-=1;log.push('Car choice: Leasing at $320/mo — no equity, 12K mile/yr limit');return{type:'warning',title:'Lower payment — no asset.',text:`${char.charName} leases. The monthly payment is lower and the car is new. But after 36 months of payments ($11,520+), there is zero equity. The car gets returned. Another lease or purchase starts from scratch. At ${fmt(state.salary)}/year, leasing without building equity creates a permanent transportation expense with no path to ownership.`};}}
+   ]
+  },
+  {month:'March · The Financing Decision',title:'Loan Term: 48, 60, or 72 Months?',noGood:false,
+   situation:()=>{
+    const base=state.carType==='lease'?0:Math.max(state.carPrice-2000,1000);
+    const p48=calcPayment(base,.059,48);const p60=calcPayment(base,.065,60);const p72=calcPayment(base,.079,72);
+    const t48=p48*48;const t60=p60*60;const t72=p72*72;
+    return `${char.charName} is at the financing desk. The dealer offers three loan terms on ${fmt(state.carPrice>0?state.carPrice:21000)} (after estimated $2,000 down). 48 months at 5.9%: ${fmt(p48)}/month (${fmt(t48)} total). 60 months at 6.5%: ${fmt(p60)}/month (${fmt(t60)} total). 72 months at 7.9%: ${fmt(p72)}/month (${fmt(t72)} total). The dealer says "most people go 72 — keeps the payment low."`;
+   },
+   context:'The dealer profits from longer terms through dealer reserve (a cut of the interest rate). The longer the term, the more total interest paid — and the longer the car is "underwater" (worth less than the remaining balance).',
+   extra:()=>{
+    const base=state.carType==='lease'?19000:Math.max(state.carPrice-2000,1000);
+    const p48=calcPayment(base,.059,48);const p60=calcPayment(base,.065,60);const p72=calcPayment(base,.079,72);
+    return `<div class="loan-box"><div class="lb-title">Loan Comparison on ${fmt(base)}</div><div class="lb-row win"><span>48 months @ 5.9%</span><span>${fmt(p48)}/mo · Total: ${fmt(p48*48)} · Interest: ${fmt(p48*48-base)}</span></div><div class="lb-row"><span>60 months @ 6.5%</span><span>${fmt(p60)}/mo · Total: ${fmt(p60*60)} · Interest: ${fmt(p60*60-base)}</span></div><div class="lb-row lose"><span>72 months @ 7.9%</span><span>${fmt(p72)}/mo · Total: ${fmt(p72*72)} · Interest: ${fmt(p72*72-base)}</span></div></div>`;
+   },
+   options:[
+    {label:'Take the 48-month loan — higher payment, lowest total cost',detail:'Highest monthly. Lowest interest. Out of debt in 4 years.',tag:'disciplined',unavail:()=>{const base=Math.max((state.carPrice>0?state.carPrice:21000)-2000,1000);return calcPayment(base,.059,48)>state.salary/12*.15?'Monthly payment exceeds 15% of monthly income.':null;},
+     apply:()=>{const base=Math.max((state.carPrice>0?state.carPrice:21000)-2000,1000);const p=calcPayment(base,.059,48);state.loanAmt=base;state.loanTerm=48;state.loanRate=.059;state.monthlyPayment=p;state.totalCarSpend+=p;state.savings-=2000;state.score+=12;state.fh+=8;log.push(`Loan: 48 months at 5.9% — ${fmt(p)}/mo, ${fmt(p*48)} total`);return{type:'ok',title:'Shortest term, lowest total cost.',text:`${fmt(p)}/month is higher — but ${char.charName} pays the least in total interest and owns the car free and clear in 4 years. After payoff, that ${fmt(p)}/month becomes savings or investment capital.`};}},
+    {label:'Take the 60-month loan — middle ground',detail:'Moderate payment, moderate total cost.',tag:'balanced',unavail:()=>null,
+     apply:()=>{const base=Math.max((state.carPrice>0?state.carPrice:21000)-2000,1000);const p=calcPayment(base,.065,60);state.loanAmt=base;state.loanTerm=60;state.loanRate=.065;state.monthlyPayment=p;state.totalCarSpend+=p;state.savings-=2000;state.score+=8;state.fh+=5;log.push(`Loan: 60 months at 6.5% — ${fmt(p)}/mo, ${fmt(p*60)} total`);return{type:'ok',title:'Reasonable middle ground.',text:`60 months is a common choice. The payment is manageable and the total cost is significantly less than 72 months. The car will be paid off before it becomes a maintenance problem.`};}},
+    {label:'Take the 72-month loan — lowest monthly payment',detail:'Lowest monthly. Highest total cost. Underwater for the first 2–3 years.',tag:'risky',unavail:()=>null,
+     apply:()=>{const base=Math.max((state.carPrice>0?state.carPrice:21000)-2000,1000);const p=calcPayment(base,.079,72);state.loanAmt=base;state.loanTerm=72;state.loanRate=.079;state.monthlyPayment=p;state.totalCarSpend+=p;state.savings-=2000;state.negativeEquity=true;state.score-=5;state.fh-=3;log.push(`Loan: 72 months at 7.9% — ${fmt(p)}/mo, ${fmt(p*72)} total`);return{type:'warning',title:'Lower payment — higher cost.',text:`The monthly payment is lower. But ${char.charName} will pay ${fmt(p*72-base)} in total interest — significantly more than the shorter term. For the first 2–3 years, the car depreciates faster than the loan balance shrinks. If totaled, ${char.charName} owes more than the insurance will pay.`};}},
+    {label:'Pay cash — avoid all interest',detail:'No loan, no interest, no monthly payment.',tag:'savvy',unavail:()=>state.savings<(state.carPrice>0?state.carPrice:14500)?'Not enough savings to buy outright.':null,
+     apply:()=>{const p=state.carPrice>0?state.carPrice:14500;state.savings-=p;state.loanAmt=0;state.loanTerm=0;state.loanRate=0;state.monthlyPayment=0;state.totalCarSpend+=p;state.score+=15;state.fh+=10;log.push(`Loan: Paid cash — ${fmt(p)}, zero interest, no monthly payment`);return{type:'ok',title:'Zero interest. Immediate ownership.',text:`${char.charName} paid cash. No monthly payment. No interest. The car is owned outright from day one. The savings hit is real — but the total cost of the car is exactly the purchase price, not purchase price plus years of interest.`};}}
+   ]
+  },
+  {month:'March · F&I Office',title:'Dealer Add-Ons',noGood:true,
+   situation:()=>`Finance and insurance manager time. After agreeing on the car and loan, ${char.charName} is presented with a menu of add-ons that can be rolled into the loan: Extended warranty ($1,800), Paint/fabric protection ($600), GAP insurance ($800), Tire/wheel protection ($600). Total ask: $3,800 — added to the loan amount and financed at ${Math.round(state.loanRate*100)||6.5}% APR.`,
+   context:'⚠️ No purely good option. Declining everything misses GAP insurance (which has real value if the car is totaled while underwater). Taking everything adds $3,800 to the loan — and $4,200+ in total cost with interest.',
+   extra:()=>`<div class="addon-list"><div class="al-title">Add-On Menu — Total: $3,800</div><div class="al-row"><span>Extended warranty</span><span style="color:var(--muted)">$1,800 · Often duplicates manufacturer warranty; negotiable separately</span></div><div class="al-row"><span>Paint/fabric protection</span><span style="color:var(--muted)">$600 · Rarely worth it; available at detailers for $100–150</span></div><div class="al-row"><span>GAP insurance</span><span style="color:var(--green)">$800 · Covers the gap between car value and loan balance if totaled while underwater</span></div><div class="al-row"><span>Tire/wheel protection</span><span style="color:var(--muted)">$600 · Road hazard coverage; check if already in auto policy</span></div><div class="al-row"><span>Total if you take everything</span><span style="color:var(--red)">+$3,800 to loan → ${fmt(Math.round(3800*(1+((state.loanRate||.065)*((state.loanTerm||60)/12)))))} with interest</span></div></div>`,
+   options:[
+    {label:'Take GAP insurance only — decline the rest',detail:'$800 added to loan. The one product that has genuine protective value.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.loanAmt+=800;state.hasGap=true;const extra=calcPayment(800,state.loanRate||.065,state.loanTerm||60);state.monthlyPayment+=extra;state.score+=10;state.fh+=7;log.push('Add-ons: GAP insurance only ($800) — declined all others');return{type:'ok',title:'One add-on worth having — the rest declined.',text:`${char.charName} took GAP insurance and declined everything else. GAP is legitimately valuable: if the car is totaled while underwater, it pays the difference between insurance payout and loan balance — a real risk especially on 60–72 month loans. The other products had poor value-for-cost ratios.`};}},
+    {label:'Decline all add-ons — keep the loan amount clean',detail:'$0 added. No extended warranty, no GAP insurance.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.score+=6;state.fh+=4;log.push('Add-ons: Declined all — including GAP insurance');return{type:'ok',title:'Clean loan — GAP coverage gap noted.',text:`${char.charName} declined everything. The loan stays clean. The tradeoff: no GAP coverage means if the car is totaled in year one, insurance pays the market value — which may be less than the remaining loan balance. For the first 1–2 years, that difference is real.`};}},
+    {label:'Negotiate — take extended warranty at a reduced price',detail:'Warranties are negotiable. Ask for half-price.',tag:'balanced',unavail:()=>null,
+     apply:()=>{const cost=900+800;state.loanAmt+=cost;state.hasGap=true;const extra=calcPayment(cost,state.loanRate||.065,state.loanTerm||60);state.monthlyPayment+=extra;state.score+=7;state.fh+=5;log.push('Add-ons: Negotiated to $900 warranty + $800 GAP — declined cosmetic products');return{type:'ok',title:'Negotiation works on add-ons.',text:`${char.charName} negotiated. The extended warranty dropped from $1,800 to $900. GAP insurance kept at $800. The cosmetic and tire products declined. Total added: $1,700 vs. the original $3,800 ask. F&I products are among the most negotiable items in the dealership.`};}},
+    {label:'Take all four — full protection, peace of mind',detail:'$3,800 added to the loan. Financing the protections themselves.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.loanAmt+=3800;state.hasGap=true;const extra=calcPayment(3800,state.loanRate||.065,state.loanTerm||60);state.monthlyPayment+=extra;state.addOns=3800;state.score-=8;state.fh-=5;log.push('Add-ons: Took all four for $3,800 — financing the protections');return{type:'danger',title:'Financing your own protection.',text:`${char.charName} took everything. At the current loan rate, $3,800 added to the loan costs approximately ${fmt(Math.round(extra*(state.loanTerm||60)))} over the loan term. The paint protection and fabric treatment were worth $150 at an auto detailer. The tire coverage duplicated what auto insurance already covered.`};}}
+   ]
+  },
+  {month:'March · Signing Day',title:'How Much to Put Down?',noGood:false,
+   situation:()=>`At the signing desk. ${char.charName} has ${fmt(state.savings)} in savings. The dealer says $500 minimum is fine. A larger down payment reduces the loan amount, lowers the monthly payment, and reduces the risk of being underwater. How much to put down?`,
+   context:'Down payment reduces principal, which reduces interest paid and monthly obligation. Conventional guidance: put down at least 20% to start with equity (not underwater). For a $14,500 car, that\'s $2,900.',
+   extra:null,
+   options:[
+    {label:'Put down 20% of the car price',detail:()=>`${fmt(Math.round((state.carPrice>0?state.carPrice:14500)*.20))} down. Starts with equity, not underwater.`,tag:'disciplined',unavail:()=>{const down=Math.round((state.carPrice>0?state.carPrice:14500)*.20);return state.savings<down+2000?`Not enough in savings — need ${fmt(down)} plus living cushion.`:null;},
+     apply:()=>{const down=Math.round((state.carPrice>0?state.carPrice:14500)*.20);state.downPayment=down;state.savings-=down;state.loanAmt=Math.max(0,state.loanAmt-down+2000);const newPmt=state.loanAmt>0&&state.loanTerm>0?calcPayment(state.loanAmt,state.loanRate||.065,state.loanTerm||60):state.monthlyPayment;state.monthlyPayment=newPmt||state.monthlyPayment;state.score+=12;state.fh+=8;log.push(`Down payment: 20% = ${fmt(down)} — starts with equity`);return{type:'ok',title:'Starting with positive equity.',text:`${char.charName} put 20% down. The loan balance is below the car\'s current value — not underwater. Monthly payment is lower. Total interest paid is lower. If anything unexpected happens in year one, the car can be sold for more than the outstanding loan.`};}},
+    {label:'Put down $1,500 — modest amount, keep savings',detail:'Reduces loan modestly. Preserves emergency fund.',tag:'balanced',unavail:()=>state.savings<2500?'Not enough savings for this plus a cushion.':null,
+     apply:()=>{const down=1500;state.downPayment=down;state.savings-=down;const newBase=Math.max(0,state.loanAmt-down+2000);state.loanAmt=newBase;const newPmt=newBase>0&&state.loanTerm>0?calcPayment(newBase,state.loanRate||.065,state.loanTerm||60):state.monthlyPayment;state.monthlyPayment=newPmt||state.monthlyPayment;state.score+=6;state.fh+=4;log.push(`Down payment: $1,500 — modest, preserves savings cushion`);return{type:'ok',title:'Balanced approach.',text:`$1,500 down reduces the loan and monthly payment meaningfully without depleting savings. The car may still be slightly underwater in year one — but the cushion stays intact for emergencies.`};}},
+    {label:'Put down the $500 minimum',detail:'Preserve all savings. Maximum loan amount and interest.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.downPayment=500;state.savings-=500;state.score-=3;state.fh-=2;log.push('Down payment: $500 minimum — maximum loan, most interest');return{type:'warning',title:'Minimum down, maximum cost.',text:`$500 down means a larger loan, higher monthly payment, and more total interest. The car is immediately underwater — insurance would pay less than the loan balance if totaled. The savings stays intact, but the cost of that convenience is paid in interest over the loan term.`};}},
+    {label:'Delay purchase — save 6 more months for a bigger down payment',detail:'Wait. Accumulate more. Buy better.',tag:'savvy',unavail:()=>null,
+     apply:()=>{const saved=Math.round(state.income*.15*26);state.savings+=saved;state.downPayment=Math.round((state.carPrice>0?state.carPrice:14500)*.2);state.savings-=state.downPayment;state.score+=10;state.fh+=7;log.push(`Down payment: Delayed 6 months — saved ${fmt(saved)}, put 20% down`);return{type:'ok',title:'The patient approach pays.',text:`${char.charName} waited. Six months of saving added ${fmt(saved)} to the down payment fund. The purchase happened later — but at 20% down, with a shorter loan term, and significantly less total interest. Transportation costs less because time was spent instead of money.`};}}
+   ]
+  },
+  {month:'November · Year 1',title:'The Maintenance Surprise',noGood:false,
+   situation:()=>`Eight months in. The car developed two issues: the tires are worn (2 needed: $420) and brake pads are due for replacement ($340). Total unexpected maintenance: $760. This wasn\'t in the monthly budget — only the loan payment, insurance, and gas were planned for.`,
+   context:'The true monthly cost of a car always includes maintenance — but most first-time car owners don\'t budget for it. Rule of thumb: set aside 1–2% of the car\'s value annually for maintenance. On a $14,500 car, that\'s $145–290/year.',
+   extra:()=>`<div class="maint-box"><div class="mb2-title">Year-1 Maintenance Reality</div><div class="mb2-row"><span>Tires (2 needed)</span><span>$420</span></div><div class="mb2-row"><span>Brake pads (front)</span><span>$340</span></div><div class="mb2-row"><span>Total unplanned</span><span>$760</span></div><div class="mb2-row"><span>Monthly maintenance budget (was)</span><span>$0 planned</span></div><div class="mb2-row"><span>Should have been saving</span><span>~$85/mo (1% of car value/yr)</span></div></div>`,
+   options:[
+    {label:'Pay from emergency fund — this is what it\'s for',detail:'Cover the repair. Rebuild the fund afterward.',tag:'disciplined',unavail:()=>!state.hasEF||state.savings<760?'Not enough in savings.':null,
+     apply:()=>{state.savings-=760;state.totalCarSpend+=760;state.monthlyMaint=85;state.score+=10;state.fh+=7;log.push('Maintenance: Paid $760 from savings — added $85/mo maintenance budget');return{type:'ok',title:'Emergency fund worked — and a lesson learned.',text:`${char.charName} covered the $760 from savings. After this, $85/month is set aside for ongoing maintenance — a budget line that should have been there from day one. The emergency fund absorbed a real emergency. Rebuilding it is now a priority.`};}},
+    {label:'Shop three shops — get the best price',detail:'Multiple estimates. Real savings possible.',tag:'savvy',unavail:()=>null,
+     apply:()=>{const actual=590;state.savings-=actual;state.totalCarSpend+=actual;state.monthlyMaint=85;state.score+=12;state.fh+=8;log.push(`Maintenance: Got multiple estimates — paid ${fmt(actual)} instead of $760`);return{type:'ok',title:'Comparison shopping on repairs.',text:`${char.charName} got three estimates. Total came to $590 — $170 less than the first quote. The first tire shop was pricing at retail; an independent shop used the same brand at a lower markup. This approach works every time and takes one afternoon.`};}},
+    {label:'Put it on the credit card — pay it off next month',detail:'Charge $760. Pay it before interest accrues.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.totalCarSpend+=760;state.monthlyMaint=85;state.score+=3;state.fh+=2;log.push('Maintenance: Charged $760 to credit card — plan to pay immediately');return{type:'ok',title:'Credit card as a tool — not a debt.',text:`${char.charName} put the repair on a credit card and planned to pay the full balance before interest accrues. Used this way, a credit card is a zero-cost short-term float. The important part: actually paying the full balance at month\'s end.`};}},
+    {label:'Defer the tires — drive on them a little longer',detail:'Save the money now. Safety risk.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.totalCarSpend+=340;state.score-=5;state.fh-=3;log.push('Maintenance: Deferred tire replacement — only did brakes ($340)');return{type:'warning',title:'Brakes done. Tires: a safety issue.',text:`${char.charName} handled the brakes but deferred the tires. Worn tires are not just a maintenance issue — they\'re a safety issue in wet or cold weather and affect stopping distance. The $420 saved now can easily become a $2,000 accident or ticket if a blowout or slide occurs.`};}}
+   ]
+  },
+  {month:'September · Year 2',title:'The Trade-Up Temptation',noGood:false,
+   situation:()=>`Two years in. The car runs well but a "great deal" appeared: a dealership is advertising a 2023 model for $22,500 with low APR. Trade-in value on ${char.charName}\'s current car: approximately ${fmt(Math.max(0,Math.round((state.carPrice>0?state.carPrice:14500)*.72)-state.loanAmt)>0?Math.round((state.carPrice>0?state.carPrice:14500)*.72):Math.round((state.carPrice>0?state.carPrice:14500)*.72))}. ${state.loanAmt>0?'Remaining loan: '+fmt(Math.round(state.loanAmt*.55))+' — the car may be close to the loan balance.':'Loan paid off — full equity in the trade.'}`,
+   context:'Rolling negative equity into a new loan is one of the most expensive car-buying mistakes. "Negative equity" means owing more on the current car than it\'s worth — that gap gets added to the new loan, compounding the debt.',
+   extra:null,
+   options:[
+    {label:'Keep the current car — no trade, no new payment',detail:'The best financial move is usually to keep a paid or nearly-paid car.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.score+=12;state.fh+=8;log.push('Trade-up: Kept current car — avoided negative equity rollover');return{type:'ok',title:'The car is an asset. Keep the asset.',text:`${char.charName} kept the current car. Every month that car is driven without a new payment, it generates value. A car that\'s paid off — or nearly — is one of the best financial positions in transportation. Upgrading resets the depreciation clock and often adds negative equity.`};}},
+    {label:'Trade up — roll current balance into new loan',detail:()=>{const remaining=state.loanAmt>0?Math.round(state.loanAmt*.55):0;const tradeVal=Math.round((state.carPrice>0?state.carPrice:14500)*.72);const gap=Math.max(0,remaining-tradeVal);return gap>0?`Negative equity of ${fmt(gap)} rolled into the new loan.`:'Positive equity applied to new loan.';},tag:'risky',unavail:()=>null,
+     apply:()=>{
+      const remaining=state.loanAmt>0?Math.round(state.loanAmt*.55):0;
+      const tradeVal=Math.round((state.carPrice>0?state.carPrice:14500)*.72);
+      const gap=Math.max(0,remaining-tradeVal);
+      const newBase=22500+gap;
+      const newPmt=calcPayment(newBase,.069,60);
+      state.tradeUpRollover=gap>0;
+      state.carPrice=22500;state.loanAmt=newBase;state.monthlyPayment=newPmt;
+      state.totalCarSpend+=newPmt;
+      if(gap>0){state.negativeEquity=true;state.score-=12;state.fh-=8;log.push(`Trade-up: Rolled ${fmt(gap)} negative equity into new loan — compounding debt`);}
+      else{state.score-=3;state.fh-=2;log.push('Trade-up: Traded with equity — reset depreciation clock unnecessarily');}
+      return{type:gap>0?'danger':'warning',title:gap>0?'Negative equity rolled forward.':'New car, new depreciation clock.',text:gap>0?`${char.charName} traded in a car with ${fmt(remaining)} owed and ${fmt(tradeVal)} value — ${fmt(gap)} underwater. That gap is now buried in the new loan at 6.9% APR. The new car will be worth even less while the debt grows.`:`${char.charName} traded up with positive equity — the balance of the old loan is paid off. The downside: the depreciation clock resets on a new car, and a higher monthly payment resumes.`};
+     }},
+    {label:'Buy a newer car for cash — no new loan',detail:'Use savings to buy a $10,000–12,000 reliable used upgrade outright.',tag:'balanced',unavail:()=>state.savings<10000?'Not enough savings for an all-cash upgrade.':null,
+     apply:()=>{state.savings-=10000;state.carPrice=10000;state.loanAmt=0;state.monthlyPayment=0;state.totalCarSpend+=10000;state.score+=10;state.fh+=7;log.push('Trade-up: Bought $10,000 used upgrade with cash — no new loan');return{type:'ok',title:'Upgrade without debt.',text:`${char.charName} bought a $10,000 cash upgrade — a reliable used car with no new loan. Monthly transportation costs drop to insurance, gas, and maintenance only. No payment means that cash goes elsewhere each month.`};}},
+    {label:'Research first — run the full numbers before deciding',detail:'Calculate the true monthly and 5-year cost of trading before committing.',tag:'neutral',unavail:()=>null,
+     apply:()=>{state.score+=6;state.fh+=4;log.push('Trade-up: Ran the math before deciding — kept current car after analysis');return{type:'ok',title:'The math almost always says keep the car.',text:`${char.charName} ran the numbers. The current car costs ${fmt(state.monthlyPayment+state.monthlyIns+state.monthlyGas+state.monthlyMaint)}/month total. The new car: significantly more. After accounting for the negative equity risk and new depreciation, keeping the current car won by a wide margin.`};}}
+   ]
+  },
+  {month:'January · Year 3',title:'Commute Cost Analysis',noGood:false,
+   situation:()=>{
+    const newJob=25;const mpg=28;const gasPrice=3.60;
+    const monthlyCommuteCost=Math.round(newJob*2*22*gasPrice/mpg);
+    const annualCommute=monthlyCommuteCost*12;
+    state.monthlyGas=monthlyCommuteCost+40;
+    return `New job offer: 25 miles each way. ${char.charName} calculates the commute: ${newJob}mi × 2 × 22 workdays = ${newJob*2*22} miles/month. At ${mpg}mpg and $${gasPrice}/gallon: ${fmt(monthlyCommuteCost)}/month just in gas for commuting — ${fmt(annualCommute)}/year. This changes the TCO calculation.`;
+   },
+   context:'Transportation is often underestimated because gas and maintenance are paid in small frequent amounts. The annual number reveals the full picture.',
+   extra:()=>{
+    const mo=totalMonthlyTransport();
+    const pct=Math.round(mo/(state.salary/12)*100);
+    return `<div class="budget-box"><div class="bb-title">Transportation Budget Reality</div><div class="bb-row"><span>Monthly loan payment</span><span>${fmt(state.monthlyPayment)}</span></div><div class="bb-row"><span>Auto insurance</span><span>${fmt(state.monthlyIns)}</span></div><div class="bb-row"><span>Gas (including commute)</span><span>${fmt(state.monthlyGas)}</span></div><div class="bb-row"><span>Maintenance (ongoing)</span><span>${fmt(state.monthlyMaint)}</span></div><div class="bb-row"><span>Total monthly transport</span><span>${fmt(mo)}</span></div><div class="bb-row"><span style="color:${pct>20?'var(--red)':pct>15?'#C49A1A':'var(--green)'}">% of monthly gross income</span><span style="color:${pct>20?'var(--red)':pct>15?'#C49A1A':'var(--green)'};font-weight:700">${pct}%</span></div></div>`;
+   },
+   options:[
+    {label:'Negotiate remote work — eliminate the commute cost',detail:'Even 2–3 days remote significantly reduces annual fuel cost.',tag:'savvy',unavail:()=>null,
+     apply:()=>{const saving=Math.round(state.monthlyGas*.45);state.monthlyGas-=saving;state.score+=10;state.fh+=7;log.push(`Commute: Negotiated hybrid remote — saves ${fmt(saving)}/mo in fuel`);return{type:'ok',title:'The commute is a negotiable variable.',text:`${char.charName} negotiated 3 remote days per week. Monthly fuel cost dropped by ${fmt(saving)}. Over a year, that\'s ${fmt(saving*12)} in savings — equivalent to the cost of a mid-range vacation. Transportation costs are not all fixed.`};}},
+    {label:'Buy a fuel-efficient used car — lower ongoing gas cost',detail:'Trade the current car for a 40mpg hybrid. Long-term fuel savings.',tag:'balanced',unavail:()=>state.savings<2000?'Not enough to cover the transition cost.':null,
+     apply:()=>{const saving=Math.round(state.monthlyGas*.35);state.monthlyGas-=saving;state.savings-=1500;state.score+=7;state.fh+=5;log.push(`Commute: Bought fuel-efficient used car — ${fmt(saving)}/mo in fuel savings`);return{type:'ok',title:'Fuel efficiency is a real financial lever.',text:`${char.charName} traded for a 40mpg hybrid. At 25 miles each way, the fuel savings are significant — ${fmt(saving)}/month, ${fmt(saving*12)}/year. The transition cost was $1,500. Break-even: under 2 years.`};}},
+    {label:'Use public transit for the commute — car for weekends only',detail:'Monthly pass replaces daily driving.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{const saving=Math.round(state.monthlyGas*.60)-100;state.monthlyGas-=saving;state.score+=8;state.fh+=6;log.push(`Commute: Switched to transit for commuting — saves ${fmt(saving)}/mo net`);return{type:'ok',title:'Transit arbitrage.',text:`${char.charName} buys a monthly transit pass ($100) and drives only on weekends. Net savings: ${fmt(saving)}/month on fuel, with reduced wear on the car — meaning lower maintenance costs ahead. The car remains available; it just stops being a daily commute tool.`};}},
+    {label:'Accept the cost — the job is worth the commute',detail:'The salary justifies the transportation expense.',tag:'neutral',unavail:()=>null,
+     apply:()=>{state.totalCarSpend+=state.monthlyGas*3;state.score+=2;log.push('Commute: Accepted current transportation cost — no changes made');return{type:'ok',title:'Informed acceptance is not the same as ignorance.',text:`${char.charName} ran the numbers and decided the job justifies the commute cost. Knowing the exact annual transportation number — and comparing it to the salary increase — is the right way to make this decision. The acceptance is informed, not accidental.`};}}
+   ]
+  },
+  {month:'December · Year 3 Review',title:'3-Year Transportation Budget Audit',noGood:false,
+   situation:()=>{
+    const mo=totalMonthlyTransport();
+    const annual=mo*12;
+    const pct=Math.round(mo/(state.salary/12)*100);
+    state.transportPct=pct;
+    const total3yr=state.totalCarSpend+mo*12;
+    return `Three-year review. Total transportation spending to date: approximately ${fmt(total3yr)}. Monthly transportation cost: ${fmt(mo)} — ${pct}% of gross monthly income. Financial health: ${state.fh}/100. The question: is the transportation portfolio optimized for the next three years?`;
+   },
+   context:'Under 15% of gross income to transportation is the target. Above 20% is a financial strain that limits savings, investing, and flexibility. The leverage: loan payoff, right-sizing the car, and optimizing fuel costs.',
+   extra:null,
+   options:[
+    {label:'Accelerate loan payoff — pay extra principal monthly',detail:'Every extra dollar reduces interest and shortens the term.',tag:'disciplined',unavail:()=>state.loanAmt<=0?'No loan outstanding.':null,
+     apply:()=>{const extra=150;const saved=Math.round(extra*12*.065*2);state.score+=12;state.fh+=8;state.totalCarSpend+=extra;log.push(`3yr audit: Paying ${fmt(extra)}/mo extra principal — accelerating loan payoff`);return{type:'ok',title:'Accelerate to freedom.',text:`${char.charName} adds $150/month to the principal payment. The loan pays off early, and ${fmt(saved)} in interest is avoided. When the loan clears, that entire monthly payment becomes investable cash flow — one of the most powerful financial transitions for people in their mid-20s.`};}},
+    {label:'Downgrade the car — sell current, buy cheaper reliable used',detail:'Reduce monthly payment and ongoing costs.',tag:'savvy',unavail:()=>state.monthlyPayment<200?'Car is already low-cost.':null,
+     apply:()=>{const saving=Math.round(state.monthlyPayment*.5);state.monthlyPayment-=saving;state.score+=8;state.fh+=6;log.push(`3yr audit: Downgraded car — saved ${fmt(saving)}/mo`);return{type:'ok',title:'Right-sizing is a legitimate strategy.',text:`${char.charName} sold the current car and bought a cheaper reliable used one. Monthly transportation drops by ${fmt(saving)}. Over 3 years that\'s ${fmt(saving*36)} — which can go to the emergency fund, student loans, or investing instead.`};}},
+    {label:'Optimize insurance — shop for lower premiums',detail:'Annual insurance shopping saves $200–400/year on average.',tag:'balanced',unavail:()=>null,
+     apply:()=>{const saving=25;state.monthlyIns-=saving;state.score+=7;state.fh+=5;log.push(`3yr audit: Shopped insurance — saved ${fmt(saving)}/mo`);return{type:'ok',title:'Insurance rates are not locked in.',text:`${char.charName} got competing quotes and found a $25/month reduction — ${fmt(saving*12)}/year. Auto insurance rates are highly competitive. Shopping annually or after any major life event (move, job change, better credit score) consistently yields savings.`};}},
+    {label:'Transportation is fine — focus optimization elsewhere',detail:'Transportation is under control. Other budget areas need attention.',tag:'neutral',unavail:()=>null,
+     apply:()=>{state.score+=4;state.fh+=3;log.push('3yr audit: Confirmed transportation within budget — shifting optimization focus');return{type:'ok',title:'Knowing when not to optimize.',text:`${char.charName} assessed transportation as under control — at or below the 15% guideline. Focusing optimization energy where it has the most impact is smart. Not every part of the budget needs constant attention. The transportation chapter is stable; the next one matters more.`};}}
+   ]
+  }
+];
+
+function startSim(){show('phase-sim');updateSticky('Round 1 of 8');updateDash();showRound(0);}
+
+function showRound(n){
+  currentRound=n;
+  const r=ROUNDS[n];
+  updateSticky('Round '+(n+1)+' of '+ROUNDS.length);
+  updateDash();
+  hide('consequence-card');show('round-card');
+  const ctx=typeof r.context==='function'?r.context():r.context;
+  const extraHTML=typeof r.extra==='function'?r.extra():r.extra||'';
+  let optsHTML='';
+  r.options.forEach((opt,i)=>{
+    const um=opt.unavail();
+    const dis=um?'disabled':'';
+    const detail=typeof opt.detail==='function'?opt.detail():opt.detail;
+    const lbl=typeof opt.label==='function'?opt.label():opt.label;
+    const dTxt=um?`<div class="odetail opt-det" style="color:#999;font-style:italic">${um}</div>`:`<div class="odetail opt-det">${detail}</div>`;
+    optsHTML+=`<button class="obtn opt" id="ob-${n}-${i}" ${dis}><div class="otag tag-${um?'unavailable':opt.tag}">${um?'UNAVAILABLE':opt.tag.toUpperCase()}</div><div class="olabel">${lbl}</div>${dTxt}</button>`;
+  });
+  const ngBanner=r.noGood?'<div class="nogood"><strong>⚠️ No good option this round.</strong> Every path has a cost. Choose the one with the best long-term logic.</div>':'';
+  $('round-card').innerHTML=`<div class="rhdr"><div class="rbadge">${n+1}</div><div><div class="rmonth">${r.month}</div><div class="rtitle-el" id="rtitle">${r.title}</div></div></div>${ngBanner}<div class="situation">${r.situation()}</div>${extraHTML}<div class="ctxbox"><strong>Context:</strong> ${ctx}</div><div class="olist">${optsHTML}</div>`;
+  r.options.forEach((opt,i)=>{
+    const btn=$('ob-'+n+'-'+i);
+    if(btn&&!btn.disabled)btn.onclick=()=>pick(n,i);
+  });
+}
+
+function pick(rIdx,oIdx){
+  const r=ROUNDS[rIdx];
+  const result=r.options[oIdx].apply();
+  r.options.forEach((_,i)=>{const b=$('ob-'+rIdx+'-'+i);if(b){b.disabled=true;b.style.opacity=i===oIdx?'1':'0.35';}});
+  const cc=$('consequence-card');
+  $('con-banner').className='cbanner '+result.type;
+  $('con-title').textContent=result.title;
+  $('con-text').textContent=result.text;
+  cc.style.display='block';
+  genSave();show('save-panel');
+  const nb=$('next-btn');
+  const isLast=rIdx===ROUNDS.length-1;
+  nb.textContent=isLast?'See My Results →':'Continue →';
+  nb.onclick=isLast?showFinal:()=>showRound(rIdx+1);
+  try{cc.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
+}
+
+function genSave(){
+  $('save-out').value=buildSave();
+  const cb=$('save-copy-btn');cb.style.display='inline-block';
+  $('save-gen-btn').onclick=()=>{$('save-out').value=buildSave();cb.style.display='inline-block';};
+  cb.onclick=()=>{navigator.clipboard.writeText($('save-out').value).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('save-out').select();document.execCommand('copy');});};
+}
+function buildSave(){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const mo=totalMonthlyTransport();
+  return['=== LESSON 9 PROGRESS SAVE ===',`Date: ${now}`,`Student: ${char.studentName}`,`Character: ${char.charName} | Tier ${char.tier} — ${char.tierLabel}`,`Round: ${currentRound+1} of ${ROUNDS.length}`,'--- STATUS ---',`Savings: ${fmt(state.savings)}`,`Car: ${state.carType||'none'} @ ${fmt(state.carPrice)}`,`Monthly Payment: ${fmt(state.monthlyPayment)}`,`Monthly Transport Total: ${fmt(mo)}`,`Score: ${state.score}`,'--- LOG ---',...log.map((l,i)=>`${i+1}. ${l}`)].join('\n');
+}
+
+function showFinal(){
+  hide('phase-sim');show('phase-final');
+  const fc=$('final-card');if(fc)fc.style.display='block';
+  const rc=$('round-card');if(rc)rc.innerHTML='';
+  document.querySelectorAll('.ref-cn').forEach(el=>el.textContent=char.charName);
+  const sc=clamp(state.score,0,100);
+  const mo=totalMonthlyTransport();
+  const pct=Math.round(mo/(state.salary/12)*100);
+  state.transportPct=pct;
+  const total=state.totalCarSpend+mo*12;
+  let tn,td,tc;
+  if(sc>=80){tn='Smart Driver';td='Strong decisions throughout. Bought smart, financed short, avoided the traps. Transportation costs are controlled.';tc='#1B5E1B';}
+  else if(sc>=60){tn='Learning the Math';td='Good instincts with some costly decisions. The true cost framework is landing — apply it consistently going forward.';tc='#8B6914';}
+  else if(sc>=40){tn='Expensive Lessons';td='Some significant car-cost traps caught. Dealer add-ons, long loan terms, and negative equity rollover are expensive habits.';tc='#C45A00';}
+  else{tn='High-Cost Transportation';td:'Multiple high-cost decisions have compounded. The monthly transport budget is a significant constraint.';tc='#7A0000';}
+  fc.innerHTML=`<div class="fslabel">Final Score</div><div class="fsnum" id="final-score">${sc}</div><div class="fsname" style="color:${tc}">${tn}</div><div class="fsdesc">${td}</div><div class="fstats"><div class="fstat"><div class="fstat-label">Monthly Transport</div><div class="fstat-val">${fmt(mo)}/mo</div></div><div class="fstat"><div class="fstat-label">% of Income</div><div class="fstat-val" style="color:${pct>20?'#FF9999':pct>15?'#FFD700':'#90EE90'}">${pct}%</div></div><div class="fstat"><div class="fstat-label">Neg. Equity Trap?</div><div class="fstat-val" style="color:${state.tradeUpRollover?'#FF9999':'#90EE90'}">${state.tradeUpRollover?'Yes ⚠':'Avoided ✓'}</div></div></div>`;
+  $('f-log').innerHTML=log.map((l,i)=>`<div class="logitem">${i+1}. ${l}</div>`).join('');
+  $('export-gen-btn').onclick=function(){
+    const txt=buildExport(mo,pct,total);
+    $('export-out').value=txt;
+    const cb=$('export-copy-btn');cb.style.display='inline-block';
+    try{
+      localStorage.setItem('fs_student_name',char.studentName);localStorage.setItem('fs_character_name',char.charName);
+      localStorage.setItem('fs_tier',char.tier);localStorage.setItem('fs_tier_label',char.tierLabel);
+      localStorage.setItem('fs_savings',state.savings);localStorage.setItem('fs_fh',state.fh);
+      localStorage.setItem('fs_car_type',state.carType);localStorage.setItem('fs_monthly_transport',mo);
+      localStorage.setItem('fs_transport_pct',pct);localStorage.setItem('fs_neg_equity',state.tradeUpRollover);
+      localStorage.setItem('fs_passport',txt);localStorage.setItem('fs_lesson_09_complete','true');
+    }catch(e){}
+    cb.onclick=()=>{navigator.clipboard.writeText(txt).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('export-out').select();document.execCommand('copy');});};
+  };
+  try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
+}
+
+function buildExport(mo,pct,total){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const r1=$('ref1').value||'[No response]';const r2=$('ref2').value||'[No response]';const r3=$('ref3').value||'[No response]';
+  return[
+    '╔══════════════════════════════════════════════╗','║   FINANCIAL FOUNDATIONS — CHARACTER PASSPORT  ║','╚══════════════════════════════════════════════╝',
+    '',`STUDENT: ${char.studentName}`,`DATE: ${now}`,'',
+    '--- CHARACTER ---',`Name: ${char.charName}`,`Tier: ${char.tier} — ${char.tierLabel}`,'',
+    '--- FINANCES ---',
+    `Weekly Gross: ${fmt(TIERS[char.tier]?TIERS[char.tier].income:175)}`,
+    `Current Savings: ${fmt(state.savings)}`,`Financial Health: ${state.fh}/100`,
+    '--- TRANSPORTATION ---',
+    `Car Type: ${state.carType||'None'}`,
+    `Car Price Paid: ${fmt(state.carPrice)}`,
+    `Loan Term: ${state.loanTerm?state.loanTerm+' months':'None / Cash'}`,
+    `Monthly Payment: ${fmt(state.monthlyPayment)}`,
+    `Monthly Transport Total: ${fmt(mo)}`,
+    `Transport % of Income: ${pct}%`,
+    `Negative Equity Rollover: ${state.tradeUpRollover?'YES — rolled over':'No'}`,
+    `GAP Insurance: ${state.hasGap?'Yes':'No'}`,'',
+    '--- LESSON 9 RESULTS ---',`Final Score: ${clamp(state.score,0,100)}/100`,'',
+    '--- DECISION LOG ---',...log.map((l,i)=>`${i+1}. ${l}`),'',
+    '--- REFLECTION ---',`Q1: ${r1}`,`Q2: ${r2}`,`Q3: ${r3}`,'',
+    '--- LESSON STATUS ---',
+    '✓ Lessons 1–8: COMPLETE','✓ Lesson 9 — The True Cost of a Car: COMPLETE',
+    '  Lesson 10 — Renting vs. Buying: Pending','',
+    '══════════════════════════════════════════════','Paste this block at the top of your Google Doc.','══════════════════════════════════════════════'
+  ].join('\n');
+}
+</script>
+</body>
+</html>

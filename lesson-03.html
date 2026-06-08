@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 3 — Careers & Earning Potential | Financial Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#0b4ba0;--navy-dark:#1A2744;--red:#7A0000;--cream:#F5F2EC;--white:#fff;--muted:#555;--border:#D8D4CC;--green:#1B5E1B;--green-bg:#EFF7EF;--red-bg:#FDF0F0;--amber:#FFF3CD;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:#1A1A1A;line-height:1.6;font-size:16px;}
+#sticky{position:sticky;top:0;z-index:100;background:var(--navy-dark);color:white;padding:.65rem 1.25rem;display:none;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+#sticky.on{display:flex;}
+.s-brand{font-family:'Playfair Display',serif;font-size:.95rem;}.s-sub{font-size:.68rem;opacity:.6;margin-top:.1rem;}.s-right{font-size:.78rem;text-align:right;}
+.container{max-width:860px;margin:0 auto;padding:1.5rem 1.25rem;}
+.phase-hdr{background:linear-gradient(140deg,var(--navy-dark) 0%,var(--navy) 100%);color:white;padding:2.75rem 1.5rem 2.25rem;text-align:center;}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;opacity:.65;margin-bottom:.6rem;}
+.phase-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.1;margin-bottom:.55rem;}
+.phase-sub{font-size:1rem;opacity:.82;font-weight:300;}
+.psteps{display:flex;margin-bottom:2rem;border-bottom:2px solid var(--border);}
+.pstep{flex:1;text-align:center;padding:.45rem .2rem;font-size:.72rem;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;}
+.pstep.active{border-bottom-color:var(--navy);color:var(--navy);}.pstep.done{border-bottom-color:var(--green);color:var(--green);}
+.card{background:white;border-radius:8px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);padding:1.5rem;margin-bottom:1.25rem;}
+.card-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.6rem;}
+.card-sub{font-size:.87rem;color:var(--muted);margin-bottom:1rem;line-height:1.55;}
+.btn{display:inline-block;padding:.7rem 1.5rem;border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;border:none;min-height:44px;transition:opacity .15s,transform .1s;text-decoration:none;}
+.btn:hover{opacity:.88;transform:translateY(-1px);}.btn:active{transform:translateY(0);}
+.btn-primary{background:var(--navy);color:white;}.btn-secondary{background:white;color:var(--navy);border:2px solid var(--navy);}
+.btn-full{width:100%;text-align:center;display:block;}.btn-sm{padding:.45rem .9rem;font-size:.84rem;}
+.field-label{display:block;font-weight:600;font-size:.87rem;color:var(--navy-dark);margin-bottom:.4rem;}
+.field-input{width:100%;padding:.7rem .9rem;border:2px solid var(--border);border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:1rem;background:white;color:#1A1A1A;min-height:44px;}
+.field-input:focus{outline:none;border-color:var(--navy);}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.85rem;margin:1rem 0;}
+.tier-opt{border:2px solid var(--border);border-radius:8px;padding:1.1rem;cursor:pointer;transition:border-color .15s,background .15s;background:white;text-align:left;width:100%;}
+.tier-opt:hover{border-color:var(--navy);background:#f0f5ff;}.tier-opt.selected{border-color:var(--navy);background:#E8F0FB;}
+.ttag{font-size:.64rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:.25rem;}
+.tname{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:.25rem;}.tdetail{font-size:.78rem;color:var(--muted);line-height:1.45;}
+.t1{border-top:3px solid var(--red);}.t2{border-top:3px solid #C49A1A;}.t3{border-top:3px solid var(--green);}
+.t1 .ttag{color:var(--red);}.t2 .ttag{color:#8B6914;}.t3 .ttag{color:var(--green);}
+.tgl-row{display:flex;gap:.65rem;margin:.65rem 0;flex-wrap:wrap;}
+.tgl{border:2px solid var(--border);border-radius:6px;padding:.55rem 1rem;cursor:pointer;font-size:.88rem;font-weight:600;background:white;color:var(--muted);transition:all .15s;min-height:44px;}
+.tgl:hover{border-color:var(--navy);color:var(--navy);}.tgl.on{border-color:var(--navy);background:var(--navy);color:white;}
+.char-box{background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin:1rem 0;}
+.cb-name{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:.2rem;}
+.cb-tag{font-size:.7rem;opacity:.65;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;}
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;}
+.cb-stat{background:rgba(255,255,255,.08);border-radius:6px;padding:.65rem .85rem;}
+.cb-label{font-size:.62rem;opacity:.6;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem;}.cb-val{font-weight:700;font-size:.9rem;}
+/* READING */
+.read-art{background:white;border-radius:10px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);overflow:hidden;margin-bottom:1.25rem;}
+.read-hdr{background:var(--navy);color:white;padding:1.5rem;}
+.read-tag{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7;margin-bottom:.4rem;}
+.read-ttl{font-family:'Playfair Display',serif;font-size:1.5rem;line-height:1.2;}
+.read-body{padding:1.5rem;}
+.read-body p{margin-bottom:1rem;font-size:.93rem;line-height:1.7;color:#2A2A2A;}
+.read-body h3{font-weight:700;font-size:1rem;color:var(--navy-dark);margin:1.4rem 0 .5rem;}
+.pq{background:var(--amber);border-left:4px solid #C49A1A;padding:1rem 1.25rem;margin:1.25rem 0;border-radius:0 6px 6px 0;font-style:italic;font-size:.95rem;color:#5A3C00;line-height:1.65;}
+/* COMP COMPARISON */
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0;}
+.comp-card{border-radius:8px;border:2px solid var(--border);overflow:hidden;}
+.comp-hdr{padding:.75rem 1rem;font-weight:700;font-size:.9rem;}
+.comp-hdr.a{background:var(--navy);color:white;}.comp-hdr.b{background:#1B5E1B;color:white;}
+.comp-row{display:flex;justify-content:space-between;padding:.4rem 1rem;font-size:.84rem;border-bottom:1px solid var(--border);}
+.comp-row:last-child{border-bottom:none;}
+.comp-row.total{font-weight:700;background:#F8F8F8;}
+.comp-row span:last-child{font-weight:600;}
+.comp-win{color:#1B5E1B;}.comp-lose{color:var(--red);}
+/* NEGOTIATION SCRIPT */
+.nego-box{background:#F0F4F8;border-left:4px solid var(--navy);border-radius:0 8px 8px 0;padding:1.25rem;margin:1.25rem 0;}
+.nego-box h4{font-weight:700;color:var(--navy-dark);margin-bottom:.75rem;font-size:.9rem;}
+.nego-row{margin-bottom:.75rem;}
+.nego-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:.2rem;}
+.nego-label.before{color:var(--red);}.nego-label.after{color:var(--green);}
+.nego-text{font-size:.88rem;line-height:1.55;padding:.6rem .85rem;border-radius:6px;}
+.nego-text.before{background:var(--red-bg);border:1px solid #EEB8B8;}
+.nego-text.after{background:var(--green-bg);border:1px solid #A8D5A8;}
+/* GIG CALC */
+.gig-calc{background:var(--navy-dark);color:white;border-radius:8px;padding:1.25rem;margin:1.25rem 0;}
+.gig-title{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:.85rem;}
+.gig-row{display:flex;justify-content:space-between;padding:.35rem 0;font-size:.86rem;border-bottom:1px solid rgba(255,255,255,.1);}
+.gig-row:last-child{border-bottom:none;font-weight:700;font-size:.95rem;color:#90EE90;margin-top:.35rem;padding-top:.5rem;border-top:2px solid rgba(255,255,255,.2);}
+.gig-minus{color:#FF9999;}
+/* CAREER TABLE */
+.career-table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.85rem;}
+.career-table th{background:var(--navy);color:white;padding:.6rem .85rem;text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;}
+.career-table td{padding:.55rem .85rem;border-bottom:1px solid var(--border);}
+.career-table tr:last-child td{border-bottom:none;}
+.career-table tr:nth-child(even) td{background:#FAFAFA;}
+.salary-hi{color:var(--green);font-weight:700;}.salary-lo{color:var(--red);font-weight:700;}
+/* YN BOX */
+.yn-box{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.25rem;margin:1.25rem 0;}
+.yn-title{font-weight:700;color:var(--navy-dark);margin-bottom:.75rem;font-size:.95rem;}
+.yn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;}
+.yn-item{background:white;border-radius:6px;padding:.7rem;text-align:center;border:1px solid #BDD0F5;}
+.yn-val{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--navy);}
+.yn-label{font-size:.68rem;color:var(--muted);margin-top:.2rem;}
+/* QUIZ */
+.qcard{background:white;border-radius:10px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.qnum{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.4rem;font-weight:600;}
+.qq{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:1rem;line-height:1.45;}
+.qopts{display:flex;flex-direction:column;gap:.5rem;}
+.qopt{padding:.7rem 1rem;border:2px solid var(--border);border-radius:6px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:.9rem;background:white;transition:border-color .15s,background .15s;text-align:left;min-height:44px;line-height:1.4;width:100%;}
+.qopt:hover:not(:disabled){border-color:var(--navy);background:#f0f5ff;}
+.qopt.correct{border-color:var(--green)!important;background:var(--green-bg)!important;color:var(--green);font-weight:700;}
+.qopt.incorrect{border-color:var(--red)!important;background:var(--red-bg)!important;color:var(--red);}
+.qfb{margin-top:.75rem;padding:.75rem 1rem;border-radius:6px;font-size:.87rem;display:none;line-height:1.55;}
+.qfb.show{display:block;}.qfb.ok{background:var(--green-bg);color:var(--green);border:1px solid #A8D5A8;}.qfb.bad{background:var(--red-bg);color:var(--red);border:1px solid #EEB8B8;}
+/* DASHBOARD */
+#dashboard{background:white;border-radius:8px;border:1px solid var(--border);padding:1rem 1.25rem;margin-bottom:1.25rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.drow{display:flex;gap:1rem;flex-wrap:wrap;}
+.ditem{flex:1;min-width:110px;}
+.dlabel{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.3rem;font-weight:600;}
+.dval{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy-dark);}
+.dval.sm{font-family:'Source Sans 3',sans-serif;font-size:.88rem;}
+.btrack{background:#E5E5E5;border-radius:3px;height:6px;margin-top:.3rem;overflow:hidden;}
+.bfill{height:100%;border-radius:3px;transition:width .4s ease,background .4s;}
+/* ROUND */
+.rhdr{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;}
+.rbadge{background:var(--navy);color:white;font-family:'Playfair Display',serif;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;flex-shrink:0;}
+.rmonth{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+.rtitle-el{font-weight:700;font-size:1.1rem;color:var(--navy-dark);}
+.situation{background:#F0F4F8;border-left:4px solid var(--navy);border-radius:0 6px 6px 0;padding:1rem 1.25rem;margin:1rem 0;font-size:.93rem;line-height:1.65;color:#2A2A2A;}
+.ctxbox{background:var(--amber);border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;line-height:1.55;color:#5A3C00;}
+.ctxbox strong{color:#3A2000;}
+.nogood{background:var(--red-bg);border:1px solid #EEB8B8;border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;color:var(--red);}
+/* OFFER CARDS IN SIM */
+.offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin:.85rem 0;}
+.offer-card{border:2px solid var(--border);border-radius:8px;padding:1rem;background:white;}
+.offer-title{font-weight:700;font-size:.9rem;color:var(--navy-dark);margin-bottom:.65rem;}
+.offer-row{display:flex;justify-content:space-between;font-size:.82rem;padding:.2rem 0;border-bottom:1px solid #F0F0F0;}
+.offer-row:last-child{border-bottom:none;font-weight:700;margin-top:.3rem;padding-top:.4rem;border-top:2px solid var(--border);}
+/* OPTIONS */
+.olist{display:flex;flex-direction:column;gap:.65rem;margin:1rem 0;}
+.obtn{border:2px solid var(--border);border-radius:8px;padding:1rem 1.1rem;cursor:pointer;text-align:left;background:white;font-family:'Source Sans 3',sans-serif;transition:border-color .15s,background .15s,opacity .15s;min-height:44px;width:100%;}
+.obtn:not(:disabled):hover{border-color:var(--navy);background:#f0f5ff;}
+.obtn:disabled{opacity:.4;cursor:not-allowed;background:#f8f8f8;}
+.otag{display:inline-block;font-size:.62rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700;padding:.12rem .5rem;border-radius:8px;margin-bottom:.3rem;}
+.tag-balanced{background:#E8F0FB;color:var(--navy);}.tag-disciplined{background:var(--green-bg);color:var(--green);}.tag-risky{background:var(--red-bg);color:var(--red);}
+.tag-savvy{background:#E3F2F9;color:#1565A0;}.tag-social{background:#FCE8F3;color:#9A1B6A;}.tag-neutral{background:#F0F0F0;color:#555;}
+.tag-cautious{background:var(--green-bg);color:var(--green);}.tag-unavailable{background:#F0F0F0;color:#999;}
+.olabel{font-weight:700;font-size:.97rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.odetail{font-size:.82rem;color:var(--muted);line-height:1.45;}
+/* CONSEQUENCE */
+#consequence-card{display:none;margin-top:1rem;}
+.cbanner{padding:1.1rem 1.25rem;border-radius:8px;margin-bottom:1rem;}
+.cbanner.ok{background:var(--green-bg);border:1px solid #A8D5A8;}.cbanner.warning{background:var(--amber);border:1px solid #E5CB6A;}.cbanner.danger{background:var(--red-bg);border:1px solid #EEB8B8;}
+.ctitle{font-weight:700;font-size:1rem;margin-bottom:.35rem;}
+.cbanner.ok .ctitle{color:var(--green);}.cbanner.warning .ctitle{color:#7A5000;}.cbanner.danger .ctitle{color:var(--red);}
+.ctext{font-size:.88rem;line-height:1.6;}
+#save-panel{display:none;background:white;border:2px dashed var(--border);border-radius:8px;padding:1.25rem;margin:.75rem 0;}
+.stitle{font-weight:700;font-size:.95rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.ssub{font-size:.79rem;color:var(--muted);margin-bottom:.75rem;}
+#save-out{width:100%;height:80px;font-family:monospace;font-size:.76rem;border:1px solid var(--border);border-radius:4px;padding:.5rem;resize:none;color:#2A2A2A;background:#FAFAFA;}
+.sbtns{display:flex;gap:.6rem;margin-top:.6rem;flex-wrap:wrap;}
+/* FINAL */
+.fsc{background:var(--navy-dark);color:white;border-radius:10px;padding:2rem;text-align:center;margin-bottom:1.25rem;}
+.fslabel{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;opacity:.65;margin-bottom:.5rem;}
+.fsnum{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:700;line-height:1;margin-bottom:.4rem;}
+.fsname{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;}
+.fsdesc{font-size:.87rem;opacity:.82;line-height:1.6;max-width:480px;margin:0 auto;}
+.fstats{margin-top:1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;}
+.fstat{background:rgba(255,255,255,.1);border-radius:6px;padding:.75rem;}
+.fstat-label{font-size:.62rem;opacity:.65;text-transform:uppercase;letter-spacing:.08em;}
+.fstat-val{font-weight:700;font-size:.95rem;margin-top:.2rem;}
+.ref-card{background:white;border-radius:8px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem;}
+.ref-q{font-weight:700;color:var(--navy-dark);margin-bottom:.65rem;font-size:.95rem;line-height:1.45;}
+.ref-ta{width:100%;border:2px solid var(--border);border-radius:6px;padding:.75rem;font-family:'Source Sans 3',sans-serif;font-size:.9rem;line-height:1.55;resize:vertical;min-height:80px;}
+.ref-ta:focus{outline:none;border-color:var(--navy);}
+.ref-item{margin-bottom:1.25rem;}.ref-item:last-child{margin-bottom:0;}
+.exp-sec{background:white;border-radius:10px;border:2px solid var(--navy);padding:1.75rem;margin-bottom:1.25rem;}
+.exp-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.3rem;}
+.exp-sub{font-size:.83rem;color:var(--muted);margin-bottom:1rem;line-height:1.5;}
+#export-out{width:100%;height:300px;font-family:monospace;font-size:.74rem;border:1px solid var(--border);border-radius:4px;padding:.75rem;resize:vertical;background:#FAFAFA;color:#2A2A2A;}
+.logitem{padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.84rem;color:#2A2A2A;line-height:1.5;}
+.logitem:last-child{border-bottom:none;}
+.nlcard{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.5rem;text-align:center;margin-bottom:2rem;}
+@media(max-width:580px){.tier-grid,.comp-grid,.offer-grid,.fstats{grid-template-columns:1fr;}.cb-grid{grid-template-columns:1fr;}.yn-grid{grid-template-columns:1fr 1fr;}.psteps{font-size:.62rem;}.career-table{font-size:.77rem;}}
+</style>
+</head>
+<body>
+<div id="sticky">
+  <div><div class="s-brand">Financial Foundations</div><div class="s-sub">Lesson 3 · Careers &amp; Earning Potential</div></div>
+  <div class="s-right"><div id="s-name"></div><div id="s-round" style="opacity:.65;font-size:.72rem;margin-top:.1rem"></div></div>
+</div>
+
+<!-- PASSPORT ENTRY -->
+<div id="phase-passport">
+  <div id="pp0">
+    <div class="phase-hdr">
+      <div class="eyebrow">Financial Foundations · Lesson 3 of 10</div>
+      <h1 class="phase-title">Careers &amp; Earning Potential</h1>
+      <p class="phase-sub">Salary vs. hourly, benefits, negotiation, gig work — and what the next decade of earning actually looks like.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep active">Your Name</div><div class="pstep">Character</div><div class="pstep">Confirm</div></div>
+      <div class="card" style="background:#E8F0FB;border-color:#BDD0F5">
+        <div class="card-title" style="color:var(--navy)">🪪 Bring Your Character Passport</div>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65">Get your Passport from your Google Doc. You'll need your character name, tier, current savings, and a couple of flags from Lesson 2.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">What should your teacher call you?</div>
+        <label class="field-label" for="name-input">Your Name</label>
+        <input class="field-input" id="name-input" type="text" placeholder="First Last" autocomplete="name">
+        <div style="margin-top:1.25rem"><button class="btn btn-primary btn-full" id="btn-pp0">Continue →</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="pp1" style="display:none">
+    <div class="phase-hdr">
+      <div class="eyebrow">Lesson 3 · Step 2 of 3</div>
+      <h1 class="phase-title">Enter Your Character Info</h1>
+      <p class="phase-sub">Copy these values from your Passport.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep active">Character</div><div class="pstep">Confirm</div></div>
+      <div class="card">
+        <label class="field-label" for="inp-cname">Character Name</label>
+        <input class="field-input" id="inp-cname" type="text" placeholder="e.g. Jordan Rivera" autocomplete="off" style="margin-bottom:1rem">
+        <div class="card-title" style="margin-top:.5rem">Economic Tier</div>
+        <div class="tier-grid">
+          <button class="tier-opt t1" id="t-btn-1"><div class="ttag">Tier 1</div><div class="tname">Tight</div><div class="tdetail">$175/week gross</div></button>
+          <button class="tier-opt t2" id="t-btn-2"><div class="ttag">Tier 2</div><div class="tname">Managing</div><div class="tdetail">$275/week gross</div></button>
+          <button class="tier-opt t3" id="t-btn-3"><div class="ttag">Tier 3</div><div class="tname">Comfortable</div><div class="tdetail">$375/week gross</div></button>
+        </div>
+        <label class="field-label" for="inp-savings" style="margin-top:.75rem">Current Savings (from Passport)</label>
+        <input class="field-input" id="inp-savings" type="number" placeholder="e.g. 620" min="0" max="9999" style="margin-bottom:1rem">
+        <div style="margin-bottom:.5rem">
+          <div class="field-label">W-4 status from Lesson 2?</div>
+          <div class="tgl-row">
+            <button class="tgl" data-grp="w4" data-val="exempt">Claimed Exempt</button>
+            <button class="tgl" data-grp="w4" data-val="one">1 allowance</button>
+            <button class="tgl" data-grp="w4" data-val="default">Default</button>
+          </div>
+        </div>
+        <div>
+          <div class="field-label">Missed payment on record?</div>
+          <div class="tgl-row">
+            <button class="tgl" data-grp="missed" data-val="false">No</button>
+            <button class="tgl" data-grp="missed" data-val="true">Yes</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-pp1" disabled>Continue →</button>
+    </div>
+  </div>
+  <div id="pp2" style="display:none">
+    <div class="phase-hdr">
+      <div class="eyebrow">Lesson 3 · Step 3 of 3</div>
+      <h1 class="phase-title">Character Confirmed</h1>
+      <p class="phase-sub">Here is who you are bringing into Lesson 3.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep done">Character</div><div class="pstep active">Confirm</div></div>
+      <div id="char-confirm-box"></div>
+      <div class="card" style="background:#E8F0FB;border-color:#BDD0F5">
+        <div class="card-title" style="color:var(--navy)">What Lesson 3 covers</div>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65">A short read on total compensation, negotiation, and the gig economy — then 8 simulation rounds covering job offers, salary negotiation, gig work reality, and long-term career planning. About 1 hour.</p>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-pp2">Start Reading →</button>
+    </div>
+  </div>
+</div>
+
+<!-- READING -->
+<div id="phase-read" style="display:none">
+  <div class="phase-hdr">
+    <div class="eyebrow">Lesson 3 · Before You Simulate</div>
+    <h1 class="phase-title">What You're Actually Worth</h1>
+    <p class="phase-sub">Salary is just the starting point.</p>
+  </div>
+  <div class="container">
+    <div class="read-art">
+      <div class="read-hdr">
+        <div class="read-tag">Personal Finance · Careers & Labor Economics</div>
+        <div class="read-ttl">How to Evaluate a Job Offer (And Why Most People Get It Wrong)</div>
+      </div>
+      <div class="read-body">
+        <p>Most people look at one number when they evaluate a job: the salary or hourly rate. That's a mistake. The real question is total compensation — everything the job pays you, directly and indirectly. Two jobs with different salaries can actually pay the same. Or the "lower-paying" one can be worth significantly more.</p>
+
+        <h3>Salary vs. Hourly: The Math That Matters</h3>
+        <p>A salary of $40,000 sounds like a lot compared to $18/hour. But $18 × 40 hours × 52 weeks = $37,440. Close — and with overtime or multiple jobs, the hourly worker can exceed the salaried one. The difference: salaried employees often work beyond 40 hours with no extra pay. Hourly workers must be paid for every hour over 40 (at 1.5x). Neither is automatically better — it depends on the role and the employer.</p>
+
+        <h3>Benefits Are Pay — Just Invisible Pay</h3>
+        <p>Here is the calculation most people miss. Two offers:</p>
+        <div class="comp-grid">
+          <div class="comp-card">
+            <div class="comp-hdr a">Offer A — $18/hour</div>
+            <div class="comp-row"><span>Annual salary</span><span>$37,440</span></div>
+            <div class="comp-row"><span>Health insurance</span><span class="comp-lose">Pay $4,800/yr</span></div>
+            <div class="comp-row"><span>401k match</span><span class="comp-lose">None</span></div>
+            <div class="comp-row"><span>Paid time off</span><span class="comp-lose">0 days</span></div>
+            <div class="comp-row total"><span>Real annual value</span><span class="comp-lose">$32,640</span></div>
+          </div>
+          <div class="comp-card">
+            <div class="comp-hdr b">Offer B — $16/hour</div>
+            <div class="comp-row"><span>Annual salary</span><span>$33,280</span></div>
+            <div class="comp-row"><span>Health insurance</span><span class="comp-win">+$7,000 value</span></div>
+            <div class="comp-row"><span>401k match (3%)</span><span class="comp-win">+$998</span></div>
+            <div class="comp-row"><span>10 days PTO</span><span class="comp-win">+$615 value</span></div>
+            <div class="comp-row total"><span>Real annual value</span><span class="comp-win">$41,893</span></div>
+          </div>
+        </div>
+        <p>Offer B pays <em>$2/hour less</em> and is worth nearly <em>$9,000 more per year</em>. Benefits are invisible pay — but they're real money.</p>
+
+        <h3>Negotiation: The $1,000 Conversation Most People Skip</h3>
+        <p>Most job offers are negotiable. Most people don't negotiate. The fear: the employer will rescind the offer. The reality: almost never happens when done professionally. The cost of not negotiating: if you accept $40,000 instead of negotiating to $42,000, that's $2,000 less per year — and future raises are often percentages of your base, so the gap compounds.</p>
+        <div class="nego-box">
+          <h4>What negotiation actually sounds like:</h4>
+          <div class="nego-row">
+            <div class="nego-label before">❌ Don't say:</div>
+            <div class="nego-text before">"I'm so grateful for this offer. I'll definitely take it. When do I start?"</div>
+          </div>
+          <div class="nego-row">
+            <div class="nego-label after">✓ Say instead:</div>
+            <div class="nego-text after">"Thank you for the offer — I'm genuinely excited about this role. Based on my research, similar positions in this area pay $42,000–$45,000. Given my [experience / skills / background], I was hoping we could get to $42,500. Is there flexibility?"</div>
+          </div>
+        </div>
+        <p>Three things make this work: (1) you researched the market rate first, (2) you gave a specific number, and (3) you asked a question instead of making a demand. This conversation takes five minutes and can be worth thousands of dollars per year for the rest of your career.</p>
+
+        <h3>The Gig Economy: Freedom Has a Price</h3>
+        <p>DoorDash, Uber, freelance work — these look lucrative on paper. $25/delivery, 3 deliveries/hour = $75/hour? No. Here's the real math on a typical gig shift:</p>
+        <div class="gig-calc">
+          <div class="gig-title">Gig Worker: True Hourly Rate</div>
+          <div class="gig-row"><span>Gross earnings (3 deliveries × $12 avg)</span><span>$36.00/hr</span></div>
+          <div class="gig-row"><span class="gig-minus">Self-employment tax (15.3%)</span><span class="gig-minus">−$5.51</span></div>
+          <div class="gig-row"><span class="gig-minus">Gas &amp; vehicle wear (~$0.21/mile, ~15mi/hr)</span><span class="gig-minus">−$3.15</span></div>
+          <div class="gig-row"><span class="gig-minus">No health insurance (value lost)</span><span class="gig-minus">−$7.00 equiv.</span></div>
+          <div class="gig-row"><span class="gig-minus">No unemployment insurance, no workers comp</span><span class="gig-minus">−$2.00 equiv.</span></div>
+          <div class="gig-row"><span>True effective hourly rate</span><span>≈ $18.34/hr</span></div>
+        </div>
+        <p>That's still real money — but it's half the advertised rate once you account for what a traditional employer covers. Gig work isn't bad. But going in without understanding these costs is how people end up earning less than minimum wage after expenses.</p>
+
+        <h3>What Different Careers Actually Pay</h3>
+        <table class="career-table">
+          <tr><th>Career Path</th><th>Education</th><th>Entry Level</th><th>Mid-Career</th><th>Timeline</th></tr>
+          <tr><td>Software Engineer</td><td>CS degree / bootcamp</td><td class="salary-hi">$70K–$90K</td><td class="salary-hi">$110K–$150K</td><td>4 yrs / 6 mo</td></tr>
+          <tr><td>Registered Nurse</td><td>2–4 yr nursing program</td><td class="salary-hi">$58K–$72K</td><td class="salary-hi">$80K–$100K</td><td>2–4 yrs</td></tr>
+          <tr><td>Electrician</td><td>Apprenticeship (4–5 yr)</td><td>$45K–$55K</td><td class="salary-hi">$75K–$95K</td><td>4–5 yrs</td></tr>
+          <tr><td>Teacher (public)</td><td>4-yr degree + cert</td><td>$42K–$52K</td><td>$58K–$72K</td><td>4–5 yrs</td></tr>
+          <tr><td>Social Worker</td><td>MSW (6 yrs total)</td><td class="salary-lo">$36K–$45K</td><td>$52K–$65K</td><td>6 yrs</td></tr>
+          <tr><td>Graphic Designer</td><td>Degree or portfolio</td><td class="salary-lo">$35K–$48K</td><td>$55K–$75K</td><td>2–4 yrs</td></tr>
+          <tr><td>HVAC Technician</td><td>Trade cert (1–2 yr)</td><td>$40K–$52K</td><td class="salary-hi">$65K–$85K</td><td>1–2 yrs</td></tr>
+        </table>
+        <p style="font-size:.82rem;color:var(--muted)">Salaries vary by location, employer, and experience. New York City rates are typically 15–30% higher than national averages. Green = strong starting pay. Red = lower starting pay that may still be worth it depending on your goals.</p>
+
+        <div class="yn-box" id="yn-box">
+          <div class="yn-title" id="yn-title">Your Character's Earning Snapshot</div>
+          <div class="yn-grid">
+            <div class="yn-item"><div class="yn-val" id="yn-hourly">—</div><div class="yn-label">Current Hourly Rate</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-annual">—</div><div class="yn-label">Current Annual (52 wk)</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-net-wk">—</div><div class="yn-label">Weekly Take-Home</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-nego-target">—</div><div class="yn-label">10% Raise = This</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-savings">—</div><div class="yn-label">Current Savings</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-gig-rate">≈$18/hr</div><div class="yn-label">Gig True Rate</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin-bottom:1.25rem">
+      <div style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:.35rem">Check Your Understanding</div>
+      <div style="font-size:.85rem;opacity:.8">Three questions. All three right to proceed.</div>
+    </div>
+
+    <div class="qcard" id="qcard-0">
+      <div class="qnum">Question 1 of 3</div>
+      <div class="qq">Job A pays $50,000/year with health insurance (worth ~$7,000) and a 401k match ($2,000). Job B pays $55,000 with no benefits. Which has the higher total compensation?</div>
+      <div class="qopts" id="qopts-0">
+        <button class="qopt" data-q="0" data-a="false">Job B — $55,000 is obviously more</button>
+        <button class="qopt" data-q="0" data-a="true">Job A — $50,000 + $9,000 in benefits = $59,000 total</button>
+        <button class="qopt" data-q="0" data-a="false">They're about equal</button>
+        <button class="qopt" data-q="0" data-a="false">Can't compare — benefits aren't real money</button>
+      </div>
+      <div class="qfb" id="qfb-0"></div>
+    </div>
+
+    <div class="qcard" id="qcard-1" style="display:none">
+      <div class="qnum">Question 2 of 3</div>
+      <div class="qq">You receive a job offer for $40,000. Research shows similar roles in your area pay $43,000–$46,000. What's the best first move?</div>
+      <div class="qopts" id="qopts-1">
+        <button class="qopt" data-q="1" data-a="false">Accept immediately — don't risk losing the offer</button>
+        <button class="qopt" data-q="1" data-a="true">Thank them, cite market research, and counter-propose $43,000</button>
+        <button class="qopt" data-q="1" data-a="false">Decline — if they offered below market, they're not a good employer</button>
+        <button class="qopt" data-q="1" data-a="false">Ask for $60,000 — aim high</button>
+      </div>
+      <div class="qfb" id="qfb-1"></div>
+    </div>
+
+    <div class="qcard" id="qcard-2" style="display:none">
+      <div class="qnum">Question 3 of 3</div>
+      <div class="qq">What is the biggest hidden financial disadvantage of gig work compared to traditional employment?</div>
+      <div class="qopts" id="qopts-2">
+        <button class="qopt" data-q="2" data-a="false">You work fewer hours</button>
+        <button class="qopt" data-q="2" data-a="false">You can't get a raise</button>
+        <button class="qopt" data-q="2" data-a="true">You pay both the employee and employer share of FICA (15.3%) and receive no employer-provided benefits</button>
+        <button class="qopt" data-q="2" data-a="false">The work is harder and less reliable</button>
+      </div>
+      <div class="qfb" id="qfb-2"></div>
+    </div>
+
+    <div id="quiz-complete" style="display:none">
+      <div class="card" style="background:var(--green-bg);border:1px solid #A8D5A8;text-align:center">
+        <div style="font-size:1.8rem;margin-bottom:.5rem">✓</div>
+        <div style="font-weight:700;color:var(--green);font-size:1.05rem;margin-bottom:.35rem">Reading complete.</div>
+        <div style="font-size:.87rem;color:var(--muted)" id="quiz-summary"></div>
+      </div>
+      <button class="btn btn-primary btn-full btn-start" id="btn-start-sim" style="margin-top:.75rem">Start the Simulation →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SIMULATION -->
+<div id="phase-sim" style="display:none">
+  <div id="main" class="container" style="padding-top:1.25rem">
+    <div id="dashboard">
+      <div class="drow">
+        <div class="ditem"><div class="dlabel">Savings</div><div class="dval" id="d-savings">$—</div></div>
+        <div class="ditem"><div class="dlabel">Financial Health</div><div class="dval" id="d-fh">—</div><div class="btrack"><div class="bfill" id="d-fh-bar" style="width:50%"></div></div></div>
+        <div class="ditem"><div class="dlabel">Negotiated</div><div class="dval sm" id="d-nego">Not yet</div></div>
+        <div class="ditem"><div class="dlabel">Career Path</div><div class="dval sm" id="d-path">Undecided</div></div>
+      </div>
+    </div>
+    <div class="card" id="round-card"></div>
+    <div id="consequence-card">
+      <div id="cq-area"><div class="cbanner" id="con-banner"><div class="ctitle" id="con-title"></div><div class="ctext" id="con-text"></div></div></div>
+      <div id="save-panel">
+        <div class="stitle">💾 Save Your Progress</div>
+        <div class="ssub">Copy this into your Google Doc before closing the browser.</div>
+        <textarea id="save-out" readonly></textarea>
+        <div class="sbtns">
+          <button class="btn btn-secondary btn-sm" id="save-gen-btn">Refresh Snapshot</button>
+          <button class="btn btn-primary btn-sm" id="save-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="next-btn" style="margin-top:.75rem">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div id="phase-final" style="display:none">
+  <div class="phase-hdr"><div class="eyebrow">Lesson 3 Complete</div><h1 class="phase-title">Career Readiness Report</h1><p class="phase-sub">How the decisions played out — and what carries forward.</p></div>
+  <div class="container">
+    <div class="fsc" id="final-card"></div>
+    <div class="card"><div class="card-title">Decision Log</div><div id="f-log"></div></div>
+    <div class="ref-card">
+      <div class="card-title" style="margin-bottom:1rem">Reflection Questions</div>
+      <div class="ref-item rq"><div class="ref-q">1. Before this lesson, how did you think about job offers? What's one thing that will change about how you evaluate them going forward?</div><textarea class="ref-ta" id="ref1" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">2. <span class="ref-cn"></span> negotiated (or didn't) in this simulation. What was the outcome — and what would you have done differently?</div><textarea class="ref-ta" id="ref2" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">3. Looking at the career salary table in the reading, which path interests you most? What financial tradeoffs does that path involve?</div><textarea class="ref-ta" id="ref3" placeholder="Write your answer here..."></textarea></div>
+    </div>
+    <div class="exp-sec">
+      <div class="exp-title">🪪 Updated Character Passport + Lesson 3 Export</div>
+      <div class="exp-sub">Copy everything below into your Google Doc under a "Lesson 3" heading. Update your Passport at the top of your Doc. You'll need this for Lesson 4.</div>
+      <textarea id="export-out" readonly></textarea>
+      <div style="display:flex;gap:.75rem;margin-top:.85rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="export-gen-btn">Generate Passport &amp; Export</button>
+        <button class="btn btn-secondary" id="export-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+      </div>
+    </div>
+    <div class="nlcard">
+      <div style="font-weight:700;color:var(--navy-dark);margin-bottom:.35rem">Up Next: Lesson 4 — Banking &amp; Your Safety Net</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">Checking vs. savings, fees, overdraft traps, and the emergency fund that actually protects you. Bring your Passport.</div>
+      <a href="lesson-04.html" class="btn btn-primary btn-sm">Go to Lesson 4 →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const TIERS={1:{label:'Tight',income:175,hourly:8.75},2:{label:'Managing',income:275,hourly:13.75},3:{label:'Comfortable',income:375,hourly:18.75}};
+const QE=[
+  {ok:'Correct — total compensation includes salary plus the dollar value of all benefits. Job A pays significantly more in real terms.',bad:'Benefits are real money. Job A ($50K) + health insurance ($7K) + 401k match ($2K) = $59K total — more than Job B\'s $55K.'},
+  {ok:'Correct — cite market data, propose a specific number, and ask if there\'s flexibility. This is professional and expected.',bad:'Negotiating a job offer is standard practice. Employers expect it. Use market research to support a specific counter-proposal — it\'s a 5-minute conversation worth thousands per year.'},
+  {ok:'Correct — gig workers pay 15.3% SE tax (both employee and employer shares of FICA) and fund their own benefits, which dramatically reduces true take-home pay.',bad:'The biggest hidden cost of gig work is the 15.3% self-employment tax plus the cost of your own benefits. The nominal hourly rate can be nearly halved once real costs are accounted for.'}
+];
+let char={studentName:'',charName:'',tier:0,tierLabel:'',savings:0,w4:'default',missedPayment:false};
+let state={};
+let quizScore=0,currentQ=0,currentRound=0,log=[],selTier=0;
+const ppFlags={w4:null,missed:null};
+const $=id=>document.getElementById(id);
+function show(id){const e=$(id);if(e)e.style.display='block';}
+function hide(id){const e=$(id);if(e)e.style.display='none';}
+function fmt(n){return '$'+Math.round(n).toLocaleString();}
+function clamp(n,a,b){return Math.max(a,Math.min(b,n));}
+
+function initState(){
+  if(!char.tier)char.tier=1;
+  if(!char.charName)char.charName='Alex';
+  const t=TIERS[char.tier]||TIERS[1];
+  const netFactor=char.w4==='exempt'?0.90:0.87;
+  state={
+    savings:char.savings||t.income*2,
+    income:t.income,hourly:t.hourly,
+    weeklyNet:Math.round(t.income*netFactor),
+    score:100,fh:58,
+    missedPayment:char.missedPayment,
+    negotiated:false,
+    negotiationBonus:0,
+    gigWork:false,gigTaxOwed:0,
+    gotRaise:false,
+    networkBuilt:false,
+    careerPath:'',
+    unpaidInternship:false
+  };
+  log=[];
+}
+
+function updateDash(){
+  $('d-savings').textContent=fmt(state.savings);
+  $('d-fh').textContent=state.fh+'/100';
+  const pct=clamp(state.fh,0,100);
+  const bar=$('d-fh-bar');
+  bar.style.width=pct+'%';
+  bar.style.background=pct>=60?'var(--green)':pct>=35?'#C49A1A':'var(--red)';
+  $('d-nego').textContent=state.negotiated?'✓ Yes':'Not yet';
+  $('d-nego').style.color=state.negotiated?'var(--green)':'var(--muted)';
+  $('d-path').textContent=state.careerPath||'Undecided';
+  $('s-name').textContent=char.charName;
+}
+
+function updateSticky(t){$('s-round').textContent=t;$('sticky').className='on';}
+
+// PASSPORT
+$('name-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-pp0').click();});
+$('inp-cname').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-pp1').click();});
+
+$('btn-pp0').onclick=function(){
+  const n=$('name-input').value.trim();
+  if(!n){$('name-input').focus();return;}
+  char.studentName=n;hide('pp0');show('pp1');
+};
+
+[1,2,3].forEach(t=>{
+  $('t-btn-'+t).onclick=function(){
+    document.querySelectorAll('.tier-opt').forEach(el=>el.classList.remove('selected'));
+    this.classList.add('selected');selTier=t;checkReady();
+  };
+});
+
+document.querySelectorAll('.tgl').forEach(btn=>{
+  btn.onclick=function(){
+    const grp=this.dataset.grp;
+    document.querySelectorAll('.tgl[data-grp="'+grp+'"]').forEach(el=>el.classList.remove('on'));
+    this.classList.add('on');ppFlags[grp]=this.dataset.val;checkReady();
+  };
+});
+
+function checkReady(){
+  const cname=$('inp-cname').value.trim();
+  const ok=selTier&&cname&&ppFlags.w4!==null&&ppFlags.missed!==null;
+  const btn=$('btn-pp1');btn.disabled=!ok;if(ok)btn.textContent='Continue →';
+}
+$('inp-cname').addEventListener('input',checkReady);
+
+$('btn-pp1').onclick=function(){
+  const cname=$('inp-cname').value.trim();if(!cname||!selTier)return;
+  char.charName=cname;char.tier=selTier;char.tierLabel=TIERS[selTier].label;
+  char.savings=parseInt($('inp-savings').value)||TIERS[selTier].income*2;
+  char.w4=ppFlags.w4||'default';
+  char.missedPayment=ppFlags.missed==='true';
+  buildConfirm();hide('pp1');show('pp2');
+};
+
+function buildConfirm(){
+  const t=TIERS[char.tier];
+  $('char-confirm-box').innerHTML=`<div class="char-box"><div class="cb-name">${char.charName}</div><div class="cb-tag">Lesson 3 Entry · Tier ${char.tier} — ${char.tierLabel}</div><div class="cb-grid"><div class="cb-stat"><div class="cb-label">Weekly Income</div><div class="cb-val">${fmt(t.income)}/week</div></div><div class="cb-stat"><div class="cb-label">Hourly Rate</div><div class="cb-val">$${t.hourly}/hour</div></div><div class="cb-stat"><div class="cb-label">Savings</div><div class="cb-val">${fmt(char.savings)}</div></div><div class="cb-stat"><div class="cb-label">W-4 Status</div><div class="cb-val">${char.w4}</div></div></div></div>`;
+}
+$('btn-pp2').onclick=function(){hide('pp2');startReading();};
+
+// READING
+function startReading(){
+  const t=TIERS[char.tier];
+  $('yn-title').textContent=char.charName+"'s Earning Snapshot";
+  $('yn-hourly').textContent='$'+t.hourly+'/hr';
+  $('yn-annual').textContent=fmt(t.income*52);
+  $('yn-net-wk').textContent=fmt(t.income*0.87);
+  $('yn-nego-target').textContent=fmt(t.income*1.1*52)+'/yr';
+  $('yn-savings').textContent=fmt(char.savings);
+  show('phase-read');
+}
+
+document.querySelectorAll('.qopt').forEach(btn=>{
+  btn.onclick=function(){
+    const q=parseInt(this.dataset.q);if(q!==currentQ)return;
+    const opts=document.querySelectorAll('#qopts-'+q+' .qopt');
+    const fb=$('qfb-'+q);const correct=this.dataset.a==='true';
+    opts.forEach(o=>o.disabled=true);
+    this.className='qopt '+(correct?'correct':'incorrect');
+    fb.className='qfb show '+(correct?'ok':'bad');
+    if(correct){
+      quizScore++;
+      fb.innerHTML=`✓ ${QE[q].ok} <button class="btn btn-primary btn-sm" id="qnext-${q}" style="margin-top:.6rem;display:block">${q<2?'Next Question →':'See Results →'}</button>`;
+      $('qnext-'+q).onclick=()=>advQ(q);
+    } else {
+      fb.innerHTML=`✗ ${QE[q].bad} <button class="btn btn-secondary btn-sm" id="qretry-${q}" style="margin-top:.6rem;display:block">Try Again</button>`;
+      $('qretry-'+q).onclick=()=>retryQ(q);
+    }
+  };
+});
+function retryQ(q){document.querySelectorAll('#qopts-'+q+' .qopt').forEach(o=>{o.disabled=false;o.className='qopt';});$('qfb-'+q).className='qfb';}
+function advQ(q){
+  if(q<2){hide('qcard-'+q);currentQ=q+1;show('qcard-'+currentQ);}
+  else{hide('qcard-2');$('quiz-summary').textContent=`You got ${quizScore} out of 3. `+(quizScore===3?'Perfect. Now apply it.':quizScore===2?'Solid — the sim reinforces the rest.':'Use the simulation to see these concepts in action.');show('quiz-complete');}
+}
+$('btn-start-sim').onclick=function(){hide('phase-read');initState();startSim();};
+
+// ---- ROUNDS ----
+function offerCards(a,b){
+  return`<div class="offer-grid">
+  <div class="offer-card"><div class="offer-title" style="color:var(--navy)">Offer A</div>
+    ${a.rows.map(r=>`<div class="offer-row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}
+    <div class="offer-row"><span>Total value</span><span style="color:var(--navy)">${a.total}</span></div>
+  </div>
+  <div class="offer-card"><div class="offer-title" style="color:var(--green)">Offer B</div>
+    ${b.rows.map(r=>`<div class="offer-row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}
+    <div class="offer-row"><span>Total value</span><span style="color:var(--green)">${b.total}</span></div>
+  </div></div>`;
+}
+
+const ROUNDS=[
+  // R0: Two Job Offers
+  {month:'May · Senior Spring',title:'Two Summer Job Offers',noGood:false,
+   situation:()=>{
+    const hr=TIERS[char.tier].hourly;
+    const hiHr=(hr+2).toFixed(2);
+    const hiAnn=Math.round((hr+2)*40*12);
+    const loAnn=Math.round(hr*40*12);
+    return`Two summer job offers arrived on the same day. Both are full-time for the summer. On paper, Offer A pays $${hiHr}/hour — more than Offer B at $${hr}/hour. But the full picture is more complicated.`;
+   },
+   context:'Total compensation is not just the hourly rate. Benefits, flexibility, and growth opportunities are real financial value.',
+   extra:()=>{
+    const hr=TIERS[char.tier].hourly;
+    const hiHr=hr+2;
+    return offerCards(
+      {rows:[['Rate',`$${hiHr}/hr, 40hr/wk`],['Health insurance','None'],['PTO','0 days'],['401k match','None']],total:`≈ ${fmt(hiHr*40*12)} (but pay own health)`},
+      {rows:[['Rate',`$${hr}/hr, 40hr/wk`],['Health insurance','Included'],['PTO','5 days'],['401k match','2%']],total:`≈ ${fmt(hr*40*12+3500)} total value`}
+    );
+   },
+   options:[
+    {label:'Choose Offer A — higher hourly rate',detail:'More per hour, but no benefits.',tag:'risky',unavail:()=>null,
+     apply:()=>{const inc=Math.round((TIERS[char.tier].hourly+2)*40*4);state.savings+=inc*.15;state.score-=5;state.fh-=3;log.push(`Job offer: Chose Offer A (higher hourly, no benefits)`);return{type:'warning',title:'More per hour — but less in total.',text:`${char.charName} took the higher hourly rate without accounting for the benefits gap. When you add health insurance and the 401k match, Offer B was worth more annually. This is the most common job-offer mistake.`};}},
+    {label:'Choose Offer B — lower rate but benefits included',detail:'More total compensation when benefits are factored in.',tag:'savvy',unavail:()=>null,
+     apply:()=>{const inc=Math.round(TIERS[char.tier].hourly*40*4);state.savings+=inc*.2;state.score+=12;state.fh+=8;log.push(`Job offer: Chose Offer B — higher total compensation including benefits`);return{type:'ok',title:'Right call — total compensation wins.',text:`Lower hourly rate, but when health insurance ($3,500+ value) and the 401k match are included, Offer B pays more. ${char.charName} understood what the reading taught: benefits are invisible pay.`};}},
+    {label:'Negotiate Offer A up to match total compensation',detail:'Ask Offer A to improve the package to be competitive.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.savings+=Math.round(TIERS[char.tier].income*.2*8);state.score+=10;state.fh+=6;state.negotiated=true;state.negotiationBonus+=Math.round(TIERS[char.tier].hourly*40*4*.05);log.push(`Job offer: Negotiated Offer A package — won better deal`);return{type:'ok',title:'Negotiation win.',text:`${char.charName} went back to Offer A with specifics: "Offer B includes health coverage and PTO — can you match that, or adjust the rate to compensate?" They got a partial benefit or a rate bump. This is professional and expected.`};}},
+    {label:'Accept the first offer to arrive — stop overthinking',detail:'Just pick one. Both are fine.',tag:'neutral',unavail:()=>null,
+     apply:()=>{state.score-=3;log.push(`Job offer: Accepted first offer without comparing total compensation`);return{type:'warning',title:'Speed over strategy.',text:`Both jobs are legitimate. But deciding without comparing total compensation means leaving value on the table. The analysis takes 10 minutes. The financial difference can be thousands of dollars for a summer job.`};}}
+   ]
+  },
+  // R1: The Negotiation Test
+  {month:'June · Week 1',title:'The First Negotiation',noGood:false,
+   situation:()=>`${char.charName} has been at the summer job for a week when a coworker — hired at the same time — casually mentions they negotiated their starting rate up by $1.25/hour. ${char.charName} didn\'t negotiate. The manager who made the offers is still accessible.`,
+   context:'Negotiation is almost always possible — especially within the first few weeks before a role is fully locked in. The conversation is uncomfortable for about 2 minutes. The financial difference lasts the whole summer.',
+   extra:null,
+   options:[
+    {label:'Request a meeting and negotiate now',detail:'Cite the market rate, reference the coworker\'s rate (don\'t name them), and ask for an adjustment.',tag:'savvy',unavail:()=>null,
+     apply:()=>{const bonus=Math.round(TIERS[char.tier].hourly*.15*40*8);state.savings+=bonus;state.negotiated=true;state.negotiationBonus+=bonus;state.score+=15;state.fh+=8;log.push(`Negotiation: Successfully negotiated $${(TIERS[char.tier].hourly*.15).toFixed(2)}/hr bump — earned extra ${fmt(bonus)}`);return{type:'ok',title:'The conversation worked.',text:`${char.charName} scheduled a brief meeting, cited market data, and said: "I've learned similar roles here and locally pay a bit more — I'd love to discuss whether there's room to adjust." The manager bumped the rate. Extra ${fmt(bonus)} this summer. The discomfort lasted two minutes.`};}},
+    {label:'Wait until a performance review',detail:'Bring it up at the formal review. Less awkward.',tag:'cautious',unavail:()=>null,
+     apply:()=>{state.score+=2;log.push(`Negotiation: Delayed until performance review`);return{type:'warning',title:'Safer — but slower.',text:`The formal review is the "right" channel — but there may not be one this summer. And every week at the lower rate is money not earned. The discomfort of asking early is temporary. The financial difference is real.`};}},
+    {label:'Let it go — don\'t make it weird',detail:'It\'s a summer job. Not worth the awkwardness.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.score-=8;state.fh-=3;log.push(`Negotiation: Chose not to negotiate — left money on the table`);return{type:'danger',title:'A summer of under-earning.',text:`${char.charName} accepted a lower rate than what the employer already agreed to pay someone else doing the same job. The awkwardness would have lasted 2 minutes. The financial difference lasts the whole summer — and becomes a habit. Not negotiating once means not negotiating for years.`};}},
+    {label:'Ask HR if there\'s a formal process for salary review',detail:'Find out the right channel first.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.score+=6;state.fh+=3;log.push(`Negotiation: Inquired about salary review process — professional approach`);return{type:'ok',title:'Professional move.',text:`${char.charName} found out the process, scheduled accordingly, and entered the conversation prepared. Slightly slower than going direct — but shows workplace savvy.`};}}
+   ]
+  },
+  // R2: Gig Work Reality Check
+  {month:'June · Week 3',title:'The Gig Work Pitch',noGood:false,
+   situation:()=>`A friend texts: "You should try DoorDash on weekends. I made $180 last Saturday — that\'s like $22/hour." ${char.charName} is intrigued. Before deciding, they run the actual numbers.`,
+   context:'Gig work gross earnings look attractive. The true rate after self-employment tax (15.3%), vehicle expenses, and the value of missing employer benefits is significantly lower.',
+   extra:`<div class="gig-calc" style="margin:.85rem 0"><div class="gig-title">Your friend\'s $180 Saturday — real breakdown</div><div class="gig-row"><span>Gross earnings</span><span>$180.00</span></div><div class="gig-row"><span class="gig-minus">SE tax (15.3%)</span><span class="gig-minus">−$27.54</span></div><div class="gig-row"><span class="gig-minus">Gas & vehicle wear (~35 miles)</span><span class="gig-minus">−$7.35</span></div><div class="gig-row"><span class="gig-minus">No employer benefits (health, etc.)</span><span class="gig-minus">−$14.00 equiv.</span></div><div class="gig-row"><span>Real take-home after costs</span><span>≈ $131.11</span></div></div>`,
+   options:[
+    {label:'Do it — but set aside 15% for SE tax immediately',detail:'Take the gig income. Handle the tax correctly.',tag:'savvy',unavail:()=>null,
+     apply:()=>{const gross=150;const seTax=Math.round(gross*.153);const expenses=22;state.savings+=gross-seTax-expenses;state.gigWork=true;state.score+=8;state.fh+=5;log.push(`Gig work: Accepted with proper SE tax set-aside — earned approx ${fmt(gross-seTax-expenses)} real`);return{type:'ok',title:'Supplemental income, handled correctly.',text:`${char.charName} takes weekend DoorDash shifts, sets aside 15.3% for SE tax, tracks expenses. The real effective rate is lower than advertised — but it\'s genuine supplemental income on top of the main job. Managing it correctly is the key.`};}},
+    {label:'Do it — take all the cash, deal with taxes later',detail:'More money now. Worry about April when April comes.',tag:'risky',unavail:()=>null,
+     apply:()=>{const gross=150;state.savings+=gross;state.gigWork=true;state.gigTaxOwed+=Math.round(gross*.153*4);state.score-=5;log.push(`Gig work: Took all cash without setting aside SE tax — tax debt accumulating`);return{type:'danger',title:'The bill is building.',text:`$150 in the account feels good. But 15.3% SE tax is owed on every dollar of gig income. After four weekends that\'s roughly ${fmt(Math.round(150*.153*4))} owed at filing. "Deal with April in April" is how people owe the IRS money they\'ve already spent.`};}},
+    {label:'Skip it — you already have a job, don\'t overextend',detail:'The main job is enough. Don\'t add complexity.',tag:'cautious',unavail:()=>null,
+     apply:()=>{state.score+=3;log.push(`Gig work: Declined — maintained focus on main job`);return{type:'ok',title:'Reasonable call.',text:`${char.charName} isn\'t leaving money on the table — they\'re protecting time and energy for the primary job. If the extra income would have been mismanaged, this was the smarter move.`};}},
+    {label:'Do the math first — then decide next weekend',detail:'Research the real effective rate before committing.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.score+=6;state.fh+=5;log.push(`Gig work: Did math before committing — made informed decision`);return{type:'ok',title:'Smart first move.',text:`Running the actual numbers first — SE tax, gas, wear, benefits not covered — is exactly what the reading recommended. Whether the answer is yes or no, ${char.charName} is deciding with full information.`};}}
+   ]
+  },
+  // R3: The Unpaid Internship (No Good Option)
+  {month:'July · Week 1',title:'The Unpaid Internship Offer',noGood:true,
+   situation:()=>`A local firm in a field ${char.charName} is interested in offers an unpaid summer internship — 10 hours/week alongside the current job. No pay, but real experience, a professional reference, and a possible return offer after college. The alternative: keep those 10 hours and earn ${fmt(TIERS[char.tier].hourly*10)} more this summer.`,
+   context:'⚠️ No perfectly right answer. Unpaid internships have real financial costs and genuine career value. The right call depends on financial pressure and career goals.',
+   extra:null,
+   options:[
+    {label:'Accept the internship — career capital matters',detail:'Give up the income. Gain the experience and reference.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{const lost=Math.round(TIERS[char.tier].hourly*10*8);state.savings-=lost*.5;state.unpaidInternship=true;state.score+=8;state.fh+=5;state.networkBuilt=true;log.push(`Internship: Accepted unpaid role — invested in career capital, gave up ${fmt(lost)} in potential income`);return{type:'ok',title:'Real career investment — real cost.',text:`${char.charName} gains genuine experience, a professional reference, and visibility in a field they care about. The financial cost is real — ${fmt(lost)} in income not earned. But this is exactly the kind of tradeoff that opens doors long-term.`};}},
+    {label:'Decline — you need the income right now',detail:'Keep the paying hours. Internship is a luxury you can\'t afford.',tag:'cautious',unavail:()=>null,
+     apply:()=>{state.score+=4;state.fh+=2;log.push(`Internship: Declined unpaid role — financial constraints were real`);return{type:'ok',title:'A legitimate decision.',text:`Financial pressure is real. Choosing paid work over an unpaid internship isn\'t a failure — it\'s a priorities decision. ${char.charName} keeps earning, keeps saving. Career experience can be built other ways.`};}},
+    {label:'Negotiate — ask for a small stipend or academic credit',detail:'You bring real value. The experience is valuable but so is your time.',tag:'savvy',unavail:()=>null,
+     apply:()=>{const stipend=Math.round(50*8);state.savings+=stipend*.5;state.unpaidInternship=true;state.score+=12;state.fh+=7;state.networkBuilt=true;log.push(`Internship: Negotiated stipend for unpaid role — won partial compensation`);return{type:'ok',title:'The right instinct.',text:`${char.charName} asked whether there was any form of compensation — stipend, academic credit, or a flexible schedule to keep some paid hours. The firm provided a small stipend. Not full market rate, but a meaningful difference — and the negotiation itself showed exactly the kind of initiative they want in an intern.`};}},
+    {label:'Say yes, then quit in a week when it gets hard',detail:'Seems fine at first. Change your mind later.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.score-=12;state.social-=8;log.push(`Internship: Accepted then quit within a week — damaged professional reputation`);return{type:'danger',title:'This burned a bridge.',text:`Committing and quitting early is one of the fastest ways to damage a professional reputation. The firm told others. ${char.charName} lost the reference and the experience — and gained nothing. If you\'re not sure you can commit, say no upfront. It\'s more professional than walking out.`};}}
+   ]
+  },
+  // R4: The Raise Request
+  {month:'August · Week 2',title:'Asking for a Raise',noGood:false,
+   situation:()=>`Three months into the summer job. ${char.charName} has been on time every shift, taken extra hours when asked, and learned new responsibilities. The manager seems happy. Before the summer ends, there may be a part-time role during the school year — at the same rate. Is this the right time to ask for a raise?`,
+   context:'The end of a successful summer is one of the strongest negotiating positions a new worker ever has. They have leverage. Most people don\'t use it.',
+   extra:null,
+   options:[
+    {label:'Ask for a raise — you\'ve earned it with specifics',detail:'Document what you\'ve done. Request a specific rate. Ask before the offer is made.',tag:'savvy',unavail:()=>null,
+     apply:()=>{const raiseAmt=Math.round(TIERS[char.tier].hourly*.12*40*16);state.savings+=raiseAmt;state.gotRaise=true;state.score+=12;state.fh+=7;state.negotiated=true;log.push(`Raise: Successfully requested and received raise for part-time continuation`);return{type:'ok',title:'Raise secured — and deserved.',text:`${char.charName} came to the conversation prepared: "I\'ve taken on X responsibilities, worked Y extra shifts, and learned Z skills. I\'d love to continue part-time — and I was hoping we could discuss the rate." The manager said yes. ${fmt(raiseAmt)} in additional income for the part-time year.`};}},
+    {label:'Accept whatever they offer for part-time',detail:'You\'re grateful for the opportunity. Don\'t push it.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.score-=5;log.push(`Raise: Accepted part-time offer at same rate without negotiating`);return{type:'warning',title:'Gratitude is good. Agency is better.',text:`The employer wasn\'t going to fire ${char.charName} for asking. The worst-case outcome was "not right now" — and even that opens a future conversation. Accepting without asking doesn\'t just cost this year. It sets the baseline for every future rate.`};}},
+    {label:'Ask for a raise AND additional hours',detail:'You want more money AND more hours during the school year.',tag:'balanced',unavail:()=>null,
+     apply:()=>{const raiseAmt=Math.round(TIERS[char.tier].hourly*.08*40*8);state.savings+=raiseAmt;state.gotRaise=true;state.score+=8;state.fh+=4;state.negotiated=true;log.push(`Raise: Negotiated raise and hours — got partial agreement`);return{type:'ok',title:'Ambitious — and mostly successful.',text:`${char.charName} asked for both. The employer agreed to the raise but kept hours as scheduled. A partial win is still a win. The ask for hours opened a door for when school schedules allow more flexibility.`};}},
+    {label:'Not the right time — summer isn\'t over',detail:'Wait until the formal conversation about continuing.',tag:'cautious',unavail:()=>null,
+     apply:()=>{state.score+=3;log.push(`Raise: Waited for formal continuation conversation to negotiate`);return{type:'warning',title:'Timing is real — but don\'t wait too long.',text:`Waiting for the formal moment is professional. Just make sure that moment actually comes — and that ${char.charName} doesn\'t walk into it unprepared again.`};}}
+   ]
+  },
+  // R5: The Networking Opportunity
+  {month:'September · First Month of Senior Year',title:'The Informational Interview',noGood:false,
+   situation:()=>`A family friend who works in a field ${char.charName} is considering offers a 45-minute informational interview — a chance to ask real questions about the career, the path in, and what it pays at different levels. It requires taking a day off from work ($${TIERS[char.tier].hourly*8} in lost wages). The alternative: keep the shift, skip the conversation.`,
+   context:'An informational interview is one of the highest-ROI career investments a student can make. The financial cost is one shift. The potential return is career clarity, a professional contact, and a reference.',
+   extra:null,
+   options:[
+    {label:'Take the day off — attend the informational interview',detail:()=>'Cost: '+fmt(TIERS[char.tier].hourly*8)+' in lost wages. Gain: career clarity and professional contact.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{const lost=Math.round(TIERS[char.tier].hourly*8);state.savings-=lost*.5;state.networkBuilt=true;state.score+=12;state.fh+=8;log.push(`Networking: Attended informational interview — invested ${fmt(lost)} in career capital`);return{type:'ok',title:'High ROI on one afternoon.',text:`${char.charName} came with 10 prepared questions, learned what the path actually looks like, got an honest salary breakdown, and left with a professional contact who said "reach out when you\'re closer to graduating." That one conversation is worth far more than one shift.`};}},
+    {label:'Ask to do it virtually after work instead',detail:'Less disruption, still gets the conversation.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.networkBuilt=true;state.score+=8;state.fh+=4;log.push(`Networking: Arranged virtual informational interview — no income loss`);return{type:'ok',title:'Efficient and still valuable.',text:`${char.charName} kept the shift AND got the conversation. The professional was flexible. Virtual works. The key is that the conversation happened — the questions were asked, the contact was made.`};}},
+    {label:'Skip it — can\'t afford to miss a shift right now',detail:'Financial pressure is real. Keep the income.',tag:'cautious',unavail:()=>null,
+     apply:()=>{state.score+=2;log.push(`Networking: Declined informational interview due to income constraints`);return{type:'warning',title:'Real constraint — but look for alternatives.',text:`Sometimes money genuinely comes first. But the ask could have been: "Could we do this over video in the evening?" The decision to skip entirely is understandable. The failure to ask about alternatives is the actual missed opportunity.`};}},
+    {label:'Go but don\'t prepare any questions',detail:'Show up, listen, be grateful.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.score-=3;state.networkBuilt=false;log.push(`Networking: Attended informational interview unprepared — weak impression`);return{type:'danger',title:'Presence without preparation.',text:`${char.charName} showed up but had no specific questions. The conversation was pleasant but forgettable. The professional was polite but unlikely to follow up. An informational interview without preparation costs the same as one with preparation — but returns almost nothing. Prepare or don\'t go.`};}}
+   ]
+  },
+  // R6: Salary Research
+  {month:'October · Senior Year',title:'The Salary Research Moment',noGood:false,
+   situation:()=>`College apps are in. ${char.charName} is thinking seriously about career paths — and wants to understand what different directions actually pay. They find data on three paths that interest them. The question: how do they research accurately instead of just believing whatever number shows up first?`,
+   context:'Salary research is a skill. Sites like the Bureau of Labor Statistics, LinkedIn Salary, and Glassdoor give different numbers. Location, education, and experience matter enormously.',
+   extra:`<div class="ctxbox" style="margin:.85rem 0"><strong>Three paths on the radar:</strong><br>Path 1 — Nursing (RN): Entry $58–72K, strong demand, 2–4 year program<br>Path 2 — Software engineering: Entry $70–90K, high variability, 4-yr degree or bootcamp<br>Path 3 — HVAC technician: Entry $42–55K, 1–2 year cert, high local demand, overtime available</div>`,
+   options:[
+    {label:'Use BLS.gov + LinkedIn + local job postings — cross-reference three sources',detail:'The most accurate approach. Slower but reliable.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.score+=12;state.fh+=8;log.push(`Salary research: Cross-referenced BLS + LinkedIn + local postings — most accurate method`);return{type:'ok',title:'This is how you research accurately.',text:`Three sources give three angles: BLS shows national medians, LinkedIn shows what employers actually post, local postings show what\'s real in your market. When all three numbers are in the same range, you have reliable data. ${char.charName} now negotiates from a real foundation — not a rumor.`};}},
+    {label:'Google the salary and take the first number',detail:'Quick and easy. Good enough for now.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.score-=3;log.push(`Salary research: Relied on first Google result — potentially unreliable data`);return{type:'warning',title:'Fast — but likely wrong.',text:`The first salary number you find online is often from a salary aggregator site with self-reported data, limited samples, or outdated figures. For major career decisions, five minutes of cross-referencing is worth it. Wrong salary expectations lead to poor negotiation and real disappointment.`};}},
+    {label:'Ask someone actually doing the job',detail:'Primary source. The most honest number you\'ll find.',tag:'social',unavail:()=>null,
+     apply:()=>{state.score+=10;state.fh+=6;state.networkBuilt=true;log.push(`Salary research: Asked a practitioner directly — got realistic primary source data`);return{type:'ok',title:'Primary sources win.',text:`${char.charName} reached out (email, LinkedIn, the informational interview contact) and asked directly: "What does someone at your level actually earn?" This is the most honest data point you\'ll ever get. People are surprisingly willing to share, especially with students.`};}},
+    {label:'Focus on the passion, not the salary — the money will follow',detail:'Authenticity over optimization.',tag:'neutral',unavail:()=>null,
+     apply:()=>{state.score+=2;log.push(`Salary research: Deprioritized salary research — passion-first approach`);return{type:'warning',title:'Admirable instinct — but incomplete.',text:`"Follow your passion" ignores that financial stress is a major obstacle to doing anything well. Knowing what a field pays doesn\'t mean you have to chase the highest salary — it means you make the decision with full information. You can love nursing AND know it starts at $62K in your state.`};}}
+   ]
+  },
+  // R7: Career Path Decision
+  {month:'November · Application Season',title:'The Career Path Decision',noGood:false,
+   situation:()=>`College decisions are weeks away. ${char.charName} is deciding which direction to point toward — not the exact job, but the general path. Each has genuinely different financial trajectories. None is objectively better. All require a real plan.`,
+   context:'This decision shapes earning potential for the next decade. Understanding the financial trajectory — not just the salary — is how you make it wisely.',
+   extra:`<div class="ctxbox" style="margin:.85rem 0"><strong>What each path looks like financially:</strong><br>College (high-demand major): $0–$80K debt, 4 yrs before full income, $60–90K+ starting<br>College (passion/humanities): $0–$80K debt, 4 yrs, $35–55K starting — plan required<br>Trade school: $5–15K, 1–2 yrs, $42–55K starting, strong growth + overtime<br>Immediate work: Income now, slower credential building, advancement requires initiative</div>`,
+   options:[
+    {label:'College — competitive/high-demand field (nursing, CS, business, engineering)',detail:'Higher debt, higher ceiling, longer runway.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{state.score+=10;state.fh+=5;state.careerPath='College — high-demand';log.push(`Career path: Chose college in high-demand field — strong earning trajectory, real debt`);return{type:'ok',title:'High ceiling — real cost.',text:`${char.charName} is choosing a path with strong starting salaries and long-term growth. The debt is real — Lesson 6 will make that clearer. The key from here: go into it with eyes open, maximize aid, and have a repayment plan before graduation.`};}},
+    {label:'College — passion-driven field (arts, humanities, social science)',detail:'Real value — but requires career planning to translate.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.score+=8;state.fh+=3;state.careerPath='College — passion field';log.push(`Career path: Chose passion field in college — meaningful path, intentional planning required`);return{type:'ok',title:'Valuable path — with deliberate planning.',text:`${char.charName} isn\'t taking an easy route — they\'re taking a harder one. Passion fields require proactive career building: internships, networking, skill-stacking. The salary range is wide and depends heavily on initiative. This works. It requires more work.`};}},
+    {label:'Trade school — electrician, HVAC, plumber, welder',detail:'Lower debt, faster income, strong long-term earnings.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.score+=12;state.fh+=8;state.careerPath='Trade school';log.push(`Career path: Chose trade school — fastest path to strong income, minimal debt`);return{type:'ok',title:'Underrated — and financially very strong.',text:`${char.charName} chose one of the most financially sound paths available. Lower debt than a 4-year degree, faster to full income, strong starting salaries, high demand, and significant overtime potential. The social stigma around trades is a financial illusion — an electrician in NYC earns more than most college graduates.`};}},
+    {label:'Work full-time — build experience and skills immediately',detail:'Income now. Credentials come later, with intentionality.',tag:'cautious',unavail:()=>null,
+     apply:()=>{state.score+=6;state.fh+=3;state.careerPath='Immediate work';log.push(`Career path: Chose immediate full-time work — income now, credentials planned`);return{type:'ok',title:'A viable path — with a plan.',text:`${char.charName} enters the workforce directly. This is a real path — but it works only with intentional skill-building and eventual credential pursuit. Employers reward initiative. Starting at the bottom and growing is legitimate. The risk: doing this without a growth plan means staying at the bottom.`};}}
+   ]
+  }
+];
+
+function startSim(){
+  show('phase-sim');updateSticky('Round 1 of 8');updateDash();showRound(0);
+}
+
+function showRound(n){
+  currentRound=n;
+  const r=ROUNDS[n];
+  updateSticky(`Round ${n+1} of ${ROUNDS.length}`);
+  updateDash();
+  hide('consequence-card');show('round-card');
+  const ctx=typeof r.context==='function'?r.context():r.context;
+  let optsHTML='';
+  r.options.forEach((opt,i)=>{
+    const um=opt.unavail();
+    const dis=um?'disabled':'';
+    const detail=typeof opt.detail==='function'?opt.detail():opt.detail;
+    const dTxt=um?`<div class="odetail opt-det" style="color:#999;font-style:italic">${um}</div>`:`<div class="odetail opt-det">${detail}</div>`;
+    optsHTML+=`<button class="obtn opt" id="ob-${n}-${i}" ${dis}><div class="otag tag-${um?'unavailable':opt.tag}">${um?'UNAVAILABLE':opt.tag.toUpperCase()}</div><div class="olabel">${opt.label}</div>${dTxt}</button>`;
+  });
+  const ngBanner=r.noGood?'<div class="nogood"><strong>⚠️ No good option this round.</strong> Both choices involve a real tradeoff. Choose based on your priorities and explain why.</div>':'';
+  const extraHTML=typeof r.extra==='function'?r.extra():r.extra||'';
+  $('round-card').innerHTML=`<div class="rhdr"><div class="rbadge">${n+1}</div><div><div class="rmonth">${r.month}</div><div class="rtitle-el" id="rtitle">${r.title}</div></div></div>${ngBanner}<div class="situation">${r.situation()}</div>${extraHTML}<div class="ctxbox"><strong>Context:</strong> ${ctx}</div><div class="olist">${optsHTML}</div>`;
+  r.options.forEach((opt,i)=>{
+    const btn=$('ob-'+n+'-'+i);
+    if(btn&&!btn.disabled)btn.onclick=()=>pick(n,i);
+  });
+}
+
+function pick(rIdx,oIdx){
+  const r=ROUNDS[rIdx];
+  const result=r.options[oIdx].apply();
+  r.options.forEach((_,i)=>{
+    const b=$('ob-'+rIdx+'-'+i);
+    if(b){b.disabled=true;b.style.opacity=i===oIdx?'1':'0.35';}
+  });
+  const cc=$('consequence-card');
+  $('con-banner').className='cbanner '+result.type;
+  $('con-title').textContent=result.title;
+  $('con-text').textContent=result.text;
+  cc.style.display='block';
+  genSave();show('save-panel');
+  const nb=$('next-btn');
+  const isLast=rIdx===ROUNDS.length-1;
+  nb.textContent=isLast?'See My Results →':'Continue →';
+  nb.onclick=isLast?showFinal:()=>showRound(rIdx+1);
+  try{cc.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
+}
+
+function genSave(){
+  $('save-out').value=buildSave();
+  const cb=$('save-copy-btn');cb.style.display='inline-block';
+  $('save-gen-btn').onclick=()=>{$('save-out').value=buildSave();cb.style.display='inline-block';};
+  cb.onclick=()=>{navigator.clipboard.writeText($('save-out').value).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('save-out').select();document.execCommand('copy');});};
+}
+
+function buildSave(){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  return['=== LESSON 3 PROGRESS SAVE ===',`Date: ${now}`,`Student: ${char.studentName}`,`Character: ${char.charName} | Tier ${char.tier} — ${char.tierLabel}`,`Round: ${currentRound+1} of ${ROUNDS.length}`,'--- STATUS ---',`Savings: ${fmt(state.savings)}`,`Negotiated: ${state.negotiated}`,`Career Path: ${state.careerPath||'Undecided'}`,`Score: ${state.score}`,'--- LOG ---',...log.map((l,i)=>`${i+1}. ${l}`)].join('\n');
+}
+
+function showFinal(){
+  hide('phase-sim');show('phase-final');
+  const fc=$('final-card');if(fc)fc.style.display='block';
+  const rc=$('round-card');if(rc)rc.innerHTML='';
+  document.querySelectorAll('.ref-cn').forEach(el=>el.textContent=char.charName);
+  const sc=clamp(state.score,0,100);
+  let tn,td,tc;
+  if(sc>=80){tn='Career Ready';td='Strong decisions throughout. You understand total compensation, negotiation, and how to evaluate career paths with real data.';tc='#1B5E1B';}
+  else if(sc>=60){tn='Building Awareness';td='Good instincts in some areas, missed opportunities in others. The core concepts are landing — now comes applying them.';tc='#8B6914';}
+  else if(sc>=40){tn='Learning the Hard Way';td='Some costly decisions around negotiation and gig work. These are recoverable — but they require changing the default response next time.';tc='#C45A00';}
+  else{tn='Starting Over';td='Significant missed opportunities. The good news: understanding why these decisions were costly is more valuable than not having made them.';tc='#7A0000';}
+  fc.innerHTML=`<div class="fslabel">Final Score</div><div class="fsnum" id="final-score">${sc}</div><div class="fsname" style="color:${tc}">${tn}</div><div class="fsdesc">${td}</div><div class="fstats"><div class="fstat"><div class="fstat-label">Final Savings</div><div class="fstat-val">${fmt(state.savings)}</div></div><div class="fstat"><div class="fstat-label">Negotiated</div><div class="fstat-val">${state.negotiated?'✓ Yes':'✗ No'}</div></div><div class="fstat"><div class="fstat-label">Career Path</div><div class="fstat-val" style="font-size:.78rem;font-family:'Source Sans 3',sans-serif">${state.careerPath||'Undecided'}</div></div></div>`;
+  $('f-log').innerHTML=log.map((l,i)=>`<div class="logitem">${i+1}. ${l}</div>`).join('');
+  $('export-gen-btn').onclick=function(){
+    const txt=buildExport();
+    $('export-out').value=txt;
+    const cb=$('export-copy-btn');cb.style.display='inline-block';
+    try{localStorage.setItem('fs_student_name',char.studentName);localStorage.setItem('fs_character_name',char.charName);localStorage.setItem('fs_tier',char.tier);localStorage.setItem('fs_tier_label',char.tierLabel);localStorage.setItem('fs_savings',state.savings);localStorage.setItem('fs_fh',state.fh);localStorage.setItem('fs_missed_payment',state.missedPayment);localStorage.setItem('fs_negotiated',state.negotiated);localStorage.setItem('fs_career_path',state.careerPath||'Undecided');localStorage.setItem('fs_network_built',state.networkBuilt);localStorage.setItem('fs_gig_tax_owed',state.gigTaxOwed);localStorage.setItem('fs_passport',txt);localStorage.setItem('fs_lesson_03_complete','true');}catch(e){}
+    cb.onclick=()=>{navigator.clipboard.writeText(txt).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('export-out').select();document.execCommand('copy');});};
+  };
+  try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
+}
+
+function buildExport(){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const r1=$('ref1').value||'[No response]';
+  const r2=$('ref2').value||'[No response]';
+  const r3=$('ref3').value||'[No response]';
+  return['╔══════════════════════════════════════════════╗','║   FINANCIAL FOUNDATIONS — CHARACTER PASSPORT  ║','╚══════════════════════════════════════════════╝','',`STUDENT: ${char.studentName}`,`DATE: ${now}`,'','--- CHARACTER ---',`Name: ${char.charName}`,`Tier: ${char.tier} — ${char.tierLabel}`,'','--- FINANCES ---',`Weekly Gross: ${fmt(TIERS[char.tier]?TIERS[char.tier].income:175)}`,`Current Savings: ${fmt(state.savings)}`,`Financial Health: ${state.fh}/100`,`Missed Payment: ${state.missedPayment?'YES — affects Lesson 5':'No'}`,`Gig Tax Owed: ${state.gigTaxOwed>0?fmt(state.gigTaxOwed):'$0'}`,'','--- LESSON 3 OUTCOMES ---',`Negotiated: ${state.negotiated?'YES':' No'}`,`Network Built: ${state.networkBuilt?'YES':'No'}`,`Career Path Chosen: ${state.careerPath||'Undecided'}`,`Final Score: ${clamp(state.score,0,100)}/100`,'','--- DECISION LOG ---',...log.map((l,i)=>`${i+1}. ${l}`),'','--- REFLECTION ---',`Q1: ${r1}`,`Q2: ${r2}`,`Q3: ${r3}`,'','--- LESSON STATUS ---','✓ Lesson 1 — Budgeting & Cash Flow: COMPLETE','✓ Lesson 2 — Your First Paycheck: COMPLETE','✓ Lesson 3 — Careers & Earning Potential: COMPLETE','  Lesson 4 — Banking & Your Safety Net: Pending','  Lesson 5 — Credit: Scores & Cards: Pending','  Lesson 6 — Debt: Good, Bad & Student Loans: Pending','  Lesson 7 — Inflation & Investing: Pending','  Lesson 8 — Insurance: Pending','  Lesson 9 — The True Cost of a Car: Pending','  Lesson 10 — Renting vs. Buying: Pending','','══════════════════════════════════════════════','Paste this block at the top of your Google Doc.','══════════════════════════════════════════════'].join('\n');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 10 — Renting vs. Buying | Financial Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#0b4ba0;--navy-dark:#1A2744;--red:#7A0000;--cream:#F5F2EC;--white:#fff;--muted:#555;--border:#D8D4CC;--green:#1B5E1B;--green-bg:#EFF7EF;--red-bg:#FDF0F0;--amber:#FFF3CD;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:#1A1A1A;line-height:1.6;font-size:16px;}
+#sticky{position:sticky;top:0;z-index:100;background:var(--navy-dark);color:white;padding:.65rem 1.25rem;display:none;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+#sticky.on{display:flex;}.s-brand{font-family:'Playfair Display',serif;font-size:.95rem;}.s-sub{font-size:.68rem;opacity:.6;margin-top:.1rem;}.s-right{font-size:.78rem;text-align:right;}
+.container{max-width:860px;margin:0 auto;padding:1.5rem 1.25rem;}
+.phase-hdr{background:linear-gradient(140deg,var(--navy-dark) 0%,var(--navy) 100%);color:white;padding:2.75rem 1.5rem 2.25rem;text-align:center;}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;opacity:.65;margin-bottom:.6rem;}
+.phase-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.1;margin-bottom:.55rem;}
+.phase-sub{font-size:1rem;opacity:.82;font-weight:300;}
+.psteps{display:flex;margin-bottom:2rem;border-bottom:2px solid var(--border);}
+.pstep{flex:1;text-align:center;padding:.45rem .2rem;font-size:.72rem;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;}
+.pstep.active{border-bottom-color:var(--navy);color:var(--navy);}.pstep.done{border-bottom-color:var(--green);color:var(--green);}
+.card{background:white;border-radius:8px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);padding:1.5rem;margin-bottom:1.25rem;}
+.card-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.6rem;}
+.btn{display:inline-block;padding:.7rem 1.5rem;border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;border:none;min-height:44px;transition:opacity .15s,transform .1s;text-decoration:none;}
+.btn:hover{opacity:.88;transform:translateY(-1px);}.btn:active{transform:translateY(0);}
+.btn-primary{background:var(--navy);color:white;}.btn-secondary{background:white;color:var(--navy);border:2px solid var(--navy);}
+.btn-full{width:100%;text-align:center;display:block;}.btn-sm{padding:.45rem .9rem;font-size:.84rem;}
+.field-label{display:block;font-weight:600;font-size:.87rem;color:var(--navy-dark);margin-bottom:.4rem;}
+.field-input{width:100%;padding:.7rem .9rem;border:2px solid var(--border);border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:1rem;background:white;color:#1A1A1A;min-height:44px;}
+.field-input:focus{outline:none;border-color:var(--navy);}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.85rem;margin:1rem 0;}
+.tier-opt{border:2px solid var(--border);border-radius:8px;padding:1.1rem;cursor:pointer;transition:border-color .15s,background .15s;background:white;text-align:left;width:100%;}
+.tier-opt:hover{border-color:var(--navy);background:#f0f5ff;}.tier-opt.selected{border-color:var(--navy);background:#E8F0FB;}
+.ttag{font-size:.64rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:.25rem;}
+.tname{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:.25rem;}.tdetail{font-size:.78rem;color:var(--muted);line-height:1.45;}
+.t1{border-top:3px solid var(--red);}.t2{border-top:3px solid #C49A1A;}.t3{border-top:3px solid var(--green);}
+.t1 .ttag{color:var(--red);}.t2 .ttag{color:#8B6914;}.t3 .ttag{color:var(--green);}
+.tgl-row{display:flex;gap:.65rem;margin:.65rem 0;flex-wrap:wrap;}
+.tgl{border:2px solid var(--border);border-radius:6px;padding:.55rem 1rem;cursor:pointer;font-size:.88rem;font-weight:600;background:white;color:var(--muted);transition:all .15s;min-height:44px;}
+.tgl:hover{border-color:var(--navy);color:var(--navy);}.tgl.on{border-color:var(--navy);background:var(--navy);color:white;}
+.char-box{background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin:1rem 0;}
+.cb-name{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:.2rem;}
+.cb-tag{font-size:.7rem;opacity:.65;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;}
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;}
+.cb-stat{background:rgba(255,255,255,.08);border-radius:6px;padding:.65rem .85rem;}
+.cb-label{font-size:.62rem;opacity:.6;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem;}.cb-val{font-weight:700;font-size:.9rem;}
+.read-art{background:white;border-radius:10px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);overflow:hidden;margin-bottom:1.25rem;}
+.read-hdr{background:var(--navy);color:white;padding:1.5rem;}
+.read-tag{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7;margin-bottom:.4rem;}
+.read-ttl{font-family:'Playfair Display',serif;font-size:1.5rem;line-height:1.2;}
+.read-body{padding:1.5rem;}
+.read-body p{margin-bottom:1rem;font-size:.93rem;line-height:1.7;color:#2A2A2A;}
+.read-body h3{font-weight:700;font-size:1rem;color:var(--navy-dark);margin:1.4rem 0 .5rem;}
+.pq{background:var(--amber);border-left:4px solid #C49A1A;padding:1rem 1.25rem;margin:1.25rem 0;border-radius:0 6px 6px 0;font-style:italic;font-size:.95rem;color:#5A3C00;line-height:1.65;}
+.amort-bars{margin:1.25rem 0;}
+.ab-row{display:flex;align-items:center;gap:.85rem;margin-bottom:.55rem;}
+.ab-label{font-size:.78rem;color:var(--muted);min-width:60px;text-align:right;}
+.ab-wrap{flex:1;display:flex;border-radius:4px;overflow:hidden;height:28px;}
+.ab-interest{background:#C45A00;display:flex;align-items:center;justify-content:flex-end;padding-right:.4rem;font-size:.68rem;font-weight:700;color:white;}
+.ab-principal{background:var(--green);display:flex;align-items:center;padding-left:.4rem;font-size:.68rem;font-weight:700;color:white;}
+.tco-compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0;}
+.tco-col{border-radius:8px;overflow:hidden;border:2px solid var(--border);}
+.tco-hdr{padding:.75rem 1rem;font-weight:700;font-size:.88rem;color:white;}
+.tco-hdr.rent{background:#1565A0;}.tco-hdr.buy{background:var(--green);}
+.tco-body{padding:.85rem 1rem;}
+.tco-row{font-size:.82rem;padding:.28rem 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;}
+.tco-row:last-child{border-bottom:none;font-weight:700;font-size:.87rem;}
+.tco-row.good{color:var(--green);}.tco-row.bad{color:var(--red);}
+.dp-compare{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin:.85rem 0;}
+.dpc-col{border-radius:8px;padding:1rem;border:2px solid var(--border);}
+.dpc-col.conv{border-color:var(--green);background:var(--green-bg);}
+.dpc-col.fha{border-color:#C49A1A;background:var(--amber);}
+.dpc-name{font-weight:700;font-size:.88rem;margin-bottom:.5rem;}
+.dpc-col.conv .dpc-name{color:var(--green);}.dpc-col.fha .dpc-name{color:#8B6914;}
+.dpc-row{font-size:.82rem;padding:.22rem 0;border-bottom:1px solid rgba(0,0,0,.1);}
+.dpc-row:last-child{border-bottom:none;}
+.dti-box{background:var(--red-bg);border:1px solid #EEB8B8;border-radius:8px;padding:1.1rem;margin:.75rem 0;}
+.dti-title{font-weight:700;color:var(--red);font-size:.88rem;margin-bottom:.65rem;}
+.dti-row{display:flex;justify-content:space-between;font-size:.84rem;padding:.3rem 0;border-bottom:1px solid #F5D5D5;}
+.dti-row:last-child{border-bottom:none;font-weight:700;}
+.mort-compare{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin:.85rem 0;}
+.mc-col{border-radius:8px;padding:1rem;border:2px solid var(--border);}
+.mc-col.yr30{border-color:#1565A0;background:#E8F0FB;}
+.mc-col.yr15{border-color:var(--green);background:var(--green-bg);}
+.mc-name{font-weight:700;font-size:.88rem;margin-bottom:.45rem;}
+.mc-col.yr30 .mc-name{color:#1565A0;}.mc-col.yr15 .mc-name{color:var(--green);}
+.mc-row{font-size:.82rem;padding:.22rem 0;border-bottom:1px solid rgba(0,0,0,.1);}
+.mc-row:last-child{border-bottom:none;}
+.insp-box{background:var(--amber);border:1px solid #E5CB6A;border-radius:8px;padding:1.1rem;margin:.75rem 0;}
+.ib2-title{font-weight:700;color:#7A5000;font-size:.88rem;margin-bottom:.6rem;}
+.ib2-row{display:flex;justify-content:space-between;font-size:.84rem;padding:.3rem 0;border-bottom:1px solid #E5CB6A;}
+.ib2-row:last-child{border-bottom:none;font-weight:700;}
+.equity-box{background:var(--green-bg);border:2px solid var(--green);border-radius:8px;padding:1.1rem;margin:.75rem 0;}
+.eq-title{font-weight:700;color:var(--green);font-size:.95rem;margin-bottom:.65rem;}
+.eq-row{display:flex;justify-content:space-between;font-size:.85rem;padding:.3rem 0;border-bottom:1px solid #C8E8C8;}
+.eq-row:last-child{border-bottom:none;font-weight:700;color:var(--green);margin-top:.3rem;padding-top:.4rem;border-top:2px solid #A8D5A8;}
+.yn-box{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.25rem;margin:1.25rem 0;}
+.yn-title{font-weight:700;color:var(--navy-dark);margin-bottom:.75rem;font-size:.95rem;}
+.yn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;}
+.yn-item{background:white;border-radius:6px;padding:.7rem;text-align:center;border:1px solid #BDD0F5;}
+.yn-val{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--navy);}
+.yn-label{font-size:.68rem;color:var(--muted);margin-top:.2rem;}
+.qcard{background:white;border-radius:10px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.qnum{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.4rem;font-weight:600;}
+.qq{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:1rem;line-height:1.45;}
+.qopts{display:flex;flex-direction:column;gap:.5rem;}
+.qopt{padding:.7rem 1rem;border:2px solid var(--border);border-radius:6px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:.9rem;background:white;transition:border-color .15s,background .15s;text-align:left;min-height:44px;line-height:1.4;width:100%;}
+.qopt:hover:not(:disabled){border-color:var(--navy);background:#f0f5ff;}
+.qopt.correct{border-color:var(--green)!important;background:var(--green-bg)!important;color:var(--green);font-weight:700;}
+.qopt.incorrect{border-color:var(--red)!important;background:var(--red-bg)!important;color:var(--red);}
+.qfb{margin-top:.75rem;padding:.75rem 1rem;border-radius:6px;font-size:.87rem;display:none;line-height:1.55;}
+.qfb.show{display:block;}.qfb.ok{background:var(--green-bg);color:var(--green);border:1px solid #A8D5A8;}.qfb.bad{background:var(--red-bg);color:var(--red);border:1px solid #EEB8B8;}
+#dashboard{background:white;border-radius:8px;border:1px solid var(--border);padding:1rem 1.25rem;margin-bottom:1.25rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.drow{display:flex;gap:1rem;flex-wrap:wrap;}
+.ditem{flex:1;min-width:110px;}
+.dlabel{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.3rem;font-weight:600;}
+.dval{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy-dark);}
+.dval.sm{font-family:'Source Sans 3',sans-serif;font-size:.88rem;}
+.btrack{background:#E5E5E5;border-radius:3px;height:6px;margin-top:.3rem;overflow:hidden;}
+.bfill{height:100%;border-radius:3px;transition:width .4s ease,background .4s;}
+.rhdr{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;}
+.rbadge{background:var(--navy);color:white;font-family:'Playfair Display',serif;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;flex-shrink:0;}
+.rmonth{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+.rtitle-el{font-weight:700;font-size:1.1rem;color:var(--navy-dark);}
+.situation{background:#F0F4F8;border-left:4px solid var(--navy);border-radius:0 6px 6px 0;padding:1rem 1.25rem;margin:1rem 0;font-size:.93rem;line-height:1.65;color:#2A2A2A;}
+.ctxbox{background:var(--amber);border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;line-height:1.55;color:#5A3C00;}
+.ctxbox strong{color:#3A2000;}
+.nogood{background:var(--red-bg);border:1px solid #EEB8B8;border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;color:var(--red);}
+.olist{display:flex;flex-direction:column;gap:.65rem;margin:1rem 0;}
+.obtn{border:2px solid var(--border);border-radius:8px;padding:1rem 1.1rem;cursor:pointer;text-align:left;background:white;font-family:'Source Sans 3',sans-serif;transition:border-color .15s,background .15s,opacity .15s;min-height:44px;width:100%;}
+.obtn:not(:disabled):hover{border-color:var(--navy);background:#f0f5ff;}
+.obtn:disabled{opacity:.4;cursor:not-allowed;background:#f8f8f8;}
+.otag{display:inline-block;font-size:.62rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700;padding:.12rem .5rem;border-radius:8px;margin-bottom:.3rem;}
+.tag-balanced{background:#E8F0FB;color:var(--navy);}.tag-disciplined{background:var(--green-bg);color:var(--green);}.tag-risky{background:var(--red-bg);color:var(--red);}
+.tag-savvy{background:#E3F2F9;color:#1565A0;}.tag-social{background:#FCE8F3;color:#9A1B6A;}.tag-neutral{background:#F0F0F0;color:#555;}
+.tag-cautious{background:var(--green-bg);color:var(--green);}.tag-unavailable{background:#F0F0F0;color:#999;}
+.olabel{font-weight:700;font-size:.97rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.odetail{font-size:.82rem;color:var(--muted);line-height:1.45;}
+#consequence-card{display:none;margin-top:1rem;}
+.cbanner{padding:1.1rem 1.25rem;border-radius:8px;margin-bottom:1rem;}
+.cbanner.ok{background:var(--green-bg);border:1px solid #A8D5A8;}.cbanner.warning{background:var(--amber);border:1px solid #E5CB6A;}.cbanner.danger{background:var(--red-bg);border:1px solid #EEB8B8;}
+.ctitle{font-weight:700;font-size:1rem;margin-bottom:.35rem;}
+.cbanner.ok .ctitle{color:var(--green);}.cbanner.warning .ctitle{color:#7A5000;}.cbanner.danger .ctitle{color:var(--red);}
+.ctext{font-size:.88rem;line-height:1.6;}
+#save-panel{display:none;background:white;border:2px dashed var(--border);border-radius:8px;padding:1.25rem;margin:.75rem 0;}
+.stitle{font-weight:700;font-size:.95rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.ssub{font-size:.79rem;color:var(--muted);margin-bottom:.75rem;}
+#save-out{width:100%;height:80px;font-family:monospace;font-size:.76rem;border:1px solid var(--border);border-radius:4px;padding:.5rem;resize:none;color:#2A2A2A;background:#FAFAFA;}
+.sbtns{display:flex;gap:.6rem;margin-top:.6rem;flex-wrap:wrap;}
+.fsc{background:var(--navy-dark);color:white;border-radius:10px;padding:2rem;text-align:center;margin-bottom:1.25rem;}
+.fslabel{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;opacity:.65;margin-bottom:.5rem;}
+.fsnum{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:700;line-height:1;margin-bottom:.4rem;}
+.fsname{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;}
+.fsdesc{font-size:.87rem;opacity:.82;line-height:1.6;max-width:480px;margin:0 auto;}
+.fstats{margin-top:1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;}
+.fstat{background:rgba(255,255,255,.1);border-radius:6px;padding:.75rem;}
+.fstat-label{font-size:.62rem;opacity:.65;text-transform:uppercase;letter-spacing:.08em;}
+.fstat-val{font-weight:700;font-size:.95rem;margin-top:.2rem;}
+.complete-banner{background:linear-gradient(135deg,#1B5E1B 0%,#2E7D32 100%);color:white;border-radius:10px;padding:2rem;text-align:center;margin-bottom:1.25rem;}
+.cb-trophy{font-size:3rem;margin-bottom:.75rem;}
+.cb-title{font-family:'Playfair Display',serif;font-size:1.75rem;margin-bottom:.5rem;}
+.cb-sub{font-size:.9rem;opacity:.85;line-height:1.65;max-width:480px;margin:0 auto 1.25rem;}
+.ref-card{background:white;border-radius:8px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem;}
+.ref-q{font-weight:700;color:var(--navy-dark);margin-bottom:.65rem;font-size:.95rem;line-height:1.45;}
+.ref-ta{width:100%;border:2px solid var(--border);border-radius:6px;padding:.75rem;font-family:'Source Sans 3',sans-serif;font-size:.9rem;line-height:1.55;resize:vertical;min-height:80px;}
+.ref-ta:focus{outline:none;border-color:var(--navy);}
+.ref-item{margin-bottom:1.25rem;}.ref-item:last-child{margin-bottom:0;}
+.exp-sec{background:white;border-radius:10px;border:2px solid var(--navy);padding:1.75rem;margin-bottom:1.25rem;}
+.exp-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.3rem;}
+.exp-sub{font-size:.83rem;color:var(--muted);margin-bottom:1rem;line-height:1.5;}
+#export-out{width:100%;height:300px;font-family:monospace;font-size:.74rem;border:1px solid var(--border);border-radius:4px;padding:.75rem;resize:vertical;background:#FAFAFA;color:#2A2A2A;}
+.logitem{padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.84rem;color:#2A2A2A;line-height:1.5;}
+.logitem:last-child{border-bottom:none;}
+.back-card{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.5rem;text-align:center;margin-bottom:2rem;}
+@media(max-width:580px){.tier-grid,.tco-compare,.dp-compare,.mort-compare,.fstats{grid-template-columns:1fr;}.cb-grid{grid-template-columns:1fr;}.yn-grid{grid-template-columns:1fr 1fr;}.psteps{font-size:.62rem;}}
+</style>
+</head>
+<body>
+<div id="sticky">
+  <div><div class="s-brand">Financial Foundations</div><div class="s-sub">Lesson 10 · Renting vs. Buying</div></div>
+  <div class="s-right"><div id="s-name"></div><div id="s-round" style="opacity:.65;font-size:.72rem;margin-top:.1rem"></div></div>
+</div>
+<div id="phase-passport">
+  <div id="pp0">
+    <div class="phase-hdr">
+      <div class="eyebrow">Financial Foundations · Lesson 10 of 10 — Final Lesson</div>
+      <h1 class="phase-title">Renting vs. Buying</h1>
+      <p class="phase-sub">The biggest financial decision most people make — and how to make it right.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep active">Your Name</div><div class="pstep">Character</div><div class="pstep">Confirm</div></div>
+      <div class="card" style="background:linear-gradient(135deg,#EFF7EF,#E8F0FB);border-color:#A8D5A8">
+        <div class="card-title" style="color:var(--green)">🎓 Final Lesson — Bring Your Passport</div>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65">This is Lesson 10 of 10. Get your Passport from your Google Doc — especially your savings total, student loan balance, and monthly transport cost from Lesson 9.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">What should your teacher call you?</div>
+        <label class="field-label" for="name-input">Your Name</label>
+        <input class="field-input" id="name-input" type="text" placeholder="First Last" autocomplete="name">
+        <div style="margin-top:1.25rem"><button class="btn btn-primary btn-full" id="btn-pp0">Continue →</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="pp1" style="display:none">
+    <div class="phase-hdr">
+      <div class="eyebrow">Lesson 10 · Step 2 of 3</div>
+      <h1 class="phase-title">Enter Your Character Info</h1>
+      <p class="phase-sub">Copy from your Passport. Include loans and transport for DTI calculations.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep active">Character</div><div class="pstep">Confirm</div></div>
+      <div class="card">
+        <label class="field-label" for="inp-cname">Character Name</label>
+        <input class="field-input" id="inp-cname" type="text" placeholder="e.g. Jordan Rivera" autocomplete="off" style="margin-bottom:1rem">
+        <div class="card-title" style="margin-top:.5rem">Economic Tier</div>
+        <div class="tier-grid">
+          <button class="tier-opt t1" id="t-btn-1"><div class="ttag">Tier 1</div><div class="tname">Tight</div><div class="tdetail">$175/week</div></button>
+          <button class="tier-opt t2" id="t-btn-2"><div class="ttag">Tier 2</div><div class="tname">Managing</div><div class="tdetail">$275/week</div></button>
+          <button class="tier-opt t3" id="t-btn-3"><div class="ttag">Tier 3</div><div class="tname">Comfortable</div><div class="tdetail">$375/week</div></button>
+        </div>
+        <label class="field-label" for="inp-savings" style="margin-top:.75rem">Current Savings (from Passport)</label>
+        <input class="field-input" id="inp-savings" type="number" placeholder="e.g. 18000" min="0" max="999999" style="margin-bottom:1rem">
+        <label class="field-label" for="inp-loans">Student Loan Total (or 0)</label>
+        <input class="field-input" id="inp-loans" type="number" placeholder="e.g. 22000" min="0" max="99999" style="margin-bottom:1rem">
+        <label class="field-label" for="inp-transport">Monthly Transport Cost (from Lesson 9, or 0)</label>
+        <input class="field-input" id="inp-transport" type="number" placeholder="e.g. 680" min="0" max="9999" style="margin-bottom:1rem">
+        <div>
+          <div class="field-label">Career path from Lesson 3?</div>
+          <div class="tgl-row">
+            <button class="tgl" data-grp="career" data-val="high">College — high-demand</button>
+            <button class="tgl" data-grp="career" data-val="passion">College — passion field</button>
+            <button class="tgl" data-grp="career" data-val="trade">Trade school</button>
+            <button class="tgl" data-grp="career" data-val="work">Working</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-pp1" disabled>Continue →</button>
+    </div>
+  </div>
+  <div id="pp2" style="display:none">
+    <div class="phase-hdr">
+      <div class="eyebrow">Lesson 10 · Step 3 of 3</div>
+      <h1 class="phase-title">Character Confirmed</h1>
+      <p class="phase-sub">Final lesson. Here is your complete financial picture.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep done">Character</div><div class="pstep active">Confirm</div></div>
+      <div id="char-confirm-box"></div>
+      <div class="card" style="background:#EFF7EF;border-color:#A8D5A8">
+        <div class="card-title" style="color:var(--green)">What Lesson 10 covers</div>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65">First lease decisions, the rent myth, down payment structures, the DTI reality check, mortgage types, home inspection surprises, year-1 ownership costs, and a 5-year equity audit — 8 rounds.</p>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-pp2">Start Reading →</button>
+    </div>
+  </div>
+</div>
+<div id="phase-read" style="display:none">
+  <div class="phase-hdr">
+    <div class="eyebrow">Lesson 10 · Before You Simulate</div>
+    <h1 class="phase-title">The Most Expensive Decision You'll Make — Twice</h1>
+    <p class="phase-sub">Renting smart first. Buying smart when the time is right.</p>
+  </div>
+  <div class="container">
+    <div class="read-art">
+      <div class="read-hdr">
+        <div class="read-tag">Personal Finance · Housing &amp; Mortgages</div>
+        <div class="read-ttl">From First Lease to First Mortgage — The Numbers No One Explains</div>
+      </div>
+      <div class="read-body">
+        <p>Housing is where most people make their biggest financial decisions — and their biggest financial mistakes. The first lease sets habits. The first mortgage either builds wealth or strains every other financial goal for 30 years. Understanding the math before the decision is the entire point.</p>
+        <h3>Renting Is Not "Throwing Money Away"</h3>
+        <p>You have heard it: "Renting is throwing money away — you should buy." This is a myth. Renting provides shelter, flexibility, and freedom from maintenance costs, property taxes, and repair surprises. Buying is a leveraged investment in an illiquid asset that costs more to own than to rent — at least in the short term. Buying only "wins" financially if you stay long enough for appreciation and equity to overcome the higher costs. That break-even is typically 5–7 years.</p>
+        <h3>The Lease: What It Actually Says</h3>
+        <p>A lease is a legal contract. Before signing: confirm who pays which utilities, what the security deposit covers, whether there is an early termination clause and what it costs, and what the rules are for guests and pets. Walk through the unit before signing and document any existing damage in writing. Photos with timestamps. A signed move-in checklist protects the security deposit when you leave.</p>
+        <h3>How Mortgages Work — The Amortization Curve</h3>
+        <p>A mortgage payment stays constant every month — but the split between interest and principal changes dramatically over time. In the early years, most of each payment goes to interest. Here is the breakdown on a $200,000 mortgage at 6.8%:</p>
+        <div class="amort-bars">
+          <div class="ab-row"><div class="ab-label">Year 1</div><div class="ab-wrap"><div class="ab-interest" style="width:87%">87% interest</div><div class="ab-principal" style="width:13%">13%</div></div></div>
+          <div class="ab-row"><div class="ab-label">Year 5</div><div class="ab-wrap"><div class="ab-interest" style="width:83%">83% int.</div><div class="ab-principal" style="width:17%">17%</div></div></div>
+          <div class="ab-row"><div class="ab-label">Year 10</div><div class="ab-wrap"><div class="ab-interest" style="width:77%">77% interest</div><div class="ab-principal" style="width:23%">23%</div></div></div>
+          <div class="ab-row"><div class="ab-label">Year 20</div><div class="ab-wrap"><div class="ab-interest" style="width:57%">57% int.</div><div class="ab-principal" style="width:43%">43%</div></div></div>
+          <div class="ab-row"><div class="ab-label">Year 28</div><div class="ab-wrap"><div class="ab-interest" style="width:20%">20%</div><div class="ab-principal" style="width:80%">80% principal</div></div></div>
+        </div>
+        <p>You do not build significant equity through payments alone until well past the midpoint of a 30-year mortgage. Appreciation builds equity faster than payments in the early years. This is why staying long-term matters — and why selling after 2–3 years often means walking away with little after closing costs.</p>
+        <div class="pq">"The first 5 years of a mortgage, you're mostly paying the bank. The last 5, you're mostly paying yourself."</div>
+        <h3>True Costs of Homeownership: Beyond the Mortgage</h3>
+        <div class="tco-compare">
+          <div class="tco-col"><div class="tco-hdr rent">Monthly Renting — $1,400/mo</div><div class="tco-body"><div class="tco-row"><span>Monthly rent</span><span>$1,400</span></div><div class="tco-row good"><span>Property taxes</span><span>$0</span></div><div class="tco-row good"><span>Maintenance</span><span>$0</span></div><div class="tco-row good"><span>Flexibility</span><span>High</span></div><div class="tco-row"><span>Monthly total</span><span>~$1,450</span></div></div></div>
+          <div class="tco-col"><div class="tco-hdr buy">Monthly Buying — $240K Home</div><div class="tco-body"><div class="tco-row"><span>Mortgage P&amp;I (30yr, 6.8%)</span><span>$1,255</span></div><div class="tco-row bad"><span>Property taxes (1.2%/yr)</span><span>$240</span></div><div class="tco-row bad"><span>Homeowner insurance</span><span>$130</span></div><div class="tco-row bad"><span>Maintenance (1%/yr)</span><span>$200</span></div><div class="tco-row bad"><span>Monthly total</span><span>~$1,825+</span></div></div></div>
+        </div>
+        <p>Renting is cheaper monthly in most markets. Buying builds equity and appreciation potential — but only over time. The break-even is typically 5–7 years, which is why the 5-year rule exists.</p>
+        <h3>DTI and Mortgage Eligibility</h3>
+        <p>Mortgage lenders use two DTI ratios: front-end (housing costs divided by gross income, under 28%) and back-end (all debt payments divided by gross income, under 43%). Student loans and car payments eat directly into mortgage eligibility. A $305/month student loan payment on a $45,000 salary consumes 8% of the 43% DTI ceiling — leaving only 35% for housing and other debt. Lenders ask: can you afford the mortgage given everything else you already owe?</p>
+        <div class="yn-box">
+          <div class="yn-title" id="yn-title">Your Character's Housing Snapshot</div>
+          <div class="yn-grid">
+            <div class="yn-item"><div class="yn-val" id="yn-salary">—</div><div class="yn-label">Annual Salary</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-rent-budget">—</div><div class="yn-label">30% Rent Budget/mo</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-max-piti">—</div><div class="yn-label">Max PITI (28% rule)</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-existing-dti">—</div><div class="yn-label">Existing DTI</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-down20">—</div><div class="yn-label">20% Down Required</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-home-target">—</div><div class="yn-label">Affordable Home Price</div></div>
+          </div>
+        </div>
+        <p style="font-size:.82rem;color:var(--muted)">Estimates assume 3x annual salary as a rough home price guideline. Actual approval depends on credit score, DTI, and local market.</p>
+      </div>
+    </div>
+    <div style="background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin-bottom:1.25rem">
+      <div style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:.35rem">Check Your Understanding</div>
+      <div style="font-size:.85rem;opacity:.8">Three questions. All correct to proceed.</div>
+    </div>
+    <div class="qcard" id="qcard-0">
+      <div class="qnum">Question 1 of 3</div>
+      <div class="qq">On a 30-year mortgage at 6.8% APR, approximately what percentage of each payment goes toward interest in the first year?</div>
+      <div class="qopts" id="qopts-0">
+        <button class="qopt" data-q="0" data-a="false">About 50% — equal split of interest and principal</button>
+        <button class="qopt" data-q="0" data-a="false">About 30% — most of your payment builds equity right away</button>
+        <button class="qopt" data-q="0" data-a="true">About 80–87% — the vast majority of early payments go to interest, not principal</button>
+        <button class="qopt" data-q="0" data-a="false">About 10% — mortgages are mostly principal with small interest charges</button>
+      </div>
+      <div class="qfb" id="qfb-0"></div>
+    </div>
+    <div class="qcard" id="qcard-1" style="display:none">
+      <div class="qnum">Question 2 of 3</div>
+      <div class="qq">Your gross monthly income is $4,500. You have $305/month in student loans and $350/month car payment. Which best describes your mortgage eligibility?</div>
+      <div class="qopts" id="qopts-1">
+        <button class="qopt" data-q="1" data-a="false">Only your credit score matters — income and debt ratios are secondary</button>
+        <button class="qopt" data-q="1" data-a="false">Your 14.3% existing DTI means you easily qualify for the maximum mortgage</button>
+        <button class="qopt" data-q="1" data-a="true">Your $655/month in existing debt (14.3% DTI) reduces remaining mortgage room — total DTI including housing must stay under 43%, leaving about $1,280/month for PITI</button>
+        <button class="qopt" data-q="1" data-a="false">Student loans are excluded from DTI calculations for first-time homebuyers</button>
+      </div>
+      <div class="qfb" id="qfb-1"></div>
+    </div>
+    <div class="qcard" id="qcard-2" style="display:none">
+      <div class="qnum">Question 3 of 3</div>
+      <div class="qq">What is PMI (Private Mortgage Insurance) and when is it required?</div>
+      <div class="qopts" id="qopts-2">
+        <button class="qopt" data-q="2" data-a="false">Insurance that covers unexpected home repairs — required on all mortgages</button>
+        <button class="qopt" data-q="2" data-a="true">Insurance required when your down payment is less than 20% — it protects the lender, not you, adding $100–200/month to housing cost</button>
+        <button class="qopt" data-q="2" data-a="false">A government program that subsidizes first-time homebuyer interest rates</button>
+        <button class="qopt" data-q="2" data-a="false">An optional add-on that covers mortgage payments if you lose your job</button>
+      </div>
+      <div class="qfb" id="qfb-2"></div>
+    </div>
+    <div id="quiz-complete" style="display:none">
+      <div class="card" style="background:var(--green-bg);border:1px solid #A8D5A8;text-align:center">
+        <div style="font-size:1.8rem;margin-bottom:.5rem">✓</div>
+        <div style="font-weight:700;color:var(--green);font-size:1.05rem;margin-bottom:.35rem">Reading complete. Final simulation begins.</div>
+        <div style="font-size:.87rem;color:var(--muted)" id="quiz-summary"></div>
+      </div>
+      <button class="btn btn-primary btn-full btn-start" id="btn-start-sim" style="margin-top:.75rem">Start the Final Simulation →</button>
+    </div>
+  </div>
+</div>
+<div id="phase-sim" style="display:none">
+  <div id="main" class="container" style="padding-top:1.25rem">
+    <div id="dashboard">
+      <div class="drow">
+        <div class="ditem"><div class="dlabel">Savings</div><div class="dval" id="d-savings">$—</div></div>
+        <div class="ditem"><div class="dlabel">Financial Health</div><div class="dval" id="d-fh">—</div><div class="btrack"><div class="bfill" id="d-fh-bar" style="width:55%"></div></div></div>
+        <div class="ditem"><div class="dlabel">Housing</div><div class="dval sm" id="d-housing">Renting</div></div>
+        <div class="ditem"><div class="dlabel">Monthly Cost</div><div class="dval sm" id="d-house-mo">—</div></div>
+      </div>
+    </div>
+    <div class="card" id="round-card"></div>
+    <div id="consequence-card">
+      <div id="cq-area"><div class="cbanner" id="con-banner"><div class="ctitle" id="con-title"></div><div class="ctext" id="con-text"></div></div></div>
+      <div id="save-panel">
+        <div class="stitle">💾 Save Your Progress</div>
+        <div class="ssub">Copy this into your Google Doc before closing.</div>
+        <textarea id="save-out" readonly></textarea>
+        <div class="sbtns"><button class="btn btn-secondary btn-sm" id="save-gen-btn">Refresh</button><button class="btn btn-primary btn-sm" id="save-copy-btn" style="display:none">📋 Copy</button></div>
+      </div>
+      <button class="btn btn-primary" id="next-btn" style="margin-top:.75rem">Continue →</button>
+    </div>
+  </div>
+</div>
+<div id="phase-final" style="display:none">
+  <div class="phase-hdr"><div class="eyebrow">Lesson 10 Complete · Series Complete</div><h1 class="phase-title">Housing Report Card</h1><p class="phase-sub">The final lesson. The full picture.</p></div>
+  <div class="container">
+    <div class="complete-banner">
+      <div class="cb-trophy">🏆</div>
+      <div class="cb-title">Financial Foundations Complete</div>
+      <div class="cb-sub">Ten lessons. Ten simulations. Budgeting, paychecks, careers, banking, credit, debt, investing, insurance, cars, and housing. <span id="cb-charname"></span> has navigated them all.</div>
+      <a href="index.html" class="btn btn-secondary btn-sm" style="background:rgba(255,255,255,.15);color:white;border-color:rgba(255,255,255,.4);margin-top:.75rem;display:inline-block">← Return to Course Hub</a>
+    </div>
+    <div class="fsc" id="final-card"></div>
+    <div class="card"><div class="card-title">Decision Log</div><div id="f-log"></div></div>
+    <div class="ref-card">
+      <div class="card-title" style="margin-bottom:1rem">Reflection Questions</div>
+      <div class="ref-item rq"><div class="ref-q">1. Explain the "5-year rule" in your own words. Why does buying typically only make financial sense when you plan to stay at least 5–7 years?</div><textarea class="ref-ta" id="ref1" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">2. How did <span class="ref-cn"></span>'s student loans (Lesson 6) and car costs (Lesson 9) affect their mortgage eligibility? What does this teach you about how financial decisions connect?</div><textarea class="ref-ta" id="ref2" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">3. Of all ten Financial Foundations lessons, which single concept will have the most impact on your own financial life? Explain why.</div><textarea class="ref-ta" id="ref3" placeholder="Write your answer here..."></textarea></div>
+    </div>
+    <div class="exp-sec">
+      <div class="exp-title">🪪 Complete Passport — Final Export</div>
+      <div class="exp-sub">Copy everything below into your Google Doc and submit as your final deliverable.</div>
+      <textarea id="export-out" readonly></textarea>
+      <div style="display:flex;gap:.75rem;margin-top:.85rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="export-gen-btn">Generate Final Passport</button>
+        <button class="btn btn-secondary" id="export-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+      </div>
+    </div>
+    <div class="back-card">
+      <div style="font-weight:700;color:var(--navy-dark);margin-bottom:.35rem">Financial Foundations — Series Complete</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">Return to the course hub to review any lesson or check your progress.</div>
+      <a href="index.html" class="btn btn-primary btn-sm">← Course Hub</a>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const TIERS={1:{label:'Tight',income:175,homeTarget:165000,rentBudget:950},2:{label:'Managing',income:275,homeTarget:230000,rentBudget:1350},3:{label:'Comfortable',income:375,homeTarget:275000,rentBudget:1625}};
+const SALARIES={high:65000,passion:42000,trade:55000,work:38000,'':45000};
+const QE=[
+{ok:'Correct — about 80–87% of each early payment goes to interest. Principal barely moves in the first years, then accelerates as the balance declines.',bad:'About 80–87% of early payments go to interest, not principal. The payment stays constant but the split shifts over time — slowly at first, then much faster near the end.'},
+{ok:'Correct — existing debt ($655/mo from loans and car) already uses 14.6% of the 43% DTI ceiling. That leaves only about $1,280/mo for PITI. Student loans directly cap the mortgage you can qualify for.',bad:'Lenders use back-end DTI: ALL monthly debt divided by gross income. Your $655/mo in existing debt uses 14.6% of the 43% limit — leaving about $1,280/mo for housing costs. That is the real constraint.'},
+{ok:'Correct — PMI protects the lender, not you. Required when down payment is under 20%. Costs $100–200/mo added to your housing payment until you reach 20% equity.',bad:'PMI (Private Mortgage Insurance) protects the LENDER against default risk when your down payment is under 20%. It costs $100–200/mo on top of your mortgage and covers only the bank — not you.'}
+];
+let char={studentName:'',charName:'',tier:0,tierLabel:'',savings:0,loans:0,transport:0,careerPath:''};
+let state={};
+let quizScore=0,currentQ=0,currentRound=0,log=[],selTier=0;
+const ppFlags={career:null};
+function show(id){const e=$(id);if(e)e.style.display='block';}
+function hide(id){const e=$(id);if(e)e.style.display='none';}
+function fmt(n){return '$'+Math.round(n).toLocaleString();}
+function clamp(n,a,b){return Math.max(a,Math.min(b,n));}
+function calcMortgage(principal,annualRate,years){if(principal<=0||years<=0)return 0;const r=annualRate/12,n=years*12;return Math.round(principal*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1));}
+function estLoanPayment(balance){if(balance<=0)return 0;const r=0.065/12,n=120;return Math.round(balance*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1));}
+function fvLumpSum(pv,r,yrs){return Math.round(pv*Math.pow(1+r,yrs));}
+function fvMonthly(pmt,annualR,yrs){const r=annualR/12,n=yrs*12;return Math.round(pmt*((Math.pow(1+r,n)-1)/r));}
+function initState(){
+  if(!char.tier)char.tier=1;
+  if(!char.charName)char.charName='Alex';
+  const t=TIERS[char.tier]||TIERS[1];
+  const sal=SALARIES[char.careerPath]||45000;
+  const loanPmt=estLoanPayment(char.loans||0);
+  const transport=char.transport||0;
+  const existDebt=loanPmt+Math.min(transport,400);
+  const maxPITI=Math.round(Math.min(sal/12*.28,(sal/12*.43)-existDebt));
+  state={
+    savings:char.savings||t.income*8,income:t.income,salary:sal,score:100,fh:55,
+    loanPmt:loanPmt,transport:transport,existDebt:existDebt,
+    existDTI:Math.round(existDebt/(sal/12)*100),maxPITI:Math.max(maxPITI,500),
+    homeTarget:t.homeTarget,rentMonthly:t.rentBudget,
+    securityDeposit:Math.round(t.rentBudget*1.5),leaseRead:false,savingForDown:false,
+    downPct:0,downAmt:0,hasPMI:false,homePrice:0,loanBalance:0,
+    mortgageTerm:30,mortgageRate:.068,monthlyPI:0,monthlyPITI:0,closingCosts:0,
+    maintenanceFund:false,earnestLost:false,inspCredit:0,isOwner:false,equity5yr:0
+  };
+  log=[];
+}
+function updateDash(){
+  $('d-savings').textContent=fmt(state.savings);
+  $('d-fh').textContent=state.fh+'/100';
+  const p=clamp(state.fh,0,100);const bar=$('d-fh-bar');
+  bar.style.width=p+'%';bar.style.background=p>=60?'var(--green)':p>=35?'#C49A1A':'var(--red)';
+  $('d-housing').textContent=state.isOwner?'Homeowner':'Renting';
+  $('d-house-mo').textContent=state.isOwner?fmt(state.monthlyPITI)+'/mo':fmt(state.rentMonthly)+'/mo';
+  $('s-name').textContent=char.charName;
+}
+function updateSticky(t){$('s-round').textContent=t;$('sticky').className='on';}
+$('name-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-pp0').click();});
+$('inp-cname').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-pp1').click();});
+$('btn-pp0').onclick=function(){const n=$('name-input').value.trim();if(!n){$('name-input').focus();return;}char.studentName=n;hide('pp0');show('pp1');};
+[1,2,3].forEach(t=>{$('t-btn-'+t).onclick=function(){document.querySelectorAll('.tier-opt').forEach(el=>el.classList.remove('selected'));this.classList.add('selected');selTier=t;checkReady();};});
+document.querySelectorAll('.tgl').forEach(btn=>{btn.onclick=function(){const g=this.dataset.grp;document.querySelectorAll('.tgl[data-grp="'+g+'"]').forEach(el=>el.classList.remove('on'));this.classList.add('on');ppFlags[g]=this.dataset.val;checkReady();};});
+function checkReady(){const cn=$('inp-cname').value.trim();const ok=selTier&&cn&&ppFlags.career!==null;const b=$('btn-pp1');b.disabled=!ok;if(ok)b.textContent='Continue →';}
+$('inp-cname').addEventListener('input',checkReady);
+$('btn-pp1').onclick=function(){
+  const cn=$('inp-cname').value.trim();if(!cn||!selTier)return;
+  char.charName=cn;char.tier=selTier;char.tierLabel=TIERS[selTier].label;
+  char.savings=parseInt($('inp-savings').value)||TIERS[selTier].income*8;
+  char.loans=parseInt($('inp-loans').value)||0;
+  char.transport=parseInt($('inp-transport').value)||0;
+  char.careerPath=ppFlags.career||'';
+  buildConfirm();hide('pp1');show('pp2');
+};
+function buildConfirm(){
+  const t=TIERS[char.tier];const sal=SALARIES[char.careerPath]||45000;
+  const lp=estLoanPayment(char.loans||0);const existDebt=lp+Math.min(char.transport||0,400);
+  const dti=Math.round(existDebt/(sal/12)*100);
+  const maxPITI=Math.max(Math.round(Math.min(sal/12*.28,(sal/12*.43)-existDebt)),500);
+  $('char-confirm-box').innerHTML=`<div class="char-box"><div class="cb-name">${char.charName}</div><div class="cb-tag">Lesson 10 Entry · Tier ${char.tier} — ${char.tierLabel}</div><div class="cb-grid"><div class="cb-stat"><div class="cb-label">Savings</div><div class="cb-val">${fmt(char.savings)}</div></div><div class="cb-stat"><div class="cb-label">Existing DTI</div><div class="cb-val" style="${dti>20?'color:#FF9999':dti>15?'color:#FFD700':'color:#90EE90'}">${dti}% of gross</div></div><div class="cb-stat"><div class="cb-label">Max Safe PITI</div><div class="cb-val">${fmt(maxPITI)}/mo</div></div><div class="cb-stat"><div class="cb-label">20% Down on ${fmt(t.homeTarget)}</div><div class="cb-val">${fmt(Math.round(t.homeTarget*.2))}</div></div></div></div>`;
+}
+$('btn-pp2').onclick=function(){hide('pp2');startReading();};
+function startReading(){
+  const t=TIERS[char.tier]||TIERS[1];const sal=SALARIES[char.careerPath]||45000;
+  const lp=estLoanPayment(char.loans||0);const existDebt=lp+Math.min(char.transport||0,400);
+  const dti=Math.round(existDebt/(sal/12)*100);
+  const maxPITI=Math.max(Math.round(Math.min(sal/12*.28,(sal/12*.43)-existDebt)),500);
+  $('yn-title').textContent=char.charName+"'s Housing Snapshot";
+  $('yn-salary').textContent=fmt(sal);$('yn-rent-budget').textContent=fmt(Math.round(sal/12*.3))+'/mo';
+  $('yn-max-piti').textContent=fmt(maxPITI)+'/mo';$('yn-existing-dti').textContent=dti+'%';
+  $('yn-existing-dti').style.color=dti>20?'var(--red)':dti>15?'#C49A1A':'var(--green)';
+  $('yn-down20').textContent=fmt(Math.round(t.homeTarget*.2));$('yn-home-target').textContent=fmt(t.homeTarget);
+  show('phase-read');
+}
+document.querySelectorAll('.qopt').forEach(btn=>{
+  btn.onclick=function(){
+    const q=parseInt(this.dataset.q);if(q!==currentQ)return;
+    const opts=document.querySelectorAll('#qopts-'+q+' .qopt');
+    const fb=$('qfb-'+q);const correct=this.dataset.a==='true';
+    opts.forEach(o=>o.disabled=true);
+    this.className='qopt '+(correct?'correct':'incorrect');
+    fb.className='qfb show '+(correct?'ok':'bad');
+    if(correct){quizScore++;fb.innerHTML=`✓ ${QE[q].ok} <button class="btn btn-primary btn-sm" id="qnxt-${q}" style="margin-top:.6rem;display:block">${q<2?'Next →':'See Results →'}</button>`;$('qnxt-'+q).onclick=()=>advQ(q);}
+    else{fb.innerHTML=`✗ ${QE[q].bad} <button class="btn btn-secondary btn-sm" id="qry-${q}" style="margin-top:.6rem;display:block">Try Again</button>`;$('qry-'+q).onclick=()=>retryQ(q);}
+  };
+});
+function retryQ(q){document.querySelectorAll('#qopts-'+q+' .qopt').forEach(o=>{o.disabled=false;o.className='qopt';});$('qfb-'+q).className='qfb';}
+function advQ(q){if(q<2){hide('qcard-'+q);currentQ=q+1;show('qcard-'+currentQ);}else{hide('qcard-2');$('quiz-summary').textContent=`${quizScore} of 3 correct. `+(quizScore===3?'Perfect.':quizScore>=2?'Good — sim brings it home.':'The simulation will make this concrete.');show('quiz-complete');}}
+$('btn-start-sim').onclick=function(){hide('phase-read');initState();startSim();};
+const ROUNDS=[
+{month:'August · Age 24 — First Apartment',title:'Read the Lease Before You Sign',noGood:false,
+ situation:()=>`${char.charName} just got the keys — almost. The landlord slides over a 14-page lease with a pen. Monthly rent: ${fmt(state.rentMonthly)}. Security deposit: ${fmt(state.securityDeposit)}. "Just the standard form."`,
+ context:'A lease is a legal contract. Signing without reading is binding regardless of what you expected. A signed move-in condition checklist is the best protection for the security deposit at move-out.',
+ extra:()=>`<div class="card" style="background:#F0F4F8;border-color:#BDD0F5;padding:1rem;margin:.75rem 0"><b style="color:var(--navy-dark);display:block;margin-bottom:.5rem">Key Lease Terms to Review</b><div style="font-size:.82rem;color:var(--muted);line-height:1.8">✓ Who pays which utilities?<br>✓ Early termination fee?<br>✓ Renewal notice period?<br>✓ Security deposit deduction rules?<br>✓ Guest and subletting policies</div></div>`,
+ options:[
+  {label:'Read fully — take it home overnight',detail:'Know exactly what you are signing.',tag:'savvy',unavail:()=>null,
+   apply:()=>{state.leaseRead=true;state.savings-=state.securityDeposit;state.score+=12;state.fh+=8;log.push(`Lease: Read fully — ${fmt(state.securityDeposit)} deposit documented with move-in checklist`);return{type:'ok',title:'The right start to renting.',text:`${char.charName} found an early termination clause (2 months rent), confirmed who pays utilities, and noted the renewal notice period. Signed with full knowledge. Move-in damage documented in timestamped photos. The security deposit is well-protected.`};}},
+  {label:'Read key sections and sign',detail:'Focus on rent, deposit, and termination. Skim the rest.',tag:'balanced',unavail:()=>null,
+   apply:()=>{state.leaseRead=true;state.savings-=state.securityDeposit;state.score+=7;state.fh+=5;log.push('Lease: Key sections read — partial review, signed');return{type:'ok',title:'Better than nothing — gaps remain.',text:`${char.charName} caught the key numbers but skipped several clauses. Without a signed move-in checklist, the ${fmt(state.securityDeposit)} security deposit is vulnerable to disputed deductions at move-out. Partial review is better than no review.`};}},
+  {label:'Negotiate a shorter lease term',detail:'Request 6 months instead of 12 for more flexibility.',tag:'neutral',unavail:()=>null,
+   apply:()=>{state.leaseRead=true;state.rentMonthly+=50;state.savings-=state.securityDeposit;state.score+=6;state.fh+=4;log.push(`Lease: Negotiated 6-month term — +$50/mo premium`);return{type:'ok',title:'Flexibility costs $50 a month.',text:`The landlord agreed to a 6-month lease at ${fmt(state.rentMonthly)}/month. The freedom to move or reassess without a 12-month commitment has real value in a first apartment — especially before knowing if the neighborhood and commute work.`};}},
+  {label:"Sign without reading — seems fine",detail:"Standard form. The landlord seems trustworthy.",tag:'risky',unavail:()=>null,
+   apply:()=>{state.savings-=state.securityDeposit;state.score-=5;state.fh-=3;log.push('Lease: Signed without reading — bound by unreviewed terms');return{type:'warning',title:'Legally bound to terms never read.',text:`${char.charName} signed. There is a 90-day non-renewal notice clause (most leases require 30–60), a strict no-pets policy, and no move-in checklist. The ${fmt(state.securityDeposit)} security deposit is at risk. Legal agreements are binding even when surprising.`};}}
+ ]},
+{month:'December · Year 1 — The Rent Myth',title:'"Renting Is Throwing Money Away"',noGood:false,
+ situation:()=>`${char.charName} is 24, 8 months into the first job, with ${fmt(state.savings)} saved. Student loans: ${char.loans>0?fmt(char.loans):'none'}. A friend insists: "Every rent check is money you will never see again. Buy now before prices go up." Is it time?`,
+ context:'The 5-year rule: buying typically makes financial sense only when you plan to stay at least 5–7 years. Closing costs alone are 2–5% of the purchase price — selling before break-even often means walking away with less than you put in.',
+ extra:null,
+ options:[
+  {label:'Start a dedicated down payment savings plan',detail:'Intentional timeline. Buy in 3–5 years when the numbers are right.',tag:'savvy',unavail:()=>null,
+   apply:()=>{state.savingForDown=true;const mo=Math.round(state.income*.20);state.savings+=mo*12;state.score+=12;state.fh+=8;log.push('Housing plan: Saving for down payment — 3–5 year purchase timeline');return{type:'ok',title:'The right plan at the right time.',text:`${char.charName} commits to setting aside ${fmt(mo)}/month toward a down payment. The friend was half right — buying will eventually make more sense than renting. Just not at 8 months in with thin savings. In 3 years, that savings is ${fmt(mo*36)} more.`};}},
+  {label:'Try to buy now',detail:'Act before prices rise further.',tag:'risky',unavail:()=>state.savings<Math.round(state.homeTarget*.05)?'Not enough savings for even a minimal down payment and closing costs.':null,
+   apply:()=>{state.score-=8;state.fh-=5;log.push('Housing plan: Attempted early purchase — inadequate savings or job history');return{type:'warning',title:'Urgency is manufactured. Readiness is not.',text:`Most lenders want 2 years employment history and a manageable DTI. At 8 months in with limited savings, ${char.charName} is either denied or approved for a strained loan with PMI, high DTI, and no financial cushion for year-1 repair surprises.`};}},
+  {label:'Evaluate using the 5-year rule',detail:'Run the actual numbers. Let math decide the timeline.',tag:'disciplined',unavail:()=>null,
+   apply:()=>{state.savingForDown=true;const mo=Math.round(state.income*.15);state.savings+=mo*12;state.score+=10;state.fh+=7;log.push('Housing plan: Applied 5-year rule — data-driven buying timeline');return{type:'ok',title:'Evidence beats emotion on big decisions.',text:`${char.charName} ran the numbers. At current rent vs. a ${fmt(state.homeTarget)} purchase, break-even is approximately 6 years. Buying now and selling in 3 years would likely mean a loss after closing costs. The math says: rent, save, buy at year 4–5.`};}},
+  {label:'Continue renting with no specific plan',detail:'Comfortable renting. No urgency to buy.',tag:'neutral',unavail:()=>null,
+   apply:()=>{state.score+=2;log.push('Housing plan: Continued renting with no savings timeline');return{type:'warning',title:'Comfortable — and drifting.',text:`Renting without a plan is fine — except time passes, rent increases, and savings for a down payment do not accumulate unless set aside on purpose. The difference between renting and renting-toward-ownership is intentionality.`};}}
+ ]},
+{month:'Spring · Age 26 — Down Payment',title:'How Much to Put Down?',noGood:false,
+ situation:()=>{const t20=Math.round(state.homeTarget*.20);const t35=Math.round(state.homeTarget*.035);return `${char.charName} is 26 with ${fmt(state.savings)} saved. Target home: ${fmt(state.homeTarget)}. Two paths: 20% down (${fmt(t20)}) — no PMI, lower payment. Or FHA 3.5% down (${fmt(t35)}) — buy sooner but pay PMI until 20% equity.`;},
+ context:'PMI (Private Mortgage Insurance) protects the lender and costs $100–200/month. On a $230,000 home, PMI at $140/month for 7 years to reach 20% equity costs $11,760 in insurance that covers the bank, not you.',
+ extra:()=>{const t=state.homeTarget;const d20=Math.round(t*.20);const d35=Math.round(t*.035);const loan20=t-d20;const loan35=t-d35;const pi20=calcMortgage(loan20,.068,30);const pi35=calcMortgage(loan35,.068,30);const pmi=Math.round(loan35*.006/12);return `<div class="dp-compare"><div class="dpc-col conv"><div class="dpc-name">20% Conventional — ${fmt(d20)} Down</div><div class="dpc-row">Loan: ${fmt(loan20)}</div><div class="dpc-row">Monthly P&I: ${fmt(pi20)}</div><div class="dpc-row" style="color:var(--green)">PMI: $0 ✓</div><div class="dpc-row">PITI est.: ${fmt(pi20+Math.round(t*.012/12)+130)}/mo</div></div><div class="dpc-col fha"><div class="dpc-name">FHA 3.5% — ${fmt(d35)} Down</div><div class="dpc-row">Loan: ${fmt(loan35)}</div><div class="dpc-row">Monthly P&I: ${fmt(pi35)}</div><div class="dpc-row" style="color:var(--red)">PMI: +${fmt(pmi)}/mo</div><div class="dpc-row">PITI est.: ${fmt(pi35+Math.round(t*.012/12)+130+pmi)}/mo</div></div></div>`;},
+ options:[
+  {label:'Wait and save for the full 20%',detail:'No PMI. Lower monthly payment. Better equity position.',tag:'disciplined',unavail:()=>null,
+   apply:()=>{
+    const d20=Math.round(state.homeTarget*.20);
+    if(state.savings>=d20){state.downAmt=d20;state.downPct=.20;state.hasPMI=false;state.savings-=d20;state.score+=12;state.fh+=8;log.push(`Down payment: 20% — ${fmt(d20)}, no PMI`);return{type:'ok',title:'No PMI. Full equity from day one.',text:`${char.charName} put down 20%. No PMI, lower monthly payment, stronger equity position from the start. The savings hit is real — but avoiding $140+/month PMI for 7+ years saves well over $10,000.`};}
+    const mo=Math.round(state.income*.20);const months=Math.max(1,Math.ceil((d20-state.savings)/mo));state.savings+=mo*months;state.downAmt=d20;state.downPct=.20;state.hasPMI=false;state.savings-=d20;state.score+=10;state.fh+=7;log.push(`Down payment: Saved ${months} more months to hit 20% — ${fmt(d20)}`);return{type:'ok',title:'Patient approach paid off.',text:`${char.charName} saved ${months} more months to reach the 20% threshold. The delay cost time but PMI is fully avoided. Every month of patience saved $140+ in insurance that covers only the bank.`};
+   }},
+  {label:()=>{const d35=Math.round(state.homeTarget*.035);return `FHA 3.5% — buy now with ${fmt(d35)} down`;},detail:'Buy sooner. PMI adds ~$140/month until 20% equity.',tag:'balanced',unavail:()=>state.savings<Math.round(state.homeTarget*.035)+5000?'Not enough savings for 3.5% down plus closing costs.':null,
+   apply:()=>{const d35=Math.round(state.homeTarget*.035);state.downAmt=d35;state.downPct=.035;state.hasPMI=true;state.savings-=d35;state.score+=5;state.fh+=3;log.push(`Down payment: FHA 3.5% — ${fmt(d35)}, PMI required`);return{type:'ok',title:'In the home sooner — with PMI.',text:`${char.charName} bought with 3.5% down. FHA is a legitimate path for first-time buyers. PMI adds ~$140/month until 20% equity — typically 7–10 years. Total PMI cost: $11,760–16,800. The tradeoff: entering the market and appreciating now vs. waiting 18–24 more months.`};}},
+  {label:'Research down payment assistance programs',detail:'Many states offer grants or low-interest loans for first-time buyers.',tag:'savvy',unavail:()=>null,
+   apply:()=>{
+    const grant=Math.round(state.homeTarget*.05);const need=Math.round(state.homeTarget*.20);
+    if(state.savings+grant>=need){state.downAmt=need;state.downPct=.20;state.hasPMI=false;state.savings-=Math.max(0,need-grant);state.score+=14;state.fh+=9;log.push(`Down payment: DPA grant ${fmt(grant)} + savings = 20% — no PMI`);return{type:'ok',title:'The most underused first-time buyer resource.',text:`${char.charName} found a state down payment assistance grant of ${fmt(grant)}. Combined with savings, this reached 20% down with no PMI. These programs exist in nearly every state and are widely underused because most buyers do not know to look.`};}
+    state.downAmt=Math.round(state.homeTarget*.035)+grant;state.downPct=state.downAmt/state.homeTarget;state.hasPMI=true;state.savings-=Math.round(state.homeTarget*.035);state.score+=10;state.fh+=6;log.push(`Down payment: DPA grant reduced gap — ${Math.round(state.downPct*100)}% down`);return{type:'ok',title:'Grant reduced the gap significantly.',text:`DPA provided ${fmt(grant)}, reducing the out-of-pocket down payment substantially. PMI is still required at this combined amount, but the entry cost dropped meaningfully.`};
+   }},
+  {label:'Delay purchase 12 more months',detail:'More savings. Better position. Potentially better terms.',tag:'neutral',unavail:()=>null,
+   apply:()=>{const mo=Math.round(state.income*.20);state.savings+=mo*12;const d20=Math.round(state.homeTarget*.20);state.downAmt=Math.min(state.savings*.85,d20);state.downPct=state.downAmt/state.homeTarget;state.hasPMI=state.downPct<.20;state.score+=6;state.fh+=4;log.push(`Down payment: Delayed 12 months — saved ${fmt(mo*12)} more`);return{type:'ok',title:'Patience is a legitimate strategy.',text:`${char.charName} waited. Twelve more months added ${fmt(mo*12)} to savings. The extra time allowed the emergency fund to stay intact and job history to pass the 2-year mark, which lenders look for.`};}}
+ ]},
+{month:'Summer · Age 27 — Pre-Approval',title:'The DTI Reality Check',noGood:true,
+ situation:()=>{
+  const hp=state.homeTarget;const da=state.downAmt>0?state.downAmt:Math.round(hp*.10);
+  const loan=hp-da;const pi=calcMortgage(loan,.068,30);const taxes=Math.round(hp*.012/12);
+  const pmi=state.hasPMI?Math.round(loan*.006/12):0;const piti=pi+taxes+130+pmi;
+  const totalDebt=piti+state.loanPmt+Math.min(state.transport,400);
+  const totalDTI=Math.round(totalDebt/(state.salary/12)*100);
+  return `Pre-approval meeting. Proposed purchase: ${fmt(hp)}. Down: ${fmt(da)}. Monthly PITI: ${fmt(piti)} (P&I ${fmt(pi)} + taxes ${fmt(taxes)} + ins $130${state.hasPMI?' + PMI '+fmt(pmi):''}).<br><br>Existing debt: ${fmt(state.loanPmt)}/mo loans + ${fmt(Math.min(state.transport,400))}/mo transport = ${fmt(state.existDebt)}/mo. Total DTI at this purchase: ${totalDTI}%. ${totalDTI>43?'Over the 43% conventional limit.':totalDTI>36?'Tight — near the limit.':'Within acceptable range.'}`;
+ },
+ context:'No good option. Buying at max approval strains every other budget category. Buying conservatively limits housing choices. Both have real costs.',
+ extra:()=>{
+  const hp=state.homeTarget;const da=state.downAmt>0?state.downAmt:Math.round(hp*.10);
+  const loan=hp-da;const pi=calcMortgage(loan,.068,30);const taxes=Math.round(hp*.012/12);
+  const pmi=state.hasPMI?Math.round(loan*.006/12):0;const piti=pi+taxes+130+pmi;
+  const totalDebt=piti+state.loanPmt+Math.min(state.transport,400);
+  const totalDTI=Math.round(totalDebt/(state.salary/12)*100);
+  return `<div class="dti-box"><div class="dti-title">DTI Breakdown at ${fmt(hp)}</div><div class="dti-row"><span>Student loan payment</span><span>${fmt(state.loanPmt)}/mo</span></div><div class="dti-row"><span>Transportation</span><span>${fmt(Math.min(state.transport,400))}/mo</span></div><div class="dti-row"><span>Proposed PITI</span><span>${fmt(piti)}/mo</span></div><div class="dti-row" style="color:${totalDTI>43?'var(--red)':totalDTI>36?'#C45A00':'var(--green)'}"><span>Total DTI</span><span>${totalDTI}% (limit 43%)</span></div></div>`;
+ },
+ options:[
+  {label:'Buy conservatively — keep total DTI under 36%',detail:'Reduce purchase price to keep total debt manageable.',tag:'disciplined',unavail:()=>null,
+   apply:()=>{
+    const conserv=Math.round(Math.min(state.maxPITI,state.salary/12*.28)*160);
+    const da=state.downAmt>0?state.downAmt:Math.round(conserv*.10);
+    const loan=Math.max(conserv-da,40000);const pi=calcMortgage(loan,.068,30);
+    const taxes=Math.round(conserv*.012/12);const pmi=state.hasPMI?Math.round(loan*.006/12):0;
+    const piti=pi+taxes+130+pmi;const cc=Math.round(conserv*.03);
+    state.homePrice=conserv;state.loanBalance=loan;state.monthlyPI=pi;state.monthlyPITI=piti;
+    state.closingCosts=cc;state.savings-=cc;state.isOwner=true;state.score+=12;state.fh+=8;
+    log.push(`Mortgage: Bought conservatively — ${fmt(conserv)}, PITI ${fmt(piti)}/mo`);
+    return{type:'ok',title:'Right-sized for the financial reality.',text:`${char.charName} bought at ${fmt(conserv)} instead of the max. PITI: ${fmt(piti)}/month — within the 28% front-end ratio. Student loans and transportation still exist, but total DTI stays manageable. The home is smaller than the max — the financial picture is stable.`};
+   }},
+  {label:()=>`Buy at the pre-approval maximum — ${fmt(state.homeTarget)}`,detail:'Largest home approved. Every budget category will be tight.',tag:'risky',unavail:()=>null,
+   apply:()=>{
+    const hp=state.homeTarget;const da=state.downAmt>0?state.downAmt:Math.round(hp*.10);
+    const loan=hp-da;const pi=calcMortgage(loan,.068,30);
+    const taxes=Math.round(hp*.012/12);const pmi=state.hasPMI?Math.round(loan*.006/12):0;
+    const piti=pi+taxes+130+pmi;const cc=Math.round(hp*.03);
+    state.homePrice=hp;state.loanBalance=loan;state.monthlyPI=pi;state.monthlyPITI=piti;
+    state.closingCosts=cc;state.savings-=cc;state.isOwner=true;state.score-=5;state.fh-=3;
+    log.push(`Mortgage: Bought at max — ${fmt(hp)}, PITI ${fmt(piti)}/mo, tight DTI`);
+    return{type:'warning',title:'Approved — but stretched.',text:`${char.charName} bought at the max. PITI: ${fmt(piti)}/month. Add student loans and transportation: the total monthly debt load is significant relative to take-home pay. Every unexpected expense — car repair, medical bill, appliance — requires hard budget decisions.`};
+   }},
+  {label:'Pay down debt first — buy in 18 months in better position',detail:'Aggressive loan paydown improves DTI and qualifies for better terms.',tag:'savvy',unavail:()=>null,
+   apply:()=>{
+    const oldPmt=state.loanPmt;state.loanPmt=Math.max(0,Math.round(state.loanPmt*.60));
+    state.savings-=Math.min(Math.round(oldPmt*18),state.savings*.35);
+    const conserv=Math.round(state.maxPITI*180);
+    const da=state.downAmt>0?state.downAmt:Math.round(conserv*.12);
+    const loan=Math.max(conserv-da,40000);const pi=calcMortgage(loan,.068,30);
+    const taxes=Math.round(conserv*.012/12);const pmi=state.hasPMI?Math.round(loan*.006/12):0;
+    const piti=pi+taxes+130+pmi;const cc=Math.round(conserv*.03);
+    state.homePrice=conserv;state.loanBalance=loan;state.monthlyPI=pi;state.monthlyPITI=piti;
+    state.closingCosts=cc;state.savings-=cc;state.isOwner=true;state.score+=10;state.fh+=7;
+    log.push(`Mortgage: Paid loans first — bought ${fmt(conserv)} with improved DTI`);
+    return{type:'ok',title:'Better position — at the cost of time.',text:`${char.charName} spent 18 months reducing student loans. Monthly payment dropped from ${fmt(oldPmt)} to ${fmt(state.loanPmt)}. DTI improved. Qualified for ${fmt(conserv)} with more breathing room. The time cost was real; so was the improvement in borrowing position.`};
+   }},
+  {label:'Wait 1 year — save a larger down payment',detail:'More savings. Larger down payment. Lower monthly payment.',tag:'balanced',unavail:()=>null,
+   apply:()=>{
+    const extra=Math.round(state.income*.20)*12;state.savings+=extra;
+    const hp=state.homeTarget;const da=Math.min((state.downAmt>0?state.downAmt:0)+extra*.8,Math.round(hp*.25));
+    const loan=hp-da;const pi=calcMortgage(loan,.068,30);
+    const taxes=Math.round(hp*.012/12);const needPMI=da/hp<.20;const pmi=needPMI?Math.round(loan*.006/12):0;
+    const piti=pi+taxes+130+pmi;const cc=Math.round(hp*.03);
+    state.homePrice=hp;state.loanBalance=loan;state.downAmt=da;state.hasPMI=needPMI;
+    state.monthlyPI=pi;state.monthlyPITI=piti;state.closingCosts=cc;state.savings-=(da+cc);
+    state.isOwner=true;state.score+=7;state.fh+=5;
+    log.push(`Mortgage: Waited 1 year — bought ${fmt(hp)} with larger down`);
+    return{type:'ok',title:'The extra year changed the financial picture.',text:`${char.charName} waited one more year, saved ${fmt(extra)} more, and entered the purchase with ${Math.round(da/hp*100)}% down. The larger down payment reduced the loan balance and the monthly PITI.`};
+   }}
+ ]},
+{month:'Under Contract — Mortgage Choice',title:'30-Year vs. 15-Year Mortgage',noGood:false,
+ situation:()=>{const loan=state.loanBalance||Math.round(state.homeTarget*.8);const p30=calcMortgage(loan,.068,30);const p15=calcMortgage(loan,.061,15);return `Two mortgage offers. Loan: ${fmt(loan)}.<br><br>30-year fixed at 6.8%: ${fmt(p30)}/month P&I.<br>15-year fixed at 6.1%: ${fmt(p15)}/month P&I.<br><br>The 15-year payment is ${fmt(p15-p30)} higher per month — but total interest paid is dramatically different.`;},
+ context:'The 15-year saves substantially in total interest but requires a higher monthly payment. The 30-year preserves cash flow and flexibility. Neither is wrong — the right choice depends on how comfortably the budget handles the 15-year payment.',
+ extra:()=>{const loan=state.loanBalance||Math.round(state.homeTarget*.8);const p30=calcMortgage(loan,.068,30);const p15=calcMortgage(loan,.061,15);const t30=p30*360;const t15=p15*180;return `<div class="mort-compare"><div class="mc-col yr30"><div class="mc-name">30-Year Fixed at 6.8%</div><div class="mc-row">Monthly P&I: ${fmt(p30)}</div><div class="mc-row">Total paid: ${fmt(t30)}</div><div class="mc-row" style="color:var(--red)">Total interest: ${fmt(t30-loan)}</div></div><div class="mc-col yr15"><div class="mc-name">15-Year Fixed at 6.1%</div><div class="mc-row">Monthly P&I: ${fmt(p15)}</div><div class="mc-row">Total paid: ${fmt(t15)}</div><div class="mc-row" style="color:var(--green)">Interest saved vs 30-yr: ${fmt(t30-t15)}</div></div></div>`;},
+ options:[
+  {label:'30-year fixed — lower payment, maximum flexibility',detail:'Lower monthly obligation. Option to pay extra principal when budget allows.',tag:'balanced',unavail:()=>null,
+   apply:()=>{
+    const loan=state.loanBalance||Math.round(state.homeTarget*.8);state.mortgageTerm=30;state.mortgageRate=.068;
+    const pi=calcMortgage(loan,.068,30);const hp=state.homePrice||state.homeTarget;
+    const taxes=Math.round(hp*.012/12);const pmi=state.hasPMI?Math.round(loan*.006/12):0;
+    state.monthlyPI=pi;state.monthlyPITI=pi+taxes+130+pmi;state.loanBalance=loan;
+    state.score+=8;state.fh+=5;log.push(`Mortgage: 30-yr fixed 6.8% — ${fmt(pi)}/mo P&I`);
+    return{type:'ok',title:'Standard — and often the right call.',text:`${char.charName} took the 30-year. Lower payment preserves cash flow for student loans, investing, and maintenance surprises. The extra interest vs. a 15-year is real — but the 30-year creates optionality: pay extra principal when budget allows, skip it when it does not.`};
+   }},
+  {label:'15-year fixed — higher payment, far less interest',detail:'Pay off in half the time. Save tens of thousands in total interest.',tag:'disciplined',unavail:()=>{const loan=state.loanBalance||Math.round(state.homeTarget*.8);const p15=calcMortgage(loan,.061,15);return p15>state.salary/12*.28?`Monthly payment ${fmt(p15)} exceeds 28% income guideline.`:null;},
+   apply:()=>{
+    const loan=state.loanBalance||Math.round(state.homeTarget*.8);state.mortgageTerm=15;state.mortgageRate=.061;
+    const pi=calcMortgage(loan,.061,15);const hp=state.homePrice||state.homeTarget;
+    const taxes=Math.round(hp*.012/12);const pmi=state.hasPMI?Math.round(loan*.006/12):0;
+    state.monthlyPI=pi;state.monthlyPITI=pi+taxes+130+pmi;state.loanBalance=loan;
+    state.score+=12;state.fh+=8;log.push(`Mortgage: 15-yr fixed 6.1% — ${fmt(pi)}/mo P&I, faster payoff`);
+    return{type:'ok',title:'Significant interest savings — with real discipline.',text:`${char.charName} took the 15-year. The payment is higher — but total interest savings vs. a 30-year are substantial. The home is paid off in 15 years and equity builds dramatically faster. Only works if the budget is genuinely comfortable with the higher payment every month.`};
+   }},
+  {label:'Adjustable-rate mortgage — lower intro rate',detail:'5/1 ARM at 5.9%. Lower for 5 years, then adjusts to market.',tag:'risky',unavail:()=>null,
+   apply:()=>{
+    const loan=state.loanBalance||Math.round(state.homeTarget*.8);state.mortgageTerm=30;state.mortgageRate=.059;
+    const pi=calcMortgage(loan,.059,30);const hp=state.homePrice||state.homeTarget;
+    const taxes=Math.round(hp*.012/12);const pmi=state.hasPMI?Math.round(loan*.006/12):0;
+    const save=calcMortgage(loan,.068,30)-pi;
+    state.monthlyPI=pi;state.monthlyPITI=pi+taxes+130+pmi;state.loanBalance=loan;
+    state.score-=5;state.fh-=3;log.push(`Mortgage: 5/1 ARM 5.9% — rate adjusts at year 5`);
+    return{type:'warning',title:'Lower now — unknown later.',text:`The ARM saves ${fmt(save)}/month for 5 years vs. the 30-year fixed. At year 5 the rate adjusts to market. In a rising-rate environment the payment could increase significantly. ARMs make sense for buyers confident they will sell or refinance within 5 years.`};
+   }},
+  {label:'Buy mortgage points — reduce the rate permanently',detail:'Pay 1–2% upfront to lock in a permanently lower rate.',tag:'savvy',unavail:()=>{const loan=state.loanBalance||Math.round(state.homeTarget*.8);return state.savings<Math.round(loan*.015)+3000?'Not enough savings for points plus emergency reserve.':null;},
+   apply:()=>{
+    const loan=state.loanBalance||Math.round(state.homeTarget*.8);const cost=Math.round(loan*.015);
+    state.savings-=cost;state.mortgageTerm=30;state.mortgageRate=.063;
+    const pi=calcMortgage(loan,.063,30);const hp=state.homePrice||state.homeTarget;
+    const taxes=Math.round(hp*.012/12);const pmi=state.hasPMI?Math.round(loan*.006/12):0;
+    const save=calcMortgage(loan,.068,30)-pi;
+    state.monthlyPI=pi;state.monthlyPITI=pi+taxes+130+pmi;state.loanBalance=loan;
+    state.score+=10;state.fh+=7;log.push(`Mortgage: 1.5 points bought — rate 6.3%, ${fmt(cost)} upfront`);
+    return{type:'ok',title:'Paying for a permanently lower rate.',text:`${char.charName} paid ${fmt(cost)} in points to reduce the rate from 6.8% to 6.3%. Monthly savings: ${fmt(save)}. Break-even: about ${Math.round(cost/save)} months. If staying long-term this is a profitable prepayment.`};
+   }}
+ ]},
+{month:'September — Home Inspection',title:'Inspection Surprise',noGood:true,
+ situation:()=>`The inspection is complete. Three findings: roof needs replacement in 2–3 years ($7,500), HVAC is aging ($3,500), drainage issue ($1,000). Total: $12,000 in near-term repairs. The seller offered a $4,000 credit. Both main paths — proceed or walk — have real costs.`,
+ context:'No comfortable option. Proceeding means absorbing $8,000 in known future costs above the credit. Walking away means losing the earnest money deposit. Both feel unfair because both are.',
+ extra:()=>`<div class="insp-box"><div class="ib2-title">Inspection Findings</div><div class="ib2-row"><span>Roof replacement (2–3 yr)</span><span style="color:var(--red)">$7,500</span></div><div class="ib2-row"><span>HVAC replacement</span><span style="color:var(--red)">$3,500</span></div><div class="ib2-row"><span>Drainage remediation</span><span style="color:var(--red)">$1,000</span></div><div class="ib2-row"><span>Seller credit offered</span><span style="color:var(--green)">–$4,000</span></div><div class="ib2-row"><span>Remaining buyer cost</span><span style="color:var(--red)">$8,000</span></div></div>`,
+ options:[
+  {label:'Proceed — accept $4,000 credit, cover the rest',detail:'Eyes open. Known costs. Get into the home.',tag:'balanced',unavail:()=>state.savings<8000?'Not enough savings to cover $8,000 remaining repairs.':null,
+   apply:()=>{state.savings-=8000;state.inspCredit=4000;state.score+=7;state.fh+=5;log.push('Inspection: Proceeded with $4K credit — absorbed $8K in known repairs');return{type:'ok',title:'Eyes open — cost accepted.',text:`${char.charName} proceeded knowing about the $8,000 gap. The roof is not an emergency yet. The HVAC will need replacement when it fails. These are now budgeted, known costs — not surprises. That is exactly what inspections are for.`};}},
+  {label:'Renegotiate — push for a larger credit',detail:'Counter-propose. Seller may agree to avoid relisting with known issues.',tag:'savvy',unavail:()=>null,
+   apply:()=>{const credit=7000;state.inspCredit=credit;state.savings-=Math.max(0,12000-credit);state.score+=10;state.fh+=7;log.push(`Inspection: Renegotiated to ${fmt(credit)} credit`);return{type:'ok',title:'Inspection negotiation is normal and expected.',text:`${char.charName} counter-proposed a larger credit. The seller, not wanting to relist with documented issues, agreed to ${fmt(credit)}. Buyer now covers only ${fmt(12000-credit)} above the original offer. Inspection renegotiations are standard practice.`};}},
+  {label:'Walk away — lose earnest money, avoid the problem home',detail:'Forfeit the earnest deposit. The known repair issues stay with the next buyer.',tag:'neutral',unavail:()=>null,
+   apply:()=>{const earnest=Math.round((state.homePrice||state.homeTarget)*.01);state.savings-=earnest;state.earnestLost=true;state.score-=3;state.fh-=2;log.push(`Inspection: Walked away — lost ${fmt(earnest)} earnest`);return{type:'warning',title:'Lost the deposit. Avoided the problem house.',text:`${char.charName} walked. Earnest money of ${fmt(earnest)} is forfeited — but $12,000 in identified issues plus unknown future costs stay with the next buyer. Sometimes the best deal is the one you do not make. The home search resumes with better information.`};}},
+  {label:'Ask seller to complete repairs before closing',detail:'No credit — just get the work done first.',tag:'balanced',unavail:()=>null,
+   apply:()=>{state.inspCredit=0;state.score+=8;state.fh+=6;log.push('Inspection: Requested repairs before closing — seller completed work');return{type:'ok',title:'Repairs completed — not credits.',text:`${char.charName} requested repairs instead of credits. The seller had the drainage fixed and the HVAC serviced before closing. Walking into a home with completed repairs is better than receiving cash and managing contractors. The negotiation preserved both the deal and the buyer's cash.`};}}
+ ]},
+{month:'Month 14 of Homeownership',title:'Year-1 Maintenance Reality',noGood:false,
+ situation:()=>`${char.charName} has been a homeowner for 14 months. A plumbing leak behind the wall: $2,200 for a plumber and drywall repair. The 1% home maintenance rule — ${fmt(Math.round((state.homePrice||state.homeTarget)*.01))}/year — was never set up. Every homeowner eventually encounters this moment.`,
+ context:"The 1% rule: budget 1% of the home's purchase price annually for maintenance. On a $230,000 home that is $2,300/year or $192/month. Pre-funding repairs avoids the financial shock when one hits.",
+ extra:null,
+ options:[
+  {label:'Pay from savings — then set up the 1% fund going forward',detail:()=>`${fmt(Math.round((state.homePrice||state.homeTarget)*.01/12))}/month automatic transfer to a dedicated home maintenance account.`,tag:'disciplined',unavail:()=>state.savings<2200?'Not enough savings to cover the repair.':null,
+   apply:()=>{state.savings-=2200;state.maintenanceFund=true;const mo=Math.round((state.homePrice||state.homeTarget)*.01/12);state.score+=12;state.fh+=8;log.push(`Home maint: Paid $2,200, set up ${fmt(mo)}/mo maintenance fund`);return{type:'ok',title:'Repair done. System in place.',text:`${char.charName} paid the $2,200 and immediately set up a ${fmt(mo)}/month automatic transfer to a dedicated home maintenance account. Next year's repair — whatever it is — is pre-funded. This is how homeowners avoid the cash-flow shock of repairs.`};}},
+  {label:'Get three contractor bids — pick the most competitive',detail:'Shopping bids saves money on every repair.',tag:'savvy',unavail:()=>null,
+   apply:()=>{const actual=1650;state.savings-=actual;state.maintenanceFund=true;state.score+=12;state.fh+=8;log.push(`Home maint: 3 bids — paid ${fmt(actual)} vs. $2,200 quoted`);return{type:'ok',title:'$550 saved in three phone calls.',text:`${char.charName} got three bids: $1,650, $1,950, and $2,400. The first number quoted is never the only number available. For any job over $500, multiple bids are the financially responsible approach.`};}},
+  {label:'DIY the drywall — hire out only the plumbing',detail:'Plumbing requires a license. Drywall does not.',tag:'balanced',unavail:()=>null,
+   apply:()=>{const actual=1200;state.savings-=actual;state.maintenanceFund=true;state.score+=8;state.fh+=6;log.push(`Home maint: DIY drywall + licensed plumbing — ${fmt(actual)}`);return{type:'ok',title:'Know what to DIY and what to hire out.',text:`${char.charName} hired the plumber ($950) and repaired the drywall personally ($250 in materials). Unlicensed plumbing is illegal and dangerous. Drywall is learnable. The hybrid approach saved $1,000 and built a useful skill.`};}},
+  {label:'Charge to a credit card — pay over 3 months',detail:'Spread the cost. Interest accrues.',tag:'risky',unavail:()=>null,
+   apply:()=>{const interest=Math.round(2200*.24/12*3);state.score-=3;log.push(`Home maint: Financed $2,200 on card — ${fmt(interest)} interest`);return{type:'warning',title:'Repair done — at a surcharge.',text:`${char.charName} put the repair on a card and paid over 3 months. Interest: ${fmt(interest)}. A funded home maintenance account eliminates this entirely. Emergency repairs are not actually emergencies when pre-funded.`};}}
+ ]},
+{month:'Year 5 — Annual Review',title:'The Equity Check',noGood:false,
+ situation:()=>{
+  const hp=state.homePrice||state.homeTarget;const loan=state.loanBalance||Math.round(hp*.8);
+  const rate=state.mortgageRate||.068;const term=state.mortgageTerm||30;
+  const pi=calcMortgage(loan,rate,term);const r=rate/12;
+  const bal5=Math.round(loan*Math.pow(1+r,60)-pi*(Math.pow(1+r,60)-1)/r);
+  const appraised=Math.round(hp*Math.pow(1.03,5));const equity=appraised-bal5;
+  state.equity5yr=equity;
+  const downAmt=state.downAmt>0?state.downAmt:Math.round(hp*.2);
+  const rentAlt=fvLumpSum(downAmt,.07,5)+fvMonthly(Math.max(0,(state.monthlyPITI||0)-(state.rentMonthly||0)),.07,5);
+  return `Five years in. ${char.charName} pulls up the mortgage statement:<br><br>Original loan: ${fmt(loan)} · Current balance: ${fmt(bal5)}<br>Home value est. (3%/yr appreciation): ${fmt(appraised)}<br>Equity built: ${fmt(equity)}<br><br>Renting + investing alternative over 5 years: ~${fmt(Math.max(rentAlt,downAmt*.8))}`;
+ },
+ context:"Whether buying or renting + investing was 'better' depends on appreciation, rent growth, and investment returns — all of which vary. What matters most is whether the choice was made deliberately and with realistic expectations.",
+ extra:()=>{
+  const hp=state.homePrice||state.homeTarget;const loan=state.loanBalance||Math.round(hp*.8);
+  const rate=state.mortgageRate||.068;const term=state.mortgageTerm||30;
+  const pi=calcMortgage(loan,rate,term);const r=rate/12;
+  const bal5=Math.round(loan*Math.pow(1+r,60)-pi*(Math.pow(1+r,60)-1)/r);
+  const appraised=Math.round(hp*Math.pow(1.03,5));const equity=appraised-bal5;
+  const downAmt=state.downAmt>0?state.downAmt:Math.round(hp*.2);
+  return `<div class="equity-box"><div class="eq-title">5-Year Equity Summary</div><div class="eq-row"><span>Original purchase price</span><span>${fmt(hp)}</span></div><div class="eq-row"><span>Est. current value (3%/yr)</span><span>${fmt(appraised)}</span></div><div class="eq-row"><span>Remaining loan balance</span><span>${fmt(bal5)}</span></div><div class="eq-row"><span>Equity (value − balance)</span><span>${fmt(equity)}</span></div><div class="eq-row"><span>Down payment recovered</span><span>${Math.round(equity/downAmt*100)}%</span></div></div>`;
+ },
+ options:[
+  {label:'Stay and continue building equity',detail:'The 5-year anchor is set. Compounding equity works from here.',tag:'savvy',unavail:()=>null,
+   apply:()=>{state.score+=12;state.fh+=8;log.push('Year 5: Staying — equity compounding from here');return{type:'ok',title:'The long game is now working.',text:`${char.charName} stays. Five years of payments and appreciation have built real equity. The amortization curve has shifted — more principal is paid each month than in year one. Every year from here equity grows faster. The hardest part of homeownership — early years with high interest and unexpected costs — is behind.`};}},
+  {label:'Refinance if rates dropped — lower the payment or shorten the term',detail:'If current rates are lower, refinancing can save significantly over the remaining term.',tag:'disciplined',unavail:()=>null,
+   apply:()=>{const save=Math.round(state.monthlyPI*.08);state.monthlyPITI-=Math.round(save*.5);state.score+=10;state.fh+=7;log.push('Year 5: Refinanced — lower rate, reduced monthly cost');return{type:'ok',title:'Refinancing when rates favor it.',text:`${char.charName} refinanced. The lower rate reduces monthly payment by approximately ${fmt(save)}/month — or if the term was shortened, total interest savings are significant. Break-even on closing costs is typically 2–3 years, so refinancing makes sense when staying at least that long afterward.`};}},
+  {label:'Sell and upgrade — use equity as down payment on next home',detail:'Apply built equity to a larger purchase. The 5-year rule made this possible.',tag:'balanced',unavail:()=>state.equity5yr<20000?'Insufficient equity to cover transaction costs and upgrade.':null,
+   apply:()=>{const net=Math.round(state.equity5yr*.85);state.savings+=net;state.isOwner=false;state.score+=7;state.fh+=5;log.push(`Year 5: Sold — ${fmt(state.equity5yr)} equity, ${fmt(net)} net after fees`);return{type:'ok',title:'Equity harvested and redeployed.',text:`${char.charName} sold. After agent fees and closing costs (~8% of sale), net proceeds: ${fmt(net)}. Each homeownership cycle builds on the last. The 5-year rule was respected — the equity is real and available as a foundation for the next step.`};}},
+  {label:'Set up extra principal payments — accelerate payoff',detail:'$200/month extra reduces total interest and shortens the loan significantly.',tag:'disciplined',unavail:()=>null,
+   apply:()=>{state.score+=10;state.fh+=7;log.push('Year 5: Set $200/mo extra principal — accelerating payoff');return{type:'ok',title:'The compounding phase — accelerated.',text:`${char.charName} adds $200/month to the principal payment. Over the remaining term this saves thousands in interest and shortens the mortgage by several years. Post-payoff, that monthly obligation becomes entirely free cash flow available for investing.`};}}
+ ]}
+];
+function startSim(){show('phase-sim');updateSticky('Round 1 of 8');updateDash();showRound(0);}
+function showRound(n){
+  currentRound=n;const r=ROUNDS[n];
+  updateSticky('Round '+(n+1)+' of '+ROUNDS.length+' · Final Lesson');
+  updateDash();hide('consequence-card');show('round-card');
+  const ctx=typeof r.context==='function'?r.context():r.context;
+  const extraHTML=typeof r.extra==='function'?r.extra():r.extra||'';
+  let optsHTML='';
+  r.options.forEach((opt,i)=>{
+    const um=opt.unavail();const dis=um?'disabled':'';
+    const detail=typeof opt.detail==='function'?opt.detail():opt.detail;
+    const lbl=typeof opt.label==='function'?opt.label():opt.label;
+    const dTxt=um?`<div class="odetail opt-det" style="color:#999;font-style:italic">${um}</div>`:`<div class="odetail opt-det">${detail}</div>`;
+    optsHTML+=`<button class="obtn opt" id="ob-${n}-${i}" ${dis}><div class="otag tag-${um?'unavailable':opt.tag}">${um?'UNAVAILABLE':opt.tag.toUpperCase()}</div><div class="olabel">${lbl}</div>${dTxt}</button>`;
+  });
+  const ngBanner=r.noGood?'<div class="nogood"><strong>No good option this round.</strong> Every path has a cost. Choose the one with the best long-term logic.</div>':'';
+  $('round-card').innerHTML=`<div class="rhdr"><div class="rbadge">${n+1}</div><div><div class="rmonth">${r.month}</div><div class="rtitle-el" id="rtitle">${r.title}</div></div></div>${ngBanner}<div class="situation">${r.situation()}</div>${extraHTML}<div class="ctxbox"><strong>Context:</strong> ${ctx}</div><div class="olist">${optsHTML}</div>`;
+  r.options.forEach((opt,i)=>{const btn=$('ob-'+n+'-'+i);if(btn&&!btn.disabled)btn.onclick=()=>pick(n,i);});
+}
+function pick(rIdx,oIdx){
+  const r=ROUNDS[rIdx];const result=r.options[oIdx].apply();
+  r.options.forEach((_,i)=>{const b=$('ob-'+rIdx+'-'+i);if(b){b.disabled=true;b.style.opacity=i===oIdx?'1':'0.35';}});
+  const cc=$('consequence-card');
+  $('con-banner').className='cbanner '+result.type;
+  $('con-title').textContent=result.title;$('con-text').textContent=result.text;
+  cc.style.display='block';genSave();show('save-panel');
+  const nb=$('next-btn');const isLast=rIdx===ROUNDS.length-1;
+  nb.textContent=isLast?'See Final Results →':'Continue →';
+  nb.onclick=isLast?showFinal:()=>showRound(rIdx+1);
+  try{cc.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
+}
+function genSave(){
+  $('save-out').value=buildSave();const cb=$('save-copy-btn');cb.style.display='inline-block';
+  $('save-gen-btn').onclick=()=>{$('save-out').value=buildSave();cb.style.display='inline-block';};
+  cb.onclick=()=>{navigator.clipboard.writeText($('save-out').value).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy',2000);}).catch(()=>{$('save-out').select();document.execCommand('copy');});};
+}
+function buildSave(){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  return['=== LESSON 10 PROGRESS ===',`Date: ${now}`,`Student: ${char.studentName}`,`Character: ${char.charName} | Tier ${char.tier} — ${char.tierLabel}`,`Round: ${currentRound+1} of ${ROUNDS.length}`,'--- STATUS ---',`Savings: ${fmt(state.savings)}`,`Housing: ${state.isOwner?'Homeowner — '+fmt(state.homePrice):'Renting'}`,`PITI/Rent: ${state.isOwner?fmt(state.monthlyPITI):fmt(state.rentMonthly)}/mo`,`Score: ${state.score}`,'--- LOG ---',...log.map((l,i)=>`${i+1}. ${l}`)].join('\n');
+}
+function showFinal(){
+  hide('phase-sim');show('phase-final');
+  const fc=$('final-card');if(fc)fc.style.display='block';
+  document.querySelectorAll('.ref-cn').forEach(el=>el.textContent=char.charName);
+  const cbn=$('cb-charname');if(cbn)cbn.textContent=char.charName;
+  const sc=clamp(state.score,0,100);
+  let tn,td,tc;
+  if(sc>=80){tn='Housing Literate';td='Strong housing decisions throughout — lease read, DTI understood, inspection handled, maintenance funded.';tc='#1B5E1B';}
+  else if(sc>=60){tn='Getting There';td='Good fundamentals with some costly decisions. The concepts are landing — habits matter more than any single choice.';tc='#8B6914';}
+  else if(sc>=40){tn='Hard Lessons';td='Expensive housing mistakes compound over time. The frameworks exist — applying them consistently changes outcomes.';tc='#C45A00';}
+  else{tn='Starting Over';td='Significant housing decisions went wrong. The good news: housing lessons learned before the next purchase are the most valuable kind.';tc='#7A0000';}
+  const houseVal=state.homePrice>0?fmt(state.homePrice)+' home':'Renting';
+  fc.innerHTML=`<div class="fslabel">Lesson 10 Score</div><div class="fsnum" id="final-score">${sc}</div><div class="fsname" style="color:${tc}">${tn}</div><div class="fsdesc">${td}</div><div class="fstats"><div class="fstat"><div class="fstat-label">Housing</div><div class="fstat-val">${houseVal}</div></div><div class="fstat"><div class="fstat-label">5-yr Equity</div><div class="fstat-val">${state.equity5yr>0?fmt(state.equity5yr):'N/A'}</div></div><div class="fstat"><div class="fstat-label">Maint. Fund</div><div class="fstat-val" style="color:${state.maintenanceFund?'#90EE90':'#FF9999'}">${state.maintenanceFund?'Yes':'Not set'}</div></div></div>`;
+  $('f-log').innerHTML=log.map((l,i)=>`<div class="logitem">${i+1}. ${l}</div>`).join('');
+  $('export-gen-btn').onclick=function(){
+    const txt=buildExport();$('export-out').value=txt;
+    const cb=$('export-copy-btn');cb.style.display='inline-block';
+    cb.onclick=()=>{navigator.clipboard.writeText(txt).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('export-out').select();document.execCommand('copy');});};
+  };
+  try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
+}
+function buildExport(){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const r1=$('ref1').value||'[No response]';const r2=$('ref2').value||'[No response]';const r3=$('ref3').value||'[No response]';
+  return[
+    '╔══════════════════════════════════════════════╗',
+    '║  FINANCIAL FOUNDATIONS — COMPLETE PASSPORT   ║',
+    '║            ALL 10 LESSONS DONE               ║',
+    '╚══════════════════════════════════════════════╝',
+    '',`STUDENT: ${char.studentName}`,`DATE: ${now}`,'',
+    '--- CHARACTER ---',`Name: ${char.charName}`,`Tier: ${char.tier} — ${char.tierLabel}`,'',
+    '--- FINAL FINANCES ---',
+    `Weekly Gross: ${fmt(TIERS[char.tier]?TIERS[char.tier].income:175)}`,
+    `Savings: ${fmt(state.savings)}`,`Financial Health: ${state.fh}/100`,'',
+    '--- HOUSING ---',
+    `Status: ${state.isOwner?'Homeowner — '+fmt(state.homePrice):'Renting'}`,
+    `Monthly Housing: ${state.isOwner?fmt(state.monthlyPITI)+'/mo PITI':fmt(state.rentMonthly)+'/mo rent'}`,
+    `Mortgage: ${state.mortgageTerm?state.mortgageTerm+'-year at '+(Math.round(state.mortgageRate*1000)/10)+'%':'N/A'}`,
+    `Home Equity (5yr): ${state.equity5yr>0?fmt(state.equity5yr):'N/A'}`,
+    `Maintenance Fund: ${state.maintenanceFund?'YES — 1% rule in place':'Not established'}`,'',
+    '--- LESSON 10 RESULTS ---',`Final Score: ${clamp(state.score,0,100)}/100`,'',
+    '--- DECISION LOG ---',...log.map((l,i)=>`${i+1}. ${l}`),'',
+    '--- REFLECTION ---',`Q1: ${r1}`,`Q2: ${r2}`,`Q3: ${r3}`,'',
+    '--- SERIES COMPLETION ---',
+    '✓ L01 — Budgeting & Cash Flow',
+    '✓ L02 — Your First Paycheck',
+    '✓ L03 — Careers & Earning Potential',
+    '✓ L04 — Banking & Your Safety Net',
+    '✓ L05 — Credit: Scores & Cards',
+    '✓ L06 — Debt: Good, Bad & Student Loans',
+    '✓ L07 — Inflation & Investing',
+    '✓ L08 — Insurance',
+    '✓ L09 — The True Cost of a Car',
+    '✓ L10 — Renting vs. Buying','',
+    '★ FINANCIAL FOUNDATIONS SERIES: COMPLETE ★'
+  ].join('\n');
+}
+</script>
+</body>
+</html>

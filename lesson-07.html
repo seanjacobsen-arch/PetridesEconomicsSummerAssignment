@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 7 — Inflation & Investing | Financial Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#0b4ba0;--navy-dark:#1A2744;--red:#7A0000;--cream:#F5F2EC;--white:#fff;--muted:#555;--border:#D8D4CC;--green:#1B5E1B;--green-bg:#EFF7EF;--red-bg:#FDF0F0;--amber:#FFF3CD;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:#1A1A1A;line-height:1.6;font-size:16px;}
+#sticky{position:sticky;top:0;z-index:100;background:var(--navy-dark);color:white;padding:.65rem 1.25rem;display:none;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+#sticky.on{display:flex;}.s-brand{font-family:'Playfair Display',serif;font-size:.95rem;}.s-sub{font-size:.68rem;opacity:.6;margin-top:.1rem;}.s-right{font-size:.78rem;text-align:right;}
+.container{max-width:860px;margin:0 auto;padding:1.5rem 1.25rem;}
+.phase-hdr{background:linear-gradient(140deg,var(--navy-dark) 0%,var(--navy) 100%);color:white;padding:2.75rem 1.5rem 2.25rem;text-align:center;}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;opacity:.65;margin-bottom:.6rem;}
+.phase-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.1;margin-bottom:.55rem;}
+.phase-sub{font-size:1rem;opacity:.82;font-weight:300;}
+.psteps{display:flex;margin-bottom:2rem;border-bottom:2px solid var(--border);}
+.pstep{flex:1;text-align:center;padding:.45rem .2rem;font-size:.72rem;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;}
+.pstep.active{border-bottom-color:var(--navy);color:var(--navy);}.pstep.done{border-bottom-color:var(--green);color:var(--green);}
+.card{background:white;border-radius:8px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);padding:1.5rem;margin-bottom:1.25rem;}
+.card-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.6rem;}
+.card-sub{font-size:.87rem;color:var(--muted);margin-bottom:1rem;line-height:1.55;}
+.btn{display:inline-block;padding:.7rem 1.5rem;border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;border:none;min-height:44px;transition:opacity .15s,transform .1s;text-decoration:none;}
+.btn:hover{opacity:.88;transform:translateY(-1px);}.btn:active{transform:translateY(0);}
+.btn-primary{background:var(--navy);color:white;}.btn-secondary{background:white;color:var(--navy);border:2px solid var(--navy);}
+.btn-full{width:100%;text-align:center;display:block;}.btn-sm{padding:.45rem .9rem;font-size:.84rem;}
+.field-label{display:block;font-weight:600;font-size:.87rem;color:var(--navy-dark);margin-bottom:.4rem;}
+.field-input{width:100%;padding:.7rem .9rem;border:2px solid var(--border);border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:1rem;background:white;color:#1A1A1A;min-height:44px;}
+.field-input:focus{outline:none;border-color:var(--navy);}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.85rem;margin:1rem 0;}
+.tier-opt{border:2px solid var(--border);border-radius:8px;padding:1.1rem;cursor:pointer;transition:border-color .15s,background .15s;background:white;text-align:left;width:100%;}
+.tier-opt:hover{border-color:var(--navy);background:#f0f5ff;}.tier-opt.selected{border-color:var(--navy);background:#E8F0FB;}
+.ttag{font-size:.64rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:.25rem;}
+.tname{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:.25rem;}.tdetail{font-size:.78rem;color:var(--muted);line-height:1.45;}
+.t1{border-top:3px solid var(--red);}.t2{border-top:3px solid #C49A1A;}.t3{border-top:3px solid var(--green);}
+.t1 .ttag{color:var(--red);}.t2 .ttag{color:#8B6914;}.t3 .ttag{color:var(--green);}
+.tgl-row{display:flex;gap:.65rem;margin:.65rem 0;flex-wrap:wrap;}
+.tgl{border:2px solid var(--border);border-radius:6px;padding:.55rem 1rem;cursor:pointer;font-size:.88rem;font-weight:600;background:white;color:var(--muted);transition:all .15s;min-height:44px;}
+.tgl:hover{border-color:var(--navy);color:var(--navy);}.tgl.on{border-color:var(--navy);background:var(--navy);color:white;}
+.char-box{background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin:1rem 0;}
+.cb-name{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:.2rem;}
+.cb-tag{font-size:.7rem;opacity:.65;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;}
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;}
+.cb-stat{background:rgba(255,255,255,.08);border-radius:6px;padding:.65rem .85rem;}
+.cb-label{font-size:.62rem;opacity:.6;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem;}.cb-val{font-weight:700;font-size:.9rem;}
+.read-art{background:white;border-radius:10px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);overflow:hidden;margin-bottom:1.25rem;}
+.read-hdr{background:var(--navy);color:white;padding:1.5rem;}
+.read-tag{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7;margin-bottom:.4rem;}
+.read-ttl{font-family:'Playfair Display',serif;font-size:1.5rem;line-height:1.2;}
+.read-body{padding:1.5rem;}
+.read-body p{margin-bottom:1rem;font-size:.93rem;line-height:1.7;color:#2A2A2A;}
+.read-body h3{font-weight:700;font-size:1rem;color:var(--navy-dark);margin:1.4rem 0 .5rem;}
+.pq{background:var(--amber);border-left:4px solid #C49A1A;padding:1rem 1.25rem;margin:1.25rem 0;border-radius:0 6px 6px 0;font-style:italic;font-size:.95rem;color:#5A3C00;line-height:1.65;}
+.infl-table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.85rem;}
+.infl-table th{background:var(--navy-dark);color:white;padding:.6rem .85rem;text-align:left;font-size:.73rem;text-transform:uppercase;letter-spacing:.06em;}
+.infl-table td{padding:.55rem .85rem;border-bottom:1px solid var(--border);}
+.infl-table tr:last-child td{border-bottom:none;}
+.infl-table tr:nth-child(even) td{background:#FAFAFA;}
+.real-val{color:var(--red);font-weight:700;}.nominal{color:var(--muted);}
+.compound-bars{margin:1.25rem 0;}
+.cb-row{display:flex;align-items:center;gap:.85rem;margin-bottom:.65rem;}
+.cb-label-txt{font-size:.8rem;color:var(--muted);min-width:55px;text-align:right;}
+.cb-bar-wrap{flex:1;background:#E5E5E5;border-radius:4px;height:32px;position:relative;overflow:hidden;}
+.cb-bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:.6rem;font-size:.75rem;font-weight:700;color:white;transition:width .6s ease;}
+.cb-bar-val{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:.78rem;font-weight:700;color:var(--navy-dark);}
+.start-compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0;}
+.sc-card{border-radius:10px;padding:1.25rem;border:2px solid var(--border);}
+.sc-card.early{border-color:var(--green);background:var(--green-bg);}
+.sc-card.late{border-color:#C45A00;background:#FFF5EE;}
+.sc-name{font-weight:700;font-size:.9rem;margin-bottom:.5rem;}
+.sc-card.early .sc-name{color:var(--green);}.sc-card.late .sc-name{color:#C45A00;}
+.sc-row{font-size:.82rem;color:var(--muted);padding:.2rem 0;}
+.sc-result{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-top:.75rem;}
+.sc-card.early .sc-result{color:var(--green);}.sc-card.late .sc-result{color:#C45A00;}
+.sc-note{font-size:.72rem;color:var(--muted);margin-top:.3rem;}
+.risk-spectrum{margin:1.25rem 0;}
+.rs-bar{display:flex;border-radius:6px;overflow:hidden;height:36px;}
+.rs-seg{flex:1;display:flex;align-items:center;justify-content:center;font-size:.67rem;font-weight:700;color:white;text-align:center;padding:.2rem;}
+.rs-cash{background:#1565A0;}.rs-bonds{background:#1B5E1B;}.rs-index{background:#C49A1A;}.rs-stocks{background:#C45A00;}.rs-crypto{background:var(--red);}
+.rs-labels{display:flex;justify-content:space-between;margin-top:.4rem;font-size:.72rem;color:var(--muted);}
+.match-box{background:var(--green-bg);border:2px solid var(--green);border-radius:8px;padding:1.1rem;margin:.85rem 0;}
+.mb-title{font-weight:700;color:var(--green);font-size:.9rem;margin-bottom:.6rem;}
+.mb-row{display:flex;justify-content:space-between;font-size:.84rem;padding:.3rem 0;border-bottom:1px solid #A8D5A8;}
+.mb-row:last-child{border-bottom:none;font-weight:700;font-size:.9rem;}
+.yn-box{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.25rem;margin:1.25rem 0;}
+.yn-title{font-weight:700;color:var(--navy-dark);margin-bottom:.75rem;font-size:.95rem;}
+.yn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;}
+.yn-item{background:white;border-radius:6px;padding:.7rem;text-align:center;border:1px solid #BDD0F5;}
+.yn-val{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--navy);}
+.yn-label{font-size:.68rem;color:var(--muted);margin-top:.2rem;}
+.qcard{background:white;border-radius:10px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.qnum{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.4rem;font-weight:600;}
+.qq{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:1rem;line-height:1.45;}
+.qopts{display:flex;flex-direction:column;gap:.5rem;}
+.qopt{padding:.7rem 1rem;border:2px solid var(--border);border-radius:6px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:.9rem;background:white;transition:border-color .15s,background .15s;text-align:left;min-height:44px;line-height:1.4;width:100%;}
+.qopt:hover:not(:disabled){border-color:var(--navy);background:#f0f5ff;}
+.qopt.correct{border-color:var(--green)!important;background:var(--green-bg)!important;color:var(--green);font-weight:700;}
+.qopt.incorrect{border-color:var(--red)!important;background:var(--red-bg)!important;color:var(--red);}
+.qfb{margin-top:.75rem;padding:.75rem 1rem;border-radius:6px;font-size:.87rem;display:none;line-height:1.55;}
+.qfb.show{display:block;}.qfb.ok{background:var(--green-bg);color:var(--green);border:1px solid #A8D5A8;}.qfb.bad{background:var(--red-bg);color:var(--red);border:1px solid #EEB8B8;}
+#dashboard{background:white;border-radius:8px;border:1px solid var(--border);padding:1rem 1.25rem;margin-bottom:1.25rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.drow{display:flex;gap:1rem;flex-wrap:wrap;}
+.ditem{flex:1;min-width:110px;}
+.dlabel{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.3rem;font-weight:600;}
+.dval{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy-dark);}
+.dval.sm{font-family:'Source Sans 3',sans-serif;font-size:.88rem;}
+.btrack{background:#E5E5E5;border-radius:3px;height:6px;margin-top:.3rem;overflow:hidden;}
+.bfill{height:100%;border-radius:3px;transition:width .4s ease,background .4s;}
+.rhdr{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;}
+.rbadge{background:var(--navy);color:white;font-family:'Playfair Display',serif;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;flex-shrink:0;}
+.rmonth{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+.rtitle-el{font-weight:700;font-size:1.1rem;color:var(--navy-dark);}
+.situation{background:#F0F4F8;border-left:4px solid var(--navy);border-radius:0 6px 6px 0;padding:1rem 1.25rem;margin:1rem 0;font-size:.93rem;line-height:1.65;color:#2A2A2A;}
+.ctxbox{background:var(--amber);border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;line-height:1.55;color:#5A3C00;}
+.ctxbox strong{color:#3A2000;}
+.nogood{background:var(--red-bg);border:1px solid #EEB8B8;border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;color:var(--red);}
+.proj-box{background:white;border:1px solid var(--border);border-radius:8px;padding:1.1rem;margin:.75rem 0;}
+.proj-title{font-weight:700;font-size:.88rem;color:var(--navy-dark);margin-bottom:.65rem;}
+.proj-row{display:flex;justify-content:space-between;padding:.3rem 0;font-size:.84rem;border-bottom:1px solid var(--border);}
+.proj-row:last-child{border-bottom:none;font-weight:700;color:var(--green);}
+.market-drop{background:var(--red-bg);border:2px solid #EEB8B8;border-radius:8px;padding:1.1rem;margin:.75rem 0;text-align:center;}
+.md-pct{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--red);}
+.md-label{font-size:.85rem;color:var(--red);margin-top:.2rem;}
+.md-note{font-size:.8rem;color:var(--muted);margin-top:.6rem;line-height:1.5;}
+.olist{display:flex;flex-direction:column;gap:.65rem;margin:1rem 0;}
+.obtn{border:2px solid var(--border);border-radius:8px;padding:1rem 1.1rem;cursor:pointer;text-align:left;background:white;font-family:'Source Sans 3',sans-serif;transition:border-color .15s,background .15s,opacity .15s;min-height:44px;width:100%;}
+.obtn:not(:disabled):hover{border-color:var(--navy);background:#f0f5ff;}
+.obtn:disabled{opacity:.4;cursor:not-allowed;background:#f8f8f8;}
+.otag{display:inline-block;font-size:.62rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700;padding:.12rem .5rem;border-radius:8px;margin-bottom:.3rem;}
+.tag-balanced{background:#E8F0FB;color:var(--navy);}.tag-disciplined{background:var(--green-bg);color:var(--green);}.tag-risky{background:var(--red-bg);color:var(--red);}
+.tag-savvy{background:#E3F2F9;color:#1565A0;}.tag-social{background:#FCE8F3;color:#9A1B6A;}.tag-neutral{background:#F0F0F0;color:#555;}
+.tag-cautious{background:var(--green-bg);color:var(--green);}.tag-unavailable{background:#F0F0F0;color:#999;}
+.olabel{font-weight:700;font-size:.97rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.odetail{font-size:.82rem;color:var(--muted);line-height:1.45;}
+#consequence-card{display:none;margin-top:1rem;}
+.cbanner{padding:1.1rem 1.25rem;border-radius:8px;margin-bottom:1rem;}
+.cbanner.ok{background:var(--green-bg);border:1px solid #A8D5A8;}.cbanner.warning{background:var(--amber);border:1px solid #E5CB6A;}.cbanner.danger{background:var(--red-bg);border:1px solid #EEB8B8;}
+.ctitle{font-weight:700;font-size:1rem;margin-bottom:.35rem;}
+.cbanner.ok .ctitle{color:var(--green);}.cbanner.warning .ctitle{color:#7A5000;}.cbanner.danger .ctitle{color:var(--red);}
+.ctext{font-size:.88rem;line-height:1.6;}
+#save-panel{display:none;background:white;border:2px dashed var(--border);border-radius:8px;padding:1.25rem;margin:.75rem 0;}
+.stitle{font-weight:700;font-size:.95rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.ssub{font-size:.79rem;color:var(--muted);margin-bottom:.75rem;}
+#save-out{width:100%;height:80px;font-family:monospace;font-size:.76rem;border:1px solid var(--border);border-radius:4px;padding:.5rem;resize:none;color:#2A2A2A;background:#FAFAFA;}
+.sbtns{display:flex;gap:.6rem;margin-top:.6rem;flex-wrap:wrap;}
+.fsc{background:var(--navy-dark);color:white;border-radius:10px;padding:2rem;text-align:center;margin-bottom:1.25rem;}
+.fslabel{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;opacity:.65;margin-bottom:.5rem;}
+.fsnum{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:700;line-height:1;margin-bottom:.4rem;}
+.fsname{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;}
+.fsdesc{font-size:.87rem;opacity:.82;line-height:1.6;max-width:480px;margin:0 auto;}
+.fstats{margin-top:1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;}
+.fstat{background:rgba(255,255,255,.1);border-radius:6px;padding:.75rem;}
+.fstat-label{font-size:.62rem;opacity:.65;text-transform:uppercase;letter-spacing:.08em;}
+.fstat-val{font-weight:700;font-size:.95rem;margin-top:.2rem;}
+.ref-card{background:white;border-radius:8px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem;}
+.ref-q{font-weight:700;color:var(--navy-dark);margin-bottom:.65rem;font-size:.95rem;line-height:1.45;}
+.ref-ta{width:100%;border:2px solid var(--border);border-radius:6px;padding:.75rem;font-family:'Source Sans 3',sans-serif;font-size:.9rem;line-height:1.55;resize:vertical;min-height:80px;}
+.ref-ta:focus{outline:none;border-color:var(--navy);}
+.ref-item{margin-bottom:1.25rem;}.ref-item:last-child{margin-bottom:0;}
+.exp-sec{background:white;border-radius:10px;border:2px solid var(--navy);padding:1.75rem;margin-bottom:1.25rem;}
+.exp-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.3rem;}
+.exp-sub{font-size:.83rem;color:var(--muted);margin-bottom:1rem;line-height:1.5;}
+#export-out{width:100%;height:300px;font-family:monospace;font-size:.74rem;border:1px solid var(--border);border-radius:4px;padding:.75rem;resize:vertical;background:#FAFAFA;color:#2A2A2A;}
+.logitem{padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.84rem;color:#2A2A2A;line-height:1.5;}
+.logitem:last-child{border-bottom:none;}
+.nlcard{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.5rem;text-align:center;margin-bottom:2rem;}
+@media(max-width:580px){.tier-grid,.start-compare,.fstats{grid-template-columns:1fr;}.cb-grid{grid-template-columns:1fr;}.yn-grid{grid-template-columns:1fr 1fr;}.psteps{font-size:.62rem;}}
+</style>
+</head>
+<body>
+<div id="sticky">
+  <div><div class="s-brand">Financial Foundations</div><div class="s-sub">Lesson 7 · Inflation &amp; Investing</div></div>
+  <div class="s-right"><div id="s-name"></div><div id="s-round" style="opacity:.65;font-size:.72rem;margin-top:.1rem"></div></div>
+</div>
+
+<div id="phase-passport">
+  <div id="pp0">
+    <div class="phase-hdr">
+      <div class="eyebrow">Financial Foundations · Lesson 7 of 10</div>
+      <h1 class="phase-title">Inflation &amp; Investing</h1>
+      <p class="phase-sub">Why keeping cash loses value — and what to do about it.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep active">Your Name</div><div class="pstep">Character</div><div class="pstep">Confirm</div></div>
+      <div class="card" style="background:#E8F0FB;border-color:#BDD0F5">
+        <div class="card-title" style="color:var(--navy)">🪪 Bring Your Character Passport</div>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65">Get your Passport from your Google Doc. This lesson uses your savings, career path, and student loan total to build a realistic investing picture.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">What should your teacher call you?</div>
+        <label class="field-label" for="name-input">Your Name</label>
+        <input class="field-input" id="name-input" type="text" placeholder="First Last" autocomplete="name">
+        <div style="margin-top:1.25rem"><button class="btn btn-primary btn-full" id="btn-pp0">Continue →</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="pp1" style="display:none">
+    <div class="phase-hdr">
+      <div class="eyebrow">Lesson 7 · Step 2 of 3</div>
+      <h1 class="phase-title">Enter Your Character Info</h1>
+      <p class="phase-sub">Copy from your Passport.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep active">Character</div><div class="pstep">Confirm</div></div>
+      <div class="card">
+        <label class="field-label" for="inp-cname">Character Name</label>
+        <input class="field-input" id="inp-cname" type="text" placeholder="e.g. Jordan Rivera" autocomplete="off" style="margin-bottom:1rem">
+        <div class="card-title" style="margin-top:.5rem">Economic Tier</div>
+        <div class="tier-grid">
+          <button class="tier-opt t1" id="t-btn-1"><div class="ttag">Tier 1</div><div class="tname">Tight</div><div class="tdetail">$175/week</div></button>
+          <button class="tier-opt t2" id="t-btn-2"><div class="ttag">Tier 2</div><div class="tname">Managing</div><div class="tdetail">$275/week</div></button>
+          <button class="tier-opt t3" id="t-btn-3"><div class="ttag">Tier 3</div><div class="tname">Comfortable</div><div class="tdetail">$375/week</div></button>
+        </div>
+        <label class="field-label" for="inp-savings" style="margin-top:.75rem">Current Savings (from Passport)</label>
+        <input class="field-input" id="inp-savings" type="number" placeholder="e.g. 1200" min="0" max="9999" style="margin-bottom:1rem">
+        <label class="field-label" for="inp-loans">Student Loan Total (from Passport, or 0)</label>
+        <input class="field-input" id="inp-loans" type="number" placeholder="e.g. 22000" min="0" max="99999" style="margin-bottom:1rem">
+        <div style="margin-bottom:.75rem">
+          <div class="field-label">Career path from Lesson 3?</div>
+          <div class="tgl-row">
+            <button class="tgl" data-grp="career" data-val="high">College — high-demand</button>
+            <button class="tgl" data-grp="career" data-val="passion">College — passion field</button>
+            <button class="tgl" data-grp="career" data-val="trade">Trade school</button>
+            <button class="tgl" data-grp="career" data-val="work">Working</button>
+          </div>
+        </div>
+        <div>
+          <div class="field-label">Emergency fund established?</div>
+          <div class="tgl-row">
+            <button class="tgl" data-grp="ef" data-val="false">No</button>
+            <button class="tgl" data-grp="ef" data-val="true">Yes</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-pp1" disabled>Continue →</button>
+    </div>
+  </div>
+  <div id="pp2" style="display:none">
+    <div class="phase-hdr">
+      <div class="eyebrow">Lesson 7 · Step 3 of 3</div>
+      <h1 class="phase-title">Character Confirmed</h1>
+      <p class="phase-sub">Here's who you're bringing into Lesson 7.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep done">Character</div><div class="pstep active">Confirm</div></div>
+      <div id="char-confirm-box"></div>
+      <div class="card" style="background:#E8F0FB;border-color:#BDD0F5">
+        <div class="card-title" style="color:var(--navy)">What Lesson 7 covers</div>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65">Inflation, compound interest, the 401k match, index funds vs. stock picking, and how to survive a market crash — through 8 simulation rounds. About 1 hour.</p>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-pp2">Start Reading →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-read" style="display:none">
+  <div class="phase-hdr">
+    <div class="eyebrow">Lesson 7 · Before You Simulate</div>
+    <h1 class="phase-title">Why $100 Today Beats $100 Tomorrow</h1>
+    <p class="phase-sub">Inflation, compound interest, and why time is the most valuable investment asset.</p>
+  </div>
+  <div class="container">
+    <div class="read-art">
+      <div class="read-hdr">
+        <div class="read-tag">Personal Finance · Investing &amp; Inflation</div>
+        <div class="read-ttl">The Invisible Force Eating Your Savings — and the One That Grows Them</div>
+      </div>
+      <div class="read-body">
+        <p>You put $10,000 in a savings account. You don't touch it for 30 years. When you come back, it's still $10,000. But what that $10,000 can buy — a car, a year of rent, a semester of college — has shrunk dramatically. This is inflation: the slow erosion of purchasing power that makes cash a losing bet over time.</p>
+        <p>The same force that makes money decay can also multiply it — if you put it to work.</p>
+
+        <h3>Inflation: The Invisible Tax on Cash</h3>
+        <p>Inflation averages about 2–4% per year in the US. That sounds small. It isn't.</p>
+        <table class="infl-table">
+          <tr><th>Amount Today</th><th>Real Value in 10 Years (3% inflation)</th><th>Real Value in 20 Years</th><th>Real Value in 30 Years</th></tr>
+          <tr><td>$10,000</td><td class="real-val">$7,441</td><td class="real-val">$5,537</td><td class="real-val">$4,120</td></tr>
+          <tr><td>$25,000</td><td class="real-val">$18,603</td><td class="real-val">$13,843</td><td class="real-val">$10,300</td></tr>
+          <tr><td>$50,000</td><td class="real-val">$37,205</td><td class="real-val">$27,685</td><td class="real-val">$20,600</td></tr>
+        </table>
+        <p>$50,000 in a mattress for 30 years is worth $20,600 in today's purchasing power. Not because a thief took it — just because time and inflation quietly worked against it. A high-yield savings account partially offsets this. Investing beats it.</p>
+
+        <h3>Compound Interest: The Force That Grows Money</h3>
+        <p>The same math that inflation uses to erode money, compound interest uses to grow it. Returns earned in year one generate returns in year two. Returns in year two generate returns in year three. The growth accelerates — not because the rate changes, but because the base keeps growing.</p>
+        <p>Here's what $1,000 invested at a 7% average annual return looks like over time:</p>
+        <div class="compound-bars">
+          <div class="cb-row"><div class="cb-label-txt">10 years</div><div class="cb-bar-wrap"><div class="cb-bar-fill" style="width:13%;background:var(--navy)">$1,967</div></div></div>
+          <div class="cb-row"><div class="cb-label-txt">20 years</div><div class="cb-bar-wrap"><div class="cb-bar-fill" style="width:26%;background:#1565A0">$3,870</div></div></div>
+          <div class="cb-row"><div class="cb-label-txt">30 years</div><div class="cb-bar-wrap"><div class="cb-bar-fill" style="width:51%;background:#0b4ba0">$7,612</div></div></div>
+          <div class="cb-row"><div class="cb-label-txt">40 years</div><div class="cb-bar-wrap"><div class="cb-bar-fill" style="width:100%;background:var(--navy-dark)">$14,974</div></div></div>
+        </div>
+        <p>$1,000 becomes nearly $15,000 in 40 years — without adding a single dollar. The last 10 years (30→40) added more money than the first 30 years combined. This is why starting early is the most powerful investing decision you can make.</p>
+
+        <div class="pq">"Compound interest is the eighth wonder of the world. He who understands it, earns it. He who doesn't, pays it." — Often attributed to Einstein</div>
+
+        <h3>The 20 vs. 30 Lesson: Why Starting Early Beats Saving More</h3>
+        <div class="start-compare">
+          <div class="sc-card early">
+            <div class="sc-name">Alex — Starts at 20</div>
+            <div class="sc-row">$200/month for 10 years, then stops</div>
+            <div class="sc-row">Total invested: $24,000</div>
+            <div class="sc-row">Stops contributing at age 30</div>
+            <div class="sc-result">~$394,000 at 65</div>
+            <div class="sc-note">Invested 1/3 as much as Sam</div>
+          </div>
+          <div class="sc-card late">
+            <div class="sc-name">Sam — Starts at 30</div>
+            <div class="sc-row">$200/month for 35 years, never stops</div>
+            <div class="sc-row">Total invested: $84,000</div>
+            <div class="sc-row">Contributes every year until 65</div>
+            <div class="sc-result">~$263,000 at 65</div>
+            <div class="sc-note">Invested 3.5x more than Alex</div>
+          </div>
+        </div>
+        <p>Alex invested 3.5 times less than Sam and ends up with 50% more. The difference: 10 extra years of compounding. Time is the investment variable that money cannot replace.</p>
+
+        <h3>What Are Stocks, Bonds, and Index Funds?</h3>
+        <p>A <strong>stock</strong> is a small ownership stake in a company. If the company does well, the stock is worth more. If it does poorly, it's worth less. Individual stocks are volatile — a single company can collapse entirely. A <strong>bond</strong> is a loan you give to a government or company, paid back with interest. Lower return, lower risk than stocks. An <strong>index fund</strong> is a collection of hundreds or thousands of stocks, designed to match a market index like the S&P 500. When you buy an index fund, you own a tiny piece of every company in the index.</p>
+        <p>Index funds solve the biggest problem with stock investing: you don't have to be right about which company wins. If the economy grows over time, the index grows. The average investor who picks individual stocks <em>underperforms</em> the S&P 500 index. The average index fund investor <em>matches</em> it — automatically, cheaply, with no expertise required.</p>
+        <div class="risk-spectrum">
+          <div class="rs-bar">
+            <div class="rs-seg rs-cash">Cash / Savings</div>
+            <div class="rs-seg rs-bonds">Bonds</div>
+            <div class="rs-seg rs-index">Index Funds</div>
+            <div class="rs-seg rs-stocks">Individual Stocks</div>
+            <div class="rs-seg rs-crypto">Crypto</div>
+          </div>
+          <div class="rs-labels"><span>← Lower Risk, Lower Return</span><span>Higher Risk, Higher Return →</span></div>
+        </div>
+
+        <h3>The 401k Match: Free Money You Cannot Afford to Leave</h3>
+        <p>Many employers offer a 401k match: they contribute a percentage equal to what you contribute, up to a limit. A 3% match means if you contribute 3% of your salary, your employer adds 3% more. That's a 100% instant return on your money before any market gain. There is no investment on earth that guarantees a 100% return. Not capturing the full employer match is leaving your own money on the table.</p>
+
+        <div class="yn-box" id="yn-box">
+          <div class="yn-title" id="yn-title">Your Character's Investment Snapshot</div>
+          <div class="yn-grid">
+            <div class="yn-item"><div class="yn-val" id="yn-savings">—</div><div class="yn-label">Current Savings</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-infl-loss">—</div><div class="yn-label">Annual Inflation Loss*</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-salary">—</div><div class="yn-label">Annual Salary</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-match">—</div><div class="yn-label">Annual 401k Match (3%)</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-200mo-10yr">—</div><div class="yn-label">$200/mo × 10 yr @ 7%</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-rule72">~10 yrs</div><div class="yn-label">To Double @ 7% (Rule of 72)</div></div>
+          </div>
+        </div>
+        <p style="font-size:.82rem;color:var(--muted)">*Annual inflation loss = savings × 3% (estimated) minus HYSA interest. Shows the real purchasing power loss when savings sit in low-yield accounts.</p>
+      </div>
+    </div>
+
+    <div style="background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin-bottom:1.25rem">
+      <div style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:.35rem">Check Your Understanding</div>
+      <div style="font-size:.85rem;opacity:.8">Three questions. All correct to proceed.</div>
+    </div>
+
+    <div class="qcard" id="qcard-0">
+      <div class="qnum">Question 1 of 3</div>
+      <div class="qq">Using the Rule of 72, at a 7% annual return, approximately how many years does it take to double your money?</div>
+      <div class="qopts" id="qopts-0">
+        <button class="qopt" data-q="0" data-a="false">About 5 years</button>
+        <button class="qopt" data-q="0" data-a="true">About 10 years (72 ÷ 7 = 10.3)</button>
+        <button class="qopt" data-q="0" data-a="false">About 15 years</button>
+        <button class="qopt" data-q="0" data-a="false">About 20 years</button>
+      </div>
+      <div class="qfb" id="qfb-0"></div>
+    </div>
+
+    <div class="qcard" id="qcard-1" style="display:none">
+      <div class="qnum">Question 2 of 3</div>
+      <div class="qq">What is an index fund?</div>
+      <div class="qopts" id="qopts-1">
+        <button class="qopt" data-q="1" data-a="false">A savings account with a guaranteed return tied to inflation</button>
+        <button class="qopt" data-q="1" data-a="true">A fund that tracks a market index like the S&P 500, owning a small slice of many companies at once</button>
+        <button class="qopt" data-q="1" data-a="false">A government bond that pays fixed interest</button>
+        <button class="qopt" data-q="1" data-a="false">Insurance against stock market losses</button>
+      </div>
+      <div class="qfb" id="qfb-1"></div>
+    </div>
+
+    <div class="qcard" id="qcard-2" style="display:none">
+      <div class="qnum">Question 3 of 3</div>
+      <div class="qq">Why does starting to invest at 20 instead of 30 typically result in more money at 65, even when the 20-year-old invests for fewer total years?</div>
+      <div class="qopts" id="qopts-2">
+        <button class="qopt" data-q="2" data-a="false">Because interest rates are higher when you're younger</button>
+        <button class="qopt" data-q="2" data-a="true">Because compound interest has more time to multiply — returns earn returns, and the earlier years have the most time to grow</button>
+        <button class="qopt" data-q="2" data-a="false">Because taxes are lower for younger investors</button>
+        <button class="qopt" data-q="2" data-a="false">Because the stock market grows faster in earlier decades</button>
+      </div>
+      <div class="qfb" id="qfb-2"></div>
+    </div>
+
+    <div id="quiz-complete" style="display:none">
+      <div class="card" style="background:var(--green-bg);border:1px solid #A8D5A8;text-align:center">
+        <div style="font-size:1.8rem;margin-bottom:.5rem">✓</div>
+        <div style="font-weight:700;color:var(--green);font-size:1.05rem;margin-bottom:.35rem">Reading complete.</div>
+        <div style="font-size:.87rem;color:var(--muted)" id="quiz-summary"></div>
+      </div>
+      <button class="btn btn-primary btn-full btn-start" id="btn-start-sim" style="margin-top:.75rem">Start the Simulation →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-sim" style="display:none">
+  <div id="main" class="container" style="padding-top:1.25rem">
+    <div id="dashboard">
+      <div class="drow">
+        <div class="ditem"><div class="dlabel">Savings</div><div class="dval" id="d-savings">$—</div></div>
+        <div class="ditem"><div class="dlabel">Financial Health</div><div class="dval" id="d-fh">—</div><div class="btrack"><div class="bfill" id="d-fh-bar" style="width:50%"></div></div></div>
+        <div class="ditem"><div class="dlabel">Total Invested</div><div class="dval sm" id="d-invested">$0</div></div>
+        <div class="ditem"><div class="dlabel">Accounts</div><div class="dval sm" id="d-accounts">None yet</div></div>
+      </div>
+    </div>
+    <div class="card" id="round-card"></div>
+    <div id="consequence-card">
+      <div id="cq-area"><div class="cbanner" id="con-banner"><div class="ctitle" id="con-title"></div><div class="ctext" id="con-text"></div></div></div>
+      <div id="save-panel">
+        <div class="stitle">💾 Save Your Progress</div>
+        <div class="ssub">Copy this into your Google Doc before closing the browser.</div>
+        <textarea id="save-out" readonly></textarea>
+        <div class="sbtns">
+          <button class="btn btn-secondary btn-sm" id="save-gen-btn">Refresh Snapshot</button>
+          <button class="btn btn-primary btn-sm" id="save-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="next-btn" style="margin-top:.75rem">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-final" style="display:none">
+  <div class="phase-hdr"><div class="eyebrow">Lesson 7 Complete</div><h1 class="phase-title">Investment Report Card</h1><p class="phase-sub">How the decisions played out — and your 10-year projection.</p></div>
+  <div class="container">
+    <div class="fsc" id="final-card"></div>
+    <div class="card"><div class="card-title">Decision Log</div><div id="f-log"></div></div>
+    <div class="ref-card">
+      <div class="card-title" style="margin-bottom:1rem">Reflection Questions</div>
+      <div class="ref-item rq"><div class="ref-q">1. Explain the "start at 20 vs. 30" lesson in your own words. What does this tell you about the relationship between time and investing?</div><textarea class="ref-ta" id="ref1" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">2. What did <span class="ref-cn"></span> decide to do when the market dropped 20%? Was that the right call? What should you do when the value of investments drops?</div><textarea class="ref-ta" id="ref2" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">3. What is an employer 401k match and why is it described as "free money"? At <span class="ref-cn"></span>'s salary level, what is the value of a 3% match per year?</div><textarea class="ref-ta" id="ref3" placeholder="Write your answer here..."></textarea></div>
+    </div>
+    <div class="exp-sec">
+      <div class="exp-title">🪪 Updated Character Passport + Lesson 7 Export</div>
+      <div class="exp-sub">Copy everything below into your Google Doc under a "Lesson 7" heading. Update the Passport block at the top. You'll need this for Lesson 8.</div>
+      <textarea id="export-out" readonly></textarea>
+      <div style="display:flex;gap:.75rem;margin-top:.85rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="export-gen-btn">Generate Passport &amp; Export</button>
+        <button class="btn btn-secondary" id="export-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+      </div>
+    </div>
+    <div class="nlcard">
+      <div style="font-weight:700;color:var(--navy-dark);margin-bottom:.35rem">Up Next: Lesson 8 — Insurance</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">Health, auto, and renters insurance — premiums, deductibles, and why you pay for something you hope never to use. Bring your Passport.</div>
+      <a href="lesson-08.html" class="btn btn-primary btn-sm">Go to Lesson 8 →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const TIERS={1:{label:'Tight',income:175},2:{label:'Managing',income:275},3:{label:'Comfortable',income:375}};
+const SALARIES={high:65000,passion:42000,trade:55000,work:38000,'':45000};
+const QE=[
+  {ok:'Correct — Rule of 72: 72 ÷ 7 = 10.3 years to double. At 6% it\'s 12 years. At 10% it\'s 7.2 years.',bad:'Rule of 72: divide 72 by the interest rate to estimate years to double. 72 ÷ 7 = 10.3 years.'},
+  {ok:'Correct — an index fund tracks a market index, owning small pieces of many companies. Diversification with no stock-picking required.',bad:'An index fund tracks a market index like the S&P 500, automatically owning a tiny slice of every company in the index. No expertise needed — if the economy grows, the fund grows.'},
+  {ok:'Correct — compound interest multiplies: returns generate returns. 10 extra years of compounding on early gains outweighs 25 extra years of contributions starting later.',bad:'The key is compound interest. Returns earned in early years generate their own returns for decades. Starting 10 years earlier means 10 more years of that multiplication — which outweighs contributing more money for longer.'}
+];
+let char={studentName:'',charName:'',tier:0,tierLabel:'',savings:0,loans:0,careerPath:'',hasEF:false};
+let state={};
+let quizScore=0,currentQ=0,currentRound=0,log=[],selTier=0;
+const ppFlags={career:null,ef:null};
+const $=id=>document.getElementById(id);
+function show(id){const e=$(id);if(e)e.style.display='block';}
+function hide(id){const e=$(id);if(e)e.style.display='none';}
+function fmt(n){return '$'+Math.round(n).toLocaleString();}
+function clamp(n,a,b){return Math.max(a,Math.min(b,n));}
+function fvLumpSum(pv,r,yrs){return Math.round(pv*Math.pow(1+r,yrs));}
+function fvMonthly(pmt,annualR,yrs){const r=annualR/12,n=yrs*12;return Math.round(pmt*((Math.pow(1+r,n)-1)/r));}
+
+function initState(){
+  if(!char.tier)char.tier=1;
+  if(!char.charName)char.charName='Alex';
+  const t=TIERS[char.tier]||TIERS[1];
+  const sal=SALARIES[char.careerPath]||45000;
+  state={
+    savings:char.savings||t.income*2,
+    loans:char.loans||0,
+    income:t.income,
+    salary:sal,
+    score:100,fh:55,
+    hasEF:char.hasEF,
+    has401k:false,
+    contribution401k:0,
+    employerMatch:Math.round(sal*.03),
+    hasRoth:false,
+    hasIndexFund:false,
+    hasBrokerage:false,
+    totalInvested:0,
+    investmentValue:0,
+    panicSold:false,
+    dcaSetup:false,
+    inflationAware:false,
+    lumpSumInvested:0,
+    extraContrib:0
+  };
+  log=[];
+}
+
+function totalAccounts(){
+  const accs=[];
+  if(state.has401k)accs.push('401k');
+  if(state.hasRoth)accs.push('Roth IRA');
+  if(state.hasIndexFund||state.hasBrokerage)accs.push('Index Fund');
+  return accs.length?accs.join(', '):'None yet';
+}
+
+function updateDash(){
+  $('d-savings').textContent=fmt(state.savings);
+  $('d-fh').textContent=state.fh+'/100';
+  const pct=clamp(state.fh,0,100);
+  const bar=$('d-fh-bar');
+  bar.style.width=pct+'%';
+  bar.style.background=pct>=60?'var(--green)':pct>=35?'#C49A1A':'var(--red)';
+  $('d-invested').textContent=fmt(state.totalInvested);
+  $('d-accounts').textContent=totalAccounts();
+  $('s-name').textContent=char.charName;
+}
+function updateSticky(t){$('s-round').textContent=t;$('sticky').className='on';}
+
+$('name-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-pp0').click();});
+$('inp-cname').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-pp1').click();});
+
+$('btn-pp0').onclick=function(){
+  const n=$('name-input').value.trim();if(!n){$('name-input').focus();return;}
+  char.studentName=n;hide('pp0');show('pp1');
+};
+[1,2,3].forEach(t=>{
+  $('t-btn-'+t).onclick=function(){
+    document.querySelectorAll('.tier-opt').forEach(el=>el.classList.remove('selected'));
+    this.classList.add('selected');selTier=t;checkReady();
+  };
+});
+document.querySelectorAll('.tgl').forEach(btn=>{
+  btn.onclick=function(){
+    const g=this.dataset.grp;
+    document.querySelectorAll('.tgl[data-grp="'+g+'"]').forEach(el=>el.classList.remove('on'));
+    this.classList.add('on');ppFlags[g]=this.dataset.val;checkReady();
+  };
+});
+function checkReady(){
+  const cn=$('inp-cname').value.trim();
+  const ok=selTier&&cn&&ppFlags.career!==null&&ppFlags.ef!==null;
+  const b=$('btn-pp1');b.disabled=!ok;if(ok)b.textContent='Continue →';
+}
+$('inp-cname').addEventListener('input',checkReady);
+
+$('btn-pp1').onclick=function(){
+  const cn=$('inp-cname').value.trim();if(!cn||!selTier)return;
+  char.charName=cn;char.tier=selTier;char.tierLabel=TIERS[selTier].label;
+  char.savings=parseInt($('inp-savings').value)||TIERS[selTier].income*2;
+  char.loans=parseInt($('inp-loans').value)||0;
+  char.careerPath=ppFlags.career||'';
+  char.hasEF=ppFlags.ef==='true';
+  buildConfirm();hide('pp1');show('pp2');
+};
+function buildConfirm(){
+  const sal=SALARIES[char.careerPath]||45000;
+  const match=Math.round(sal*.03);
+  $('char-confirm-box').innerHTML=`<div class="char-box"><div class="cb-name">${char.charName}</div><div class="cb-tag">Lesson 7 Entry · Tier ${char.tier} — ${char.tierLabel}</div><div class="cb-grid"><div class="cb-stat"><div class="cb-label">Savings</div><div class="cb-val">${fmt(char.savings)}</div></div><div class="cb-stat"><div class="cb-label">Student Loans</div><div class="cb-val">${char.loans>0?fmt(char.loans):'None'}</div></div><div class="cb-stat"><div class="cb-label">Starting Salary</div><div class="cb-val">${fmt(sal)}/yr</div></div><div class="cb-stat"><div class="cb-label">Annual 401k Match (3%)</div><div class="cb-val">${fmt(match)}/yr free</div></div></div></div>`;
+}
+$('btn-pp2').onclick=function(){hide('pp2');startReading();};
+
+function startReading(){
+  const sal=SALARIES[char.careerPath]||45000;
+  const match=Math.round(sal*.03);
+  const inflLoss=Math.round(char.savings*.03-.0045*char.savings);
+  $('yn-title').textContent=char.charName+"'s Investment Snapshot";
+  $('yn-savings').textContent=fmt(char.savings);
+  $('yn-infl-loss').textContent='-'+fmt(Math.max(0,inflLoss))+'/yr';
+  $('yn-salary').textContent=fmt(sal);
+  $('yn-match').textContent=fmt(match)+'/yr';
+  $('yn-200mo-10yr').textContent=fmt(fvMonthly(200,.07,10));
+  show('phase-read');
+}
+
+document.querySelectorAll('.qopt').forEach(btn=>{
+  btn.onclick=function(){
+    const q=parseInt(this.dataset.q);if(q!==currentQ)return;
+    const opts=document.querySelectorAll('#qopts-'+q+' .qopt');
+    const fb=$('qfb-'+q);const correct=this.dataset.a==='true';
+    opts.forEach(o=>o.disabled=true);
+    this.className='qopt '+(correct?'correct':'incorrect');
+    fb.className='qfb show '+(correct?'ok':'bad');
+    if(correct){
+      quizScore++;
+      fb.innerHTML=`✓ ${QE[q].ok} <button class="btn btn-primary btn-sm" id="qnext-${q}" style="margin-top:.6rem;display:block">${q<2?'Next Question →':'See Results →'}</button>`;
+      $('qnext-'+q).onclick=()=>advQ(q);
+    } else {
+      fb.innerHTML=`✗ ${QE[q].bad} <button class="btn btn-secondary btn-sm" id="qretry-${q}" style="margin-top:.6rem;display:block">Try Again</button>`;
+      $('qretry-'+q).onclick=()=>retryQ(q);
+    }
+  };
+});
+function retryQ(q){document.querySelectorAll('#qopts-'+q+' .qopt').forEach(o=>{o.disabled=false;o.className='qopt';});$('qfb-'+q).className='qfb';}
+function advQ(q){
+  if(q<2){hide('qcard-'+q);currentQ=q+1;show('qcard-'+currentQ);}
+  else{hide('qcard-2');$('quiz-summary').textContent=`You got ${quizScore} out of 3. `+(quizScore===3?'Perfect. Now apply it.':quizScore===2?'Solid — the sim reinforces the rest.':'Use the simulation to see these concepts in action.');show('quiz-complete');}
+}
+$('btn-start-sim').onclick=function(){hide('phase-read');initState();startSim();};
+
+const ROUNDS=[
+  {month:'June · First Real Job',title:'Emergency Fund vs. Investing',noGood:false,
+   situation:()=>`${char.charName} has ${fmt(state.savings)} in savings at the start of the first real job. The emergency fund ${state.hasEF?'is established — the foundation is there':'is not fully funded yet — still working toward the target'}. A coworker insists: "Put everything in the market — it returns 10% annually!" What\'s the move?`,
+   context:'The emergency fund and investments serve different purposes. Without a fully-funded EF, a job loss or medical bill means liquidating investments — possibly at a market low. The EF is the foundation. Then invest.',
+   extra:null,
+   options:[
+    {label:()=>state.hasEF?'Start investing — EF is in place, conditions are right':'Fund the emergency fund first — then invest',detail:()=>state.hasEF?'EF is established. Direct surplus income to investing starting this month.':'Fully fund the EF first. Start investing the month after it\'s complete.',tag:'savvy',unavail:()=>null,
+     apply:()=>{
+      if(state.hasEF){state.totalInvested+=Math.round(state.income*.1*4);state.investmentValue+=Math.round(state.income*.1*4*1.07);state.score+=12;state.fh+=8;log.push('EF vs Invest: EF established — began investing immediately');}
+      else{state.hasEF=true;state.score+=10;state.fh+=7;log.push('EF vs Invest: Funded emergency fund first — correct sequencing');}
+      return{type:'ok',title:'Right sequencing.',text:state.hasEF?`${char.charName} starts investing. The EF is the safety net that protects investments from being liquidated in an emergency. With it in place, the investing foundation is solid.`:`${char.charName} funded the emergency fund before investing. This is the correct order: without an EF, any financial emergency forces selling investments at potentially the worst time.`};
+     }},
+    {label:'Invest everything immediately — higher returns beat emergency fund',detail:'Put all savings into the market. Max upside, no cushion.',tag:'risky',unavail:()=>null,
+     apply:()=>{const inv=Math.round(state.savings*.7);state.totalInvested+=inv;state.investmentValue+=Math.round(inv*1.07);state.savings-=Math.round(state.savings*.5);state.score-=8;state.fh-=5;log.push(`EF vs Invest: Invested without EF — ${fmt(inv)} at risk if emergency hits`);return{type:'danger',title:'No cushion under the investment.',text:`${char.charName} invested without a safety net. If the car breaks down or a medical bill arrives, those investments get liquidated — possibly when the market is down. The coworker was right that the market returns 10% long-run. They didn't mention the part where you might need to sell at -20%.`};}},
+    {label:'Split 50/50 — some to EF, some to invest',detail:'Build both simultaneously. Slower on both, covers both.',tag:'balanced',unavail:()=>null,
+     apply:()=>{const invest=Math.round(state.income*.05*4);state.totalInvested+=invest;state.investmentValue+=Math.round(invest*1.07);state.score+=6;state.fh+=4;log.push(`EF vs Invest: Split 50/50 — gradual on both`);return{type:'ok',title:'Reasonable — slower than optimal.',text:`Splitting between EF and investing is better than doing nothing. It\'s slightly less efficient than fully funding the EF first and then investing — but progress on both is happening. Once the EF is complete, redirect the EF allocation to investing.`};}},
+    {label:'Keep everything in savings — investing feels too risky right now',detail:'All cash, all safe. No market exposure.',tag:'neutral',unavail:()=>null,
+     apply:()=>{state.inflationAware=false;state.score-=5;log.push('EF vs Invest: Kept everything in savings — inflation eroding purchasing power');return{type:'warning',title:'Safe from the market — not safe from inflation.',text:`${char.charName} avoided the market. The savings won\'t lose nominal value — but inflation at 3%/year means each dollar buys less every year. Keeping all savings in cash forever is a guaranteed slow loss of purchasing power.`};}}
+   ]
+  },
+  {month:'July · Week 1',title:'The 401k Match Decision',noGood:false,
+   situation:()=>`HR onboarding at the first real job. The benefits package includes a 401k with a 3% employer match. At a ${fmt(state.salary)}/year salary, a 3% contribution costs ${fmt(Math.round(state.salary*.03/12))}/month from each paycheck. The employer matches it dollar-for-dollar. That\'s ${fmt(state.employerMatch)} in free money every year.`,
+   context:'An employer match is a 100% instant return on your contribution before any market gain. Not contributing enough to capture the full match is the single most expensive financial mistake most new employees make.',
+   extra:()=>{
+    const annualContrib=Math.round(state.salary*.03);
+    const withMatch=annualContrib*2;
+    const in10=fvMonthly(withMatch/12,.07,10);
+    const in30=fvMonthly(withMatch/12,.07,30);
+    return `<div class="match-box"><div class="mb-title">💰 The Math on 3% Contribution + 3% Match</div><div class="mb-row"><span>Your annual contribution</span><span>${fmt(annualContrib)}</span></div><div class="mb-row"><span>Employer match (free)</span><span>${fmt(annualContrib)}</span></div><div class="mb-row"><span>Total annual investment</span><span>${fmt(withMatch)}</span></div><div class="mb-row"><span>Value in 10 years @ 7%</span><span>${fmt(in10)}</span></div><div class="mb-row"><span>Value in 30 years @ 7%</span><span>${fmt(in30)}</span></div></div>`;
+   },
+   options:[
+    {label:'Contribute 3% — capture the full match',detail:'Minimum to get all free money. Most efficient first move.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.has401k=true;state.contribution401k=3;const ann=Math.round(state.salary*.03);state.totalInvested+=ann;state.investmentValue+=Math.round(ann*1.07);state.score+=15;state.fh+=10;log.push(`401k: Contributing 3% (${fmt(ann)}/yr + ${fmt(ann)} match = ${fmt(ann*2)}/yr total)`);return{type:'ok',title:'100% return before the market does anything.',text:`${char.charName} contributes 3%. The employer matches 3%. That\'s ${fmt(state.employerMatch)} in free money per year, before any market gains. Over 30 years at 7%, that match alone compounds to over ${fmt(fvMonthly(state.employerMatch/12,.07,30))}. This is the highest guaranteed return available to most employees.`};}},
+    {label:'Contribute 6% — exceed the match, save more',detail:'Capture the match AND build additional tax-advantaged savings.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{state.has401k=true;state.contribution401k=6;const ann=Math.round(state.salary*.06);const matchAmt=Math.round(state.salary*.03);state.totalInvested+=ann+matchAmt;state.investmentValue+=Math.round((ann+matchAmt)*1.07);state.score+=12;state.fh+=8;log.push(`401k: Contributing 6% (${fmt(ann)}/yr + ${fmt(matchAmt)} match)`);return{type:'ok',title:'Match captured — and then some.',text:`${char.charName} contributes 6%. The employer matches the first 3% — and the extra 3% goes into tax-advantaged retirement savings with no free money attached, but with tax benefits. More saved early = more compounding time.`};}},
+    {label:'Contribute 1% — dip the toe in',detail:'Some participation. Misses some free money.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.has401k=true;state.contribution401k=1;const ann=Math.round(state.salary*.01);const matchAmt=ann;state.totalInvested+=ann+matchAmt;state.score+=4;state.fh+=2;log.push(`401k: Contributing 1% only — missing 2% in free match`);return{type:'warning',title:'Leaving 2% of free money on the table.',text:`${char.charName} contributes 1% but the employer matches up to 3%. That\'s 2% of salary — ${fmt(Math.round(state.salary*.02))} per year — in uncaptured free money. Increase to 3% as soon as possible. Every month at 1% is a month of foregone match.`};}},
+    {label:'Skip the 401k — take-home pay matters right now',detail:'Student loans and living expenses feel more urgent.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.score-=10;state.fh-=5;log.push('401k: Declined entirely — missed all employer match');return{type:'danger',title:'Free money declined.',text:`${char.charName} skipped the 401k. ${fmt(state.employerMatch)} in employer match goes uncaptured every year. Over 30 years at 7%, that\'s approximately ${fmt(fvMonthly(state.employerMatch/12,.07,30))} not in ${char.charName}\'s retirement account. Student loan interest is real — but a 100% guaranteed return (the match) is virtually never the right thing to pass up.`};}}
+   ]
+  },
+  {month:'August · Month 2',title:'Roth IRA: Open One or Not?',noGood:false,
+   situation:()=>`In addition to the 401k, ${char.charName} can open a Roth IRA. Contribution limit: $7,000/year. The tax treatment: contributions are after-tax (pay taxes now), but all growth and withdrawals in retirement are tax-free. At current income of ${fmt(state.salary)}/year, the tax rate is relatively low — making the Roth particularly valuable right now.`,
+   context:'Roth IRA works best when your current tax rate is lower than your expected future rate. At 22–25 with a starting salary, this is almost always true. Pay taxes on contributions now at a low rate; never pay taxes on decades of growth.',
+   extra:null,
+   options:[
+    {label:'Open a Roth IRA and contribute monthly',detail:'$500/month → $6,000/year. All future growth tax-free.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.hasRoth=true;const monthly=300;const annual=monthly*12;state.totalInvested+=annual;state.investmentValue+=Math.round(annual*1.07);state.savings-=Math.round(annual*.8);state.score+=12;state.fh+=8;log.push(`Roth IRA: Opened — contributing ${fmt(monthly)}/month ($${annual/12*12} annual)`);return{type:'ok',title:'Tax-free growth for decades.',text:`${char.charName} opened a Roth IRA. The contributions are after-tax — but every dollar of growth from now until retirement is permanently tax-free. At a low starting salary, the tax rate on contributions is minimal. On $300/month at 7% over 40 years, the Roth IRA grows to approximately ${fmt(fvMonthly(300,.07,40))} — and none of that is taxed at withdrawal.`};}},
+    {label:'Open one, but invest conservatively in bonds only',detail:'Lower volatility than stocks. Lower expected returns.',tag:'cautious',unavail:()=>null,
+     apply:()=>{state.hasRoth=true;state.totalInvested+=Math.round(state.salary*.03);state.score+=6;state.fh+=4;log.push('Roth IRA: Opened with conservative (bond) allocation — lower expected return');return{type:'warning',title:'Account open — but allocation is too conservative.',text:`Opening a Roth IRA in bonds at 22 is sub-optimal. Bonds return 3–4% historically vs. stocks at 7–10%. With 40+ years before retirement, time absorbs volatility. At this stage, the Roth should hold broad stock index funds, not bonds.`};}},
+    {label:'Traditional IRA instead — tax deduction now is more valuable',detail:'Deduction reduces taxable income today.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.totalInvested+=Math.round(state.salary*.04);state.score+=7;state.fh+=5;log.push('Traditional IRA: Opened — immediate tax deduction but future withdrawals taxed');return{type:'ok',title:'Reasonable — but probably the wrong call at this income.',text:`Traditional IRA gives a tax deduction now. At a starting salary, current tax rates are typically the lowest they\'ll be in a career. Paying taxes at 12–22% now (traditional) vs. potentially 24–32% later might be worse. The Roth is typically the right call for first-job earners.`};}},
+    {label:'Not right now — focus on loan payments and EF first',detail:'Student loans and emergency fund take priority.',tag:'neutral',unavail:()=>null,
+     apply:()=>{state.score+=2;log.push('Roth IRA: Deferred — focusing on loans/EF first');return{type:'warning',title:'Reasonable sequencing — for a defined window.',text:`Paying down high-interest student debt before contributing extra to a Roth is defensible. The key word is "defined window." Once loans are under control, the Roth should be opened immediately. Years of Roth eligibility passed without contributing are years of tax-free compounding permanently lost.`};}}
+   ]
+  },
+  {month:'September · Month 3',title:'Index Fund vs. Stock Picking',noGood:false,
+   situation:()=>`${char.charName}\'s coworker has been day-trading individual stocks. "I made $800 last week on Tesla. You should try it." The coworker has a brokerage account and shows a screenshot of gains. ${char.charName} is curious but hasn\'t invested outside the 401k yet. What\'s the move?`,
+   context:'80%+ of actively managed funds underperform the S&P 500 index over 10-year periods. Individual stock pickers do even worse on average. An index fund captures the market\'s long-term growth without requiring any stock-picking skill.',
+   extra:null,
+   options:[
+    {label:'Open a brokerage account — invest in a broad index fund (S&P 500)',detail:'Diversified, low-cost, matches market returns. No expertise required.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.hasIndexFund=true;state.hasBrokerage=true;const inv=Math.round(state.savings*.15);state.totalInvested+=inv;state.investmentValue+=Math.round(inv*1.07);state.savings-=inv;state.score+=12;state.fh+=8;log.push(`Index fund: Opened brokerage, invested ${fmt(inv)} in S&P 500 index fund`);return{type:'ok',title:'The evidence-based choice.',text:`${char.charName} opened a brokerage account and bought a low-cost S&P 500 index fund. No stock-picking. No timing the market. Just owning a piece of the entire US economy. Over any 20-year period in history, a diversified index fund has returned positive results. The coworker\'s Tesla gains are exciting — but the losses from individual stocks that go to zero rarely make the screenshot.`};}},
+    {label:'Try stock picking — start with a small amount to learn',detail:'Buy 2–3 individual stocks. Real skin in the game.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.hasBrokerage=true;const inv=500;state.totalInvested+=inv;state.investmentValue+=Math.round(inv*0.85);state.savings-=inv;state.score-=3;state.fh-=2;log.push('Stock picking: Bought individual stocks — underperformed market by 15%');return{type:'warning',title:'Real experience — at real cost.',text:`${char.charName} picked a few stocks. On average, individual stock pickers underperform the market. This $500 experiment is the cheapest tuition for learning why index funds beat stock picking. The lesson: it feels like skill when stocks go up and like bad luck when they go down. An index fund doesn\'t require either.`};}},
+    {label:'Follow the coworker\'s specific tips — invest in what they\'re buying',detail:'Ride their momentum. Higher concentration risk.',tag:'risky',unavail:()=>null,
+     apply:()=>{const inv=Math.round(state.savings*.2);state.totalInvested+=inv;state.investmentValue+=Math.round(inv*0.72);state.savings-=inv;state.score-=10;state.fh-=7;log.push(`Stock tips: Followed coworker recommendations — lost 28% on concentrated position`);return{type:'danger',title:'A screenshot of wins, not a strategy.',text:`${char.charName} bought what the coworker was buying. The stocks dropped. The coworker didn\'t mention that loss publicly. This is survivorship bias in action: you see the wins, not the losses. Following individual tips is not a strategy — it\'s gambling with the statistical expectation of underperformance.`};}},
+    {label:'Research both options — wait until you understand before investing',detail:'Don\'t rush. Understand what you\'re buying first.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.hasIndexFund=true;state.hasBrokerage=true;const inv=Math.round(state.savings*.1);state.totalInvested+=inv;state.investmentValue+=Math.round(inv*1.07);state.savings-=inv;state.score+=8;state.fh+=5;log.push(`Index fund: Researched options, opened brokerage with index fund — informed decision`);return{type:'ok',title:'Patience before investment is a virtue.',text:`${char.charName} researched first. After reading about index funds vs. stock picking — the data, the fees, the track record — the decision was clear: S&P 500 index fund. Understanding what you own is the foundation of long-term investing confidence.`};}}
+   ]
+  },
+  {month:'November · Month 5',title:'The Market Drop',noGood:true,
+   situation:()=>`The market dropped 20% over the past month. ${char.charName}\'s investment portfolio — worth ${fmt(state.investmentValue)} before — is now worth approximately ${fmt(Math.round(state.investmentValue*.80))}. The news headlines are alarming. The coworker who recommended stocks is talking about selling everything. Both main options involve a real risk.`,
+   context:'⚠️ No good option feels comfortable here. Selling locks in a real loss. Holding requires tolerating paper losses. Buying more requires discipline and available cash. History shows that the worst market returns for investors come from selling at lows.',
+   extra:()=>`<div class="market-drop"><div class="md-pct">-20%</div><div class="md-label">Market drawdown this month</div><div class="md-note">Historical context: The S&P 500 has had 20%+ drops in 2022, 2020, 2018, 2011, 2008-09, 2002, 2000-02, and 1987. In every case, it eventually recovered to new highs. Investors who held through those drops recovered fully. Investors who sold locked in their losses.</div></div>`,
+   options:[
+    {label:'Hold — do nothing. Paper losses aren\'t real losses until you sell.',detail:'Stay invested. Wait for recovery. This is the historically correct move.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{state.score+=12;state.fh+=8;state.investmentValue=Math.round(state.investmentValue*.80);log.push('Market drop: Held through 20% drop — paper loss, no action taken');return{type:'ok',title:'The hardest and most correct move.',text:`${char.charName} held. The portfolio is down 20% on paper. It is not down 20% in reality — not until sold. Every market drop in history was eventually recovered. The investors who held through 2020\'s 34% COVID crash and 2009\'s 57% financial crisis crash recovered fully and then some. Selling would have made the loss permanent.`};}},
+    {label:'Buy more — prices are lower, this is a discount',detail:'Dollar-cost average into the dip. More shares at lower prices.',tag:'savvy',unavail:()=>state.savings<500?'Not enough in savings to invest more right now.':null,
+     apply:()=>{const extra=Math.min(500,state.savings*.2);state.savings-=extra;state.totalInvested+=extra;state.investmentValue=Math.round(state.investmentValue*.80)+extra;state.score+=15;state.fh+=10;log.push(`Market drop: Bought ${fmt(extra)} more at discounted prices — disciplined contrarian move`);return{type:'ok',title:'Buying the dip — with discipline.',text:`${char.charName} bought more during the drop. Same index fund — now at 20% lower prices. When recovery comes, those shares appreciate from the lower base. This is the behavior that separates long-term wealth builders from panic sellers. It requires nerve. It is also the correct move.`};}},
+    {label:'Sell half — reduce exposure, protect remaining value',detail:'Partial exit. Miss some of the potential recovery.',tag:'risky',unavail:()=>null,
+     apply:()=>{const sold=Math.round(state.investmentValue*.80*.5);state.savings+=sold;state.investmentValue=Math.round(state.investmentValue*.80*.5);state.totalInvested=Math.max(0,state.totalInvested-sold);state.panicSold=true;state.score-=8;state.fh-=5;log.push('Market drop: Sold half — locked in partial loss, reduced exposure');return{type:'warning',title:'Half-locked loss.',text:`${char.charName} sold half. The locked-in portion is now a real loss, not a paper one. The remaining half can recover — but at a smaller base. When the market recovers (and historically it does), only the remaining half benefits. The sold portion buys back in at higher prices.`};}},
+    {label:'Sell everything — get out before it gets worse',detail:'Lock in the full 20% loss. Miss the recovery.',tag:'risky',unavail:()=>null,
+     apply:()=>{const val=Math.round(state.investmentValue*.80);state.savings+=val;const originalInv=state.totalInvested;state.totalInvested=0;state.investmentValue=0;state.panicSold=true;state.score-=20;state.fh-=12;log.push(`Market drop: SOLD EVERYTHING — locked in 20% loss, ${fmt(originalInv-val)} permanently lost`);return{type:'danger',title:'Loss made permanent.',text:`${char.charName} sold everything. The 20% loss is now real and permanent — not a paper number. When the market recovers (every historical drop has), ${char.charName} will be on the sidelines in cash, watching others recover. Re-entering requires buying back at higher prices. This is the most expensive reaction to a market drop.`};}}
+   ]
+  },
+  {month:'January · Month 7',title:'Inflation Reality Check',noGood:false,
+   situation:()=>{
+    const cashBalance=state.savings;
+    const inflLoss=Math.round(cashBalance*.03);
+    const hysaGain=Math.round(cashBalance*.045);
+    return `${char.charName} has ${fmt(cashBalance)} in a savings account earning 0.01% APY. With inflation running at ~3%, the purchasing power of that cash is declining by approximately ${fmt(inflLoss)} per year — even though the nominal balance doesn\'t move. A high-yield savings account earning 4.5% APY would actually beat inflation.`;
+   },
+   context:'Cash in a 0.01% savings account loses to inflation every year. A HYSA at 4.5% beats inflation. Investing beats it further. The decision is about how much to keep accessible vs. how much to put to work.',
+   extra:null,
+   options:[
+    {label:'Move all savings to a HYSA — beat inflation on the cash portion',detail:'Same FDIC protection. Zero extra risk. 4.5% beats 3% inflation.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.inflationAware=true;const gain=Math.round(state.savings*.045);state.savings+=gain;state.score+=8;state.fh+=6;log.push(`Inflation: Moved savings to HYSA — earning 4.5% APY, beating inflation`);return{type:'ok',title:'Cash is now working.',text:`${char.charName} moved savings to a HYSA. The same money, the same FDIC insurance, the same access — but now earning more than inflation. ${fmt(gain)} in annual interest. The cash portion of the portfolio is no longer losing purchasing power.`};}},
+    {label:'Invest 50% of savings — put half to work in the market',detail:'Half stays liquid in HYSA. Half goes into index fund.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.inflationAware=true;const inv=Math.round(state.savings*.5);state.totalInvested+=inv;state.investmentValue+=Math.round(inv*1.07);state.savings-=inv;state.savings+=Math.round(state.savings*.045);state.hasIndexFund=true;state.score+=10;state.fh+=7;log.push(`Inflation: Invested 50% in market, moved rest to HYSA`);return{type:'ok',title:'Balanced inflation response.',text:`Half invested in the market for real growth. Half in a HYSA beating inflation. ${char.charName} now has a two-tier structure: liquid savings that at least keeps up with inflation, and investments that should outpace it significantly over time.`};}},
+    {label:'Ignore it — the nominal number hasn\'t changed',detail:'The balance is the same. Don\'t overthink it.',tag:'risky',unavail:()=>null,
+     apply:()=>{const loss=Math.round(state.savings*.03);state.score-=5;log.push(`Inflation: Ignored — purchasing power declining by ${fmt(loss)}/yr`);return{type:'warning',title:'The silent drain.',text:`${char.charName} ignored inflation. The nominal balance is unchanged — but purchasing power drops by 3% annually. On ${fmt(state.savings)}, that\'s ${fmt(Math.round(state.savings*.03))} of purchasing power lost per year. Over 10 years, the same cash buys about 26% less. It doesn\'t show up on the statement — but it\'s real.`};}},
+    {label:'Put everything in investments — maximize long-term growth',detail:'No cash cushion. All in the market.',tag:'risky',unavail:()=>!state.hasEF?'Dangerous without an emergency fund — would need to liquidate investments in any emergency.':null,
+     apply:()=>{state.inflationAware=true;const inv=Math.round(state.savings*.8);state.totalInvested+=inv;state.investmentValue+=Math.round(inv*1.07);state.savings-=inv;state.score+=5;state.fh+=4;state.hasIndexFund=true;log.push(`Inflation: Invested most of savings — minimal cash cushion`);return{type:'warning',title:'Maximum growth, minimum liquidity.',text:`${char.charName} invested aggressively. Returns will likely beat inflation significantly. But with minimal cash reserves, any emergency requires liquidating investments — possibly at a bad time. This is optimal only if the emergency fund is truly solid.`};}}
+   ]
+  },
+  {month:'March · Month 9',title:'Lump Sum vs. Dollar-Cost Averaging',noGood:false,
+   situation:()=>`${char.charName} has ${fmt(Math.min(state.savings,3000))} available to invest. Option A: put it all in immediately (lump sum). Option B: invest ${fmt(Math.round(Math.min(state.savings,3000)/12))}/month for 12 months (dollar-cost averaging). Which is the better strategy?`,
+   context:'Mathematically, lump sum investing outperforms DCA about 2/3 of the time when markets trend upward. But DCA reduces regret risk and smooths out entry points. Both are vastly better than not investing. The best strategy is the one you\'ll actually follow.',
+   extra:null,
+   options:[
+    {label:'Invest the full amount now — lump sum',detail:'Maximizes time in the market. Historically outperforms DCA 2/3 of the time.',tag:'savvy',unavail:()=>state.savings<500?'Not enough available to make this meaningful.':null,
+     apply:()=>{const inv=Math.min(state.savings,3000);state.totalInvested+=inv;state.investmentValue+=Math.round(inv*1.07);state.savings-=inv;state.lumpSumInvested+=inv;state.score+=10;state.fh+=7;state.hasIndexFund=true;log.push(`Lump sum: Invested ${fmt(inv)} immediately — maximum time in market`);return{type:'ok',title:'Time in market beats timing the market.',text:`${char.charName} invested ${fmt(inv)} all at once. Historically, investing a lump sum immediately outperforms spreading it out — because markets trend upward over time, and every day in the market is a day compounding. The only way to lose from this strategy is if markets immediately drop — which happens, but unpredictably.`};}},
+    {label:'Dollar-cost average over 12 months',detail:'Invest monthly regardless of price. Smooths entry point.',tag:'balanced',unavail:()=>null,
+     apply:()=>{const monthly=Math.round(Math.min(state.savings,3000)/12);state.dcaSetup=true;state.totalInvested+=monthly*12;state.investmentValue+=Math.round(monthly*12*1.05);state.savings-=monthly*12;state.score+=8;state.fh+=5;state.hasIndexFund=true;log.push(`DCA: Set up ${fmt(monthly)}/month automatic investment — DCA over 12 months`);return{type:'ok',title:'Consistent and disciplined.',text:`${char.charName} sets up automatic monthly investments. DCA is slightly less efficient than lump sum in rising markets — but it reduces regret risk and builds the habit of consistent investing. The best investment strategy is the one you\'ll actually maintain. Automatic monthly contributions are hard to beat for consistency.`};}},
+    {label:'Wait for a market dip before investing',detail:'Time the market entry for a better price.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.score-=5;log.push('Lump sum vs DCA: Waited for dip — time out of market, opportunity cost');return{type:'warning',title:'"Time in market" beats "timing the market."',text:`${char.charName} is waiting for a lower price. The average investor waiting for the "right time" to invest underperforms one who invests immediately by about 1.2% per year. The market doesn\'t announce corrections in advance. The opportunity cost of waiting is real, and the timing advantage is often imaginary.`};}},
+    {label:'Split between index fund and bonds — reduce risk',detail:'More conservative allocation while building confidence.',tag:'cautious',unavail:()=>null,
+     apply:()=>{const inv=Math.min(state.savings,3000);state.totalInvested+=inv;state.investmentValue+=Math.round(inv*1.04);state.savings-=inv;state.score+=5;state.fh+=3;state.hasIndexFund=true;log.push(`Split allocation: ${fmt(inv)} split between stocks and bonds`);return{type:'ok',title:'Conservative — but invested.',text:`${char.charName} split between stocks and bonds. The expected return is lower than all-index-fund, but the volatility is smoother. At this age and time horizon, this is more conservative than optimal — but it\'s invested, and investing anything beats holding cash.`};}}
+   ]
+  },
+  {month:'June · One Year In',title:'The 10-Year Projection',noGood:false,
+   situation:()=>{
+    const accs=totalAccounts();
+    const currInv=state.totalInvested;
+    const match10=state.has401k?fvMonthly(state.employerMatch/12,.07,10):0;
+    const inv10=currInv>0?fvLumpSum(currInv,.07,10):0;
+    return `One year into the first real job. Total invested so far: ${fmt(state.totalInvested)}. Accounts open: ${accs}. Looking 10 years forward: if ${char.charName} continues current habits, the projected investment value in 10 years is approximately ${fmt(inv10+match10)}. The question: is the current pace right, or should something change?`;
+   },
+   context:'Investing is not a one-time decision. It\'s a system that should be reviewed annually and adjusted as income grows. The goal is to automate the behavior and let time do the work.',
+   extra:()=>{
+    const base=Math.max(state.totalInvested,1000);
+    const match10=state.has401k?fvMonthly(state.employerMatch/12,.07,10):0;
+    const w200=fvMonthly(200,.07,10);
+    const w400=fvMonthly(400,.07,10);
+    return `<div class="proj-box"><div class="proj-title">10-Year Projections at 7% Annual Return</div><div class="proj-row"><span>Current assets @ 7% for 10 years</span><span>${fmt(fvLumpSum(base,.07,10))}</span></div><div class="proj-row"><span>+401k match (if active)</span><span>${state.has401k?'+'+fmt(match10):'No match captured'}</span></div><div class="proj-row"><span>+$200/month additional</span><span>+${fmt(w200)}</span></div><div class="proj-row"><span>+$400/month additional</span><span>+${fmt(w400)}</span></div><div class="proj-row"><span>Combined estimate (current + $200/mo + match)</span><span>~${fmt(fvLumpSum(base,.07,10)+match10+w200)}</span></div></div>`;
+   },
+   options:[
+    {label:'Increase contributions by $100/month — build on the habit',detail:'Modest increase. Significant 10-year impact.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{state.extraContrib+=100;const added=fvMonthly(100,.07,10);state.totalInvested+=1200;state.investmentValue+=Math.round(1200*1.07);state.savings-=Math.min(state.savings*.3,1200);state.score+=12;state.fh+=8;log.push('Year 1 review: Increased monthly contributions by $100');return{type:'ok',title:'Incrementalism compounds.',text:`${char.charName} added $100/month. Over 10 years at 7%, that extra $100/month becomes ${fmt(fvMonthly(100,.07,10))}. Over 30 years: ${fmt(fvMonthly(100,.07,30))}. The habit matters more than the amount. Increasing contributions with income growth is how wealth builds systematically.`};}},
+    {label:'Maintain current pace — the system is working',detail:'Consistent is valuable. Don\'t over-optimize.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.score+=7;state.fh+=5;log.push('Year 1 review: Maintained current contribution level');return{type:'ok',title:'Consistency is underrated.',text:`${char.charName} maintains the current pace. The system is working — contributions are automated, the 401k match is captured, the emergency fund is in place. "Don\'t mess with a working system" is valid financial advice. The next natural adjustment point: next salary increase.`};}},
+    {label:'Take a break from investing — save more cash for now',detail:'Pause contributions. Build liquid reserves.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.score-=8;state.fh-=5;const missed=fvMonthly(300,.07,10);log.push(`Year 1 review: Paused investing — missed approximately ${fmt(missed)} in projected 10-yr growth`);return{type:'danger',title:'The cost of pausing.',text:`${char.charName} paused contributions. Each month paused is a month of compound growth permanently lost — not just delayed. On $300/month paused for 12 months, the 10-year cost is approximately ${fmt(fvMonthly(300,.07,10))} in foregone growth. "Temporarily pausing" has a real, calculable price.`};}},
+    {label:'Automate everything — set it and forget it',detail:'Contributions automated. No manual decisions required.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.dcaSetup=true;state.score+=10;state.fh+=8;log.push('Year 1 review: Automated all contributions — behavioral design locked in');return{type:'ok',title:'Automation is the best investing habit.',text:`${char.charName} automated everything: 401k contributions, Roth IRA, and taxable brokerage. Monthly contributions happen without thought or willpower. The behavioral design does the work. Studies show automated investors consistently outperform manual investors — not because the strategy is different, but because the automation removes the temptation to skip.`};}}
+   ]
+  }
+];
+
+function startSim(){show('phase-sim');updateSticky('Round 1 of 8');updateDash();showRound(0);}
+
+function showRound(n){
+  currentRound=n;
+  const r=ROUNDS[n];
+  updateSticky('Round '+(n+1)+' of '+ROUNDS.length);
+  updateDash();
+  hide('consequence-card');show('round-card');
+  const ctx=typeof r.context==='function'?r.context():r.context;
+  const extraHTML=typeof r.extra==='function'?r.extra():r.extra||'';
+  let optsHTML='';
+  r.options.forEach((opt,i)=>{
+    const um=opt.unavail();
+    const dis=um?'disabled':'';
+    const detail=typeof opt.detail==='function'?opt.detail():opt.detail;
+    const lbl=typeof opt.label==='function'?opt.label():opt.label;
+    const dTxt=um?`<div class="odetail opt-det" style="color:#999;font-style:italic">${um}</div>`:`<div class="odetail opt-det">${detail}</div>`;
+    optsHTML+=`<button class="obtn opt" id="ob-${n}-${i}" ${dis}><div class="otag tag-${um?'unavailable':opt.tag}">${um?'UNAVAILABLE':opt.tag.toUpperCase()}</div><div class="olabel">${lbl}</div>${dTxt}</button>`;
+  });
+  const ngBanner=r.noGood?'<div class="nogood"><strong>⚠️ No good option this round.</strong> Every choice has a real cost. Choose the one with the best long-term logic.</div>':'';
+  $('round-card').innerHTML=`<div class="rhdr"><div class="rbadge">${n+1}</div><div><div class="rmonth">${r.month}</div><div class="rtitle-el" id="rtitle">${r.title}</div></div></div>${ngBanner}<div class="situation">${r.situation()}</div>${extraHTML}<div class="ctxbox"><strong>Context:</strong> ${ctx}</div><div class="olist">${optsHTML}</div>`;
+  r.options.forEach((opt,i)=>{
+    const btn=$('ob-'+n+'-'+i);
+    if(btn&&!btn.disabled)btn.onclick=()=>pick(n,i);
+  });
+}
+
+function pick(rIdx,oIdx){
+  const r=ROUNDS[rIdx];
+  const result=r.options[oIdx].apply();
+  r.options.forEach((_,i)=>{const b=$('ob-'+rIdx+'-'+i);if(b){b.disabled=true;b.style.opacity=i===oIdx?'1':'0.35';}});
+  const cc=$('consequence-card');
+  $('con-banner').className='cbanner '+result.type;
+  $('con-title').textContent=result.title;
+  $('con-text').textContent=result.text;
+  cc.style.display='block';
+  genSave();show('save-panel');
+  const nb=$('next-btn');
+  const isLast=rIdx===ROUNDS.length-1;
+  nb.textContent=isLast?'See My Results →':'Continue →';
+  nb.onclick=isLast?showFinal:()=>showRound(rIdx+1);
+  try{cc.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
+}
+
+function genSave(){
+  $('save-out').value=buildSave();
+  const cb=$('save-copy-btn');cb.style.display='inline-block';
+  $('save-gen-btn').onclick=()=>{$('save-out').value=buildSave();cb.style.display='inline-block';};
+  cb.onclick=()=>{navigator.clipboard.writeText($('save-out').value).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('save-out').select();document.execCommand('copy');});};
+}
+function buildSave(){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  return['=== LESSON 7 PROGRESS SAVE ===',`Date: ${now}`,`Student: ${char.studentName}`,`Character: ${char.charName} | Tier ${char.tier} — ${char.tierLabel}`,`Round: ${currentRound+1} of ${ROUNDS.length}`,'--- STATUS ---',`Savings: ${fmt(state.savings)}`,`Total Invested: ${fmt(state.totalInvested)}`,`Accounts: ${totalAccounts()}`,`Score: ${state.score}`,'--- LOG ---',...log.map((l,i)=>`${i+1}. ${l}`)].join('\n');
+}
+
+function showFinal(){
+  hide('phase-sim');show('phase-final');
+  const fc=$('final-card');if(fc)fc.style.display='block';
+  const rc=$('round-card');if(rc)rc.innerHTML='';
+  document.querySelectorAll('.ref-cn').forEach(el=>el.textContent=char.charName);
+  const sc=clamp(state.score,0,100);
+  const proj10=fvLumpSum(Math.max(state.totalInvested,100),.07,10);
+  let tn,td,tc;
+  if(sc>=80){tn='Investment Ready';td:'Solid first year. 401k match captured, diversified accounts, survived the market drop. The habits are in place.';tc='#1B5E1B';}
+  else if(sc>=60){tn='On the Right Track';td='Good fundamentals with some costly decisions. The core habits matter most — time in market, consistent contributions, no panic selling.';tc='#8B6914';}
+  else if(sc>=40){tn='Learning the Basics';td:'Some expensive lessons — possibly the market drop, possibly missed match. Recoverable, but the cost of inaction or panic compounds.';tc='#C45A00';}
+  else{tn='Starting Over';td:'Significant missteps. Panic selling and missed match are expensive. The best time to fix them was now.';tc='#7A0000';}
+  const accs=totalAccounts();
+  fc.innerHTML=`<div class="fslabel">Final Score</div><div class="fsnum" id="final-score">${sc}</div><div class="fsname" style="color:${tc}">${tn}</div><div class="fsdesc">${td}</div><div class="fstats"><div class="fstat"><div class="fstat-label">Total Invested</div><div class="fstat-val">${fmt(state.totalInvested)}</div></div><div class="fstat"><div class="fstat-label">10-yr Projection</div><div class="fstat-val">${fmt(proj10)}</div></div><div class="fstat"><div class="fstat-label">Panic Sold?</div><div class="fstat-val" style="color:${state.panicSold?'#FF9999':'#90EE90'}">${state.panicSold?'Yes ⚠':'No ✓'}</div></div></div>`;
+  $('f-log').innerHTML=log.map((l,i)=>`<div class="logitem">${i+1}. ${l}</div>`).join('');
+  $('export-gen-btn').onclick=function(){
+    const txt=buildExport(proj10);
+    $('export-out').value=txt;
+    const cb=$('export-copy-btn');cb.style.display='inline-block';
+    try{
+      localStorage.setItem('fs_student_name',char.studentName);localStorage.setItem('fs_character_name',char.charName);
+      localStorage.setItem('fs_tier',char.tier);localStorage.setItem('fs_tier_label',char.tierLabel);
+      localStorage.setItem('fs_savings',state.savings);localStorage.setItem('fs_fh',state.fh);
+      localStorage.setItem('fs_has_401k',state.has401k);localStorage.setItem('fs_has_roth',state.hasRoth);
+      localStorage.setItem('fs_has_index',state.hasIndexFund);localStorage.setItem('fs_total_invested',state.totalInvested);
+      localStorage.setItem('fs_panic_sold',state.panicSold);localStorage.setItem('fs_dca',state.dcaSetup);
+      localStorage.setItem('fs_passport',txt);localStorage.setItem('fs_lesson_07_complete','true');
+    }catch(e){}
+    cb.onclick=()=>{navigator.clipboard.writeText(txt).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('export-out').select();document.execCommand('copy');});};
+  };
+  try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
+}
+
+function buildExport(proj10){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const r1=$('ref1').value||'[No response]';const r2=$('ref2').value||'[No response]';const r3=$('ref3').value||'[No response]';
+  return[
+    '╔══════════════════════════════════════════════╗','║   FINANCIAL FOUNDATIONS — CHARACTER PASSPORT  ║','╚══════════════════════════════════════════════╝',
+    '',`STUDENT: ${char.studentName}`,`DATE: ${now}`,'',
+    '--- CHARACTER ---',`Name: ${char.charName}`,`Tier: ${char.tier} — ${char.tierLabel}`,'',
+    '--- FINANCES ---',
+    `Weekly Gross: ${fmt(TIERS[char.tier]?TIERS[char.tier].income:175)}`,
+    `Current Savings: ${fmt(state.savings)}`,`Financial Health: ${state.fh}/100`,
+    `Student Loans: ${char.loans>0?fmt(char.loans):'None'}`,
+    `Total Invested: ${fmt(state.totalInvested)}`,
+    `Investment Accounts: ${totalAccounts()}`,
+    `401k Active: ${state.has401k?'YES — employer match captured':'No'}`,
+    `Roth IRA: ${state.hasRoth?'YES':'No'}`,
+    `Index Fund: ${state.hasIndexFund?'YES':'No'}`,
+    `Panic Sold in Market Drop: ${state.panicSold?'YES — locked in loss':'No — held through drop'}`,
+    `10-Year Projection (@ 7%): ${fmt(proj10||0)}`,'',
+    '--- LESSON 7 RESULTS ---',`Final Score: ${clamp(state.score,0,100)}/100`,'',
+    '--- DECISION LOG ---',...log.map((l,i)=>`${i+1}. ${l}`),'',
+    '--- REFLECTION ---',`Q1: ${r1}`,`Q2: ${r2}`,`Q3: ${r3}`,'',
+    '--- LESSON STATUS ---',
+    '✓ Lesson 1 — Budgeting & Cash Flow: COMPLETE','✓ Lesson 2 — Your First Paycheck: COMPLETE',
+    '✓ Lesson 3 — Careers & Earning Potential: COMPLETE','✓ Lesson 4 — Banking & Your Safety Net: COMPLETE',
+    '✓ Lesson 5 — Credit: Scores & Cards: COMPLETE','✓ Lesson 6 — Debt: Good, Bad & Student Loans: COMPLETE',
+    '✓ Lesson 7 — Inflation & Investing: COMPLETE',
+    '  Lesson 8 — Insurance: Pending','  Lesson 9 — The True Cost of a Car: Pending','  Lesson 10 — Renting vs. Buying: Pending','',
+    '══════════════════════════════════════════════','Paste this block at the top of your Google Doc.','══════════════════════════════════════════════'
+  ].join('\n');
+}
+</script>
+</body>
+</html>

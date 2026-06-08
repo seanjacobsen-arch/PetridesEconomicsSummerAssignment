@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 8 — Insurance | Financial Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#0b4ba0;--navy-dark:#1A2744;--red:#7A0000;--cream:#F5F2EC;--white:#fff;--muted:#555;--border:#D8D4CC;--green:#1B5E1B;--green-bg:#EFF7EF;--red-bg:#FDF0F0;--amber:#FFF3CD;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:#1A1A1A;line-height:1.6;font-size:16px;}
+#sticky{position:sticky;top:0;z-index:100;background:var(--navy-dark);color:white;padding:.65rem 1.25rem;display:none;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+#sticky.on{display:flex;}.s-brand{font-family:'Playfair Display',serif;font-size:.95rem;}.s-sub{font-size:.68rem;opacity:.6;margin-top:.1rem;}.s-right{font-size:.78rem;text-align:right;}
+.container{max-width:860px;margin:0 auto;padding:1.5rem 1.25rem;}
+.phase-hdr{background:linear-gradient(140deg,var(--navy-dark) 0%,var(--navy) 100%);color:white;padding:2.75rem 1.5rem 2.25rem;text-align:center;}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;opacity:.65;margin-bottom:.6rem;}
+.phase-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.1;margin-bottom:.55rem;}
+.phase-sub{font-size:1rem;opacity:.82;font-weight:300;}
+.psteps{display:flex;margin-bottom:2rem;border-bottom:2px solid var(--border);}
+.pstep{flex:1;text-align:center;padding:.45rem .2rem;font-size:.72rem;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;}
+.pstep.active{border-bottom-color:var(--navy);color:var(--navy);}.pstep.done{border-bottom-color:var(--green);color:var(--green);}
+.card{background:white;border-radius:8px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);padding:1.5rem;margin-bottom:1.25rem;}
+.card-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.6rem;}
+.btn{display:inline-block;padding:.7rem 1.5rem;border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;border:none;min-height:44px;transition:opacity .15s,transform .1s;text-decoration:none;}
+.btn:hover{opacity:.88;transform:translateY(-1px);}.btn:active{transform:translateY(0);}
+.btn-primary{background:var(--navy);color:white;}.btn-secondary{background:white;color:var(--navy);border:2px solid var(--navy);}
+.btn-full{width:100%;text-align:center;display:block;}.btn-sm{padding:.45rem .9rem;font-size:.84rem;}
+.field-label{display:block;font-weight:600;font-size:.87rem;color:var(--navy-dark);margin-bottom:.4rem;}
+.field-input{width:100%;padding:.7rem .9rem;border:2px solid var(--border);border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:1rem;background:white;color:#1A1A1A;min-height:44px;}
+.field-input:focus{outline:none;border-color:var(--navy);}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.85rem;margin:1rem 0;}
+.tier-opt{border:2px solid var(--border);border-radius:8px;padding:1.1rem;cursor:pointer;transition:border-color .15s,background .15s;background:white;text-align:left;width:100%;}
+.tier-opt:hover{border-color:var(--navy);background:#f0f5ff;}.tier-opt.selected{border-color:var(--navy);background:#E8F0FB;}
+.ttag{font-size:.64rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:.25rem;}
+.tname{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:.25rem;}.tdetail{font-size:.78rem;color:var(--muted);line-height:1.45;}
+.t1{border-top:3px solid var(--red);}.t2{border-top:3px solid #C49A1A;}.t3{border-top:3px solid var(--green);}
+.t1 .ttag{color:var(--red);}.t2 .ttag{color:#8B6914;}.t3 .ttag{color:var(--green);}
+.tgl-row{display:flex;gap:.65rem;margin:.65rem 0;flex-wrap:wrap;}
+.tgl{border:2px solid var(--border);border-radius:6px;padding:.55rem 1rem;cursor:pointer;font-size:.88rem;font-weight:600;background:white;color:var(--muted);transition:all .15s;min-height:44px;}
+.tgl:hover{border-color:var(--navy);color:var(--navy);}.tgl.on{border-color:var(--navy);background:var(--navy);color:white;}
+.char-box{background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin:1rem 0;}
+.cb-name{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:.2rem;}
+.cb-tag{font-size:.7rem;opacity:.65;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;}
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;}
+.cb-stat{background:rgba(255,255,255,.08);border-radius:6px;padding:.65rem .85rem;}
+.cb-label{font-size:.62rem;opacity:.6;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem;}.cb-val{font-weight:700;font-size:.9rem;}
+.read-art{background:white;border-radius:10px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);overflow:hidden;margin-bottom:1.25rem;}
+.read-hdr{background:var(--navy);color:white;padding:1.5rem;}
+.read-tag{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7;margin-bottom:.4rem;}
+.read-ttl{font-family:'Playfair Display',serif;font-size:1.5rem;line-height:1.2;}
+.read-body{padding:1.5rem;}
+.read-body p{margin-bottom:1rem;font-size:.93rem;line-height:1.7;color:#2A2A2A;}
+.read-body h3{font-weight:700;font-size:1rem;color:var(--navy-dark);margin:1.4rem 0 .5rem;}
+.pq{background:var(--amber);border-left:4px solid #C49A1A;padding:1rem 1.25rem;margin:1.25rem 0;border-radius:0 6px 6px 0;font-style:italic;font-size:.95rem;color:#5A3C00;line-height:1.65;}
+.ins-terms{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.84rem;}
+.ins-terms th{background:var(--navy-dark);color:white;padding:.6rem .85rem;text-align:left;font-size:.73rem;text-transform:uppercase;letter-spacing:.06em;}
+.ins-terms td{padding:.55rem .85rem;border-bottom:1px solid var(--border);vertical-align:top;}
+.ins-terms tr:last-child td{border-bottom:none;}
+.ins-terms tr:nth-child(even) td{background:#FAFAFA;}
+.term-name{font-weight:700;color:var(--navy-dark);}
+.plan-compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0;}
+.pc-col{border-radius:8px;overflow:hidden;border:2px solid var(--border);}
+.pc-hdr{padding:.75rem 1rem;font-weight:700;font-size:.88rem;color:white;}
+.pc-hdr.hdhp{background:var(--green);}.pc-hdr.ppo{background:var(--navy);}
+.pc-body{padding:.85rem 1rem;}
+.pc-row{font-size:.83rem;padding:.3rem 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem;}
+.pc-row:last-child{border-bottom:none;}.pc-row.win{color:var(--green);font-weight:700;}.pc-row.lose{color:var(--red);}
+.renters-box{background:var(--green-bg);border:2px solid #A8D5A8;border-radius:8px;padding:1.1rem;margin:.85rem 0;}
+.rb-title{font-weight:700;color:var(--green);font-size:.9rem;margin-bottom:.6rem;}
+.rb-item{font-size:.84rem;padding:.3rem 0;border-bottom:1px solid #C8E8C8;display:flex;align-items:flex-start;gap:.5rem;}
+.rb-item:last-child{border-bottom:none;color:var(--red);}
+.auto-compare{width:100%;border-collapse:collapse;margin:.85rem 0;font-size:.83rem;}
+.auto-compare th{background:var(--navy-dark);color:white;padding:.55rem .75rem;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;}
+.auto-compare td{padding:.5rem .75rem;border-bottom:1px solid var(--border);}
+.auto-compare tr:last-child td{border-bottom:none;}
+.auto-compare tr:nth-child(even) td{background:#FAFAFA;}
+.claim-math{background:white;border:1px solid var(--border);border-radius:8px;padding:1.1rem;margin:.75rem 0;}
+.cm-title{font-weight:700;font-size:.88rem;color:var(--navy-dark);margin-bottom:.65rem;}
+.cm-row{display:flex;justify-content:space-between;padding:.3rem 0;font-size:.84rem;border-bottom:1px solid var(--border);}
+.cm-row:last-child{border-bottom:none;font-weight:700;}
+.cm-net-good{color:var(--green);}.cm-net-bad{color:var(--red);}
+.ins-budget{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.1rem;margin:.75rem 0;}
+.ib-title{font-weight:700;color:var(--navy-dark);font-size:.88rem;margin-bottom:.6rem;}
+.ib-row{display:flex;justify-content:space-between;font-size:.85rem;padding:.3rem 0;border-bottom:1px solid #BDD0F5;}
+.ib-row:last-child{border-bottom:none;font-weight:700;color:var(--navy-dark);margin-top:.3rem;padding-top:.4rem;border-top:2px solid #BDD0F5;}
+.wl-compare{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin:.85rem 0;}
+.wlc-col{border-radius:8px;padding:1rem;border:2px solid var(--border);}
+.wlc-col.whole{border-color:var(--red);background:var(--red-bg);}
+.wlc-col.term{border-color:var(--green);background:var(--green-bg);}
+.wlc-name{font-weight:700;font-size:.88rem;margin-bottom:.5rem;}
+.wlc-col.whole .wlc-name{color:var(--red);}.wlc-col.term .wlc-name{color:var(--green);}
+.wlc-row{font-size:.82rem;padding:.25rem 0;border-bottom:1px solid rgba(0,0,0,.1);}
+.wlc-row:last-child{border-bottom:none;}
+.yn-box{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.25rem;margin:1.25rem 0;}
+.yn-title{font-weight:700;color:var(--navy-dark);margin-bottom:.75rem;font-size:.95rem;}
+.yn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;}
+.yn-item{background:white;border-radius:6px;padding:.7rem;text-align:center;border:1px solid #BDD0F5;}
+.yn-val{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--navy);}
+.yn-label{font-size:.68rem;color:var(--muted);margin-top:.2rem;}
+.qcard{background:white;border-radius:10px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.qnum{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.4rem;font-weight:600;}
+.qq{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:1rem;line-height:1.45;}
+.qopts{display:flex;flex-direction:column;gap:.5rem;}
+.qopt{padding:.7rem 1rem;border:2px solid var(--border);border-radius:6px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:.9rem;background:white;transition:border-color .15s,background .15s;text-align:left;min-height:44px;line-height:1.4;width:100%;}
+.qopt:hover:not(:disabled){border-color:var(--navy);background:#f0f5ff;}
+.qopt.correct{border-color:var(--green)!important;background:var(--green-bg)!important;color:var(--green);font-weight:700;}
+.qopt.incorrect{border-color:var(--red)!important;background:var(--red-bg)!important;color:var(--red);}
+.qfb{margin-top:.75rem;padding:.75rem 1rem;border-radius:6px;font-size:.87rem;display:none;line-height:1.55;}
+.qfb.show{display:block;}.qfb.ok{background:var(--green-bg);color:var(--green);border:1px solid #A8D5A8;}.qfb.bad{background:var(--red-bg);color:var(--red);border:1px solid #EEB8B8;}
+#dashboard{background:white;border-radius:8px;border:1px solid var(--border);padding:1rem 1.25rem;margin-bottom:1.25rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.drow{display:flex;gap:1rem;flex-wrap:wrap;}
+.ditem{flex:1;min-width:110px;}
+.dlabel{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.3rem;font-weight:600;}
+.dval{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy-dark);}
+.dval.sm{font-family:'Source Sans 3',sans-serif;font-size:.88rem;}
+.btrack{background:#E5E5E5;border-radius:3px;height:6px;margin-top:.3rem;overflow:hidden;}
+.bfill{height:100%;border-radius:3px;transition:width .4s ease,background .4s;}
+.rhdr{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;}
+.rbadge{background:var(--navy);color:white;font-family:'Playfair Display',serif;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;flex-shrink:0;}
+.rmonth{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+.rtitle-el{font-weight:700;font-size:1.1rem;color:var(--navy-dark);}
+.situation{background:#F0F4F8;border-left:4px solid var(--navy);border-radius:0 6px 6px 0;padding:1rem 1.25rem;margin:1rem 0;font-size:.93rem;line-height:1.65;color:#2A2A2A;}
+.ctxbox{background:var(--amber);border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;line-height:1.55;color:#5A3C00;}
+.ctxbox strong{color:#3A2000;}
+.nogood{background:var(--red-bg);border:1px solid #EEB8B8;border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;color:var(--red);}
+.olist{display:flex;flex-direction:column;gap:.65rem;margin:1rem 0;}
+.obtn{border:2px solid var(--border);border-radius:8px;padding:1rem 1.1rem;cursor:pointer;text-align:left;background:white;font-family:'Source Sans 3',sans-serif;transition:border-color .15s,background .15s,opacity .15s;min-height:44px;width:100%;}
+.obtn:not(:disabled):hover{border-color:var(--navy);background:#f0f5ff;}
+.obtn:disabled{opacity:.4;cursor:not-allowed;background:#f8f8f8;}
+.otag{display:inline-block;font-size:.62rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700;padding:.12rem .5rem;border-radius:8px;margin-bottom:.3rem;}
+.tag-balanced{background:#E8F0FB;color:var(--navy);}.tag-disciplined{background:var(--green-bg);color:var(--green);}.tag-risky{background:var(--red-bg);color:var(--red);}
+.tag-savvy{background:#E3F2F9;color:#1565A0;}.tag-social{background:#FCE8F3;color:#9A1B6A;}.tag-neutral{background:#F0F0F0;color:#555;}
+.tag-cautious{background:var(--green-bg);color:var(--green);}.tag-unavailable{background:#F0F0F0;color:#999;}
+.olabel{font-weight:700;font-size:.97rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.odetail{font-size:.82rem;color:var(--muted);line-height:1.45;}
+#consequence-card{display:none;margin-top:1rem;}
+.cbanner{padding:1.1rem 1.25rem;border-radius:8px;margin-bottom:1rem;}
+.cbanner.ok{background:var(--green-bg);border:1px solid #A8D5A8;}.cbanner.warning{background:var(--amber);border:1px solid #E5CB6A;}.cbanner.danger{background:var(--red-bg);border:1px solid #EEB8B8;}
+.ctitle{font-weight:700;font-size:1rem;margin-bottom:.35rem;}
+.cbanner.ok .ctitle{color:var(--green);}.cbanner.warning .ctitle{color:#7A5000;}.cbanner.danger .ctitle{color:var(--red);}
+.ctext{font-size:.88rem;line-height:1.6;}
+#save-panel{display:none;background:white;border:2px dashed var(--border);border-radius:8px;padding:1.25rem;margin:.75rem 0;}
+.stitle{font-weight:700;font-size:.95rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.ssub{font-size:.79rem;color:var(--muted);margin-bottom:.75rem;}
+#save-out{width:100%;height:80px;font-family:monospace;font-size:.76rem;border:1px solid var(--border);border-radius:4px;padding:.5rem;resize:none;color:#2A2A2A;background:#FAFAFA;}
+.sbtns{display:flex;gap:.6rem;margin-top:.6rem;flex-wrap:wrap;}
+.fsc{background:var(--navy-dark);color:white;border-radius:10px;padding:2rem;text-align:center;margin-bottom:1.25rem;}
+.fslabel{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;opacity:.65;margin-bottom:.5rem;}
+.fsnum{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:700;line-height:1;margin-bottom:.4rem;}
+.fsname{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;}
+.fsdesc{font-size:.87rem;opacity:.82;line-height:1.6;max-width:480px;margin:0 auto;}
+.fstats{margin-top:1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;}
+.fstat{background:rgba(255,255,255,.1);border-radius:6px;padding:.75rem;}
+.fstat-label{font-size:.62rem;opacity:.65;text-transform:uppercase;letter-spacing:.08em;}
+.fstat-val{font-weight:700;font-size:.95rem;margin-top:.2rem;}
+.ref-card{background:white;border-radius:8px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem;}
+.ref-q{font-weight:700;color:var(--navy-dark);margin-bottom:.65rem;font-size:.95rem;line-height:1.45;}
+.ref-ta{width:100%;border:2px solid var(--border);border-radius:6px;padding:.75rem;font-family:'Source Sans 3',sans-serif;font-size:.9rem;line-height:1.55;resize:vertical;min-height:80px;}
+.ref-ta:focus{outline:none;border-color:var(--navy);}
+.ref-item{margin-bottom:1.25rem;}.ref-item:last-child{margin-bottom:0;}
+.exp-sec{background:white;border-radius:10px;border:2px solid var(--navy);padding:1.75rem;margin-bottom:1.25rem;}
+.exp-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.3rem;}
+.exp-sub{font-size:.83rem;color:var(--muted);margin-bottom:1rem;line-height:1.5;}
+#export-out{width:100%;height:300px;font-family:monospace;font-size:.74rem;border:1px solid var(--border);border-radius:4px;padding:.75rem;resize:vertical;background:#FAFAFA;color:#2A2A2A;}
+.logitem{padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.84rem;color:#2A2A2A;line-height:1.5;}
+.logitem:last-child{border-bottom:none;}
+.nlcard{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.5rem;text-align:center;margin-bottom:2rem;}
+@media(max-width:580px){.tier-grid,.plan-compare,.wl-compare,.fstats{grid-template-columns:1fr;}.cb-grid{grid-template-columns:1fr;}.yn-grid{grid-template-columns:1fr 1fr;}.psteps{font-size:.62rem;}.ins-terms,.auto-compare{font-size:.77rem;}}
+</style>
+</head>
+<body>
+<div id="sticky">
+  <div><div class="s-brand">Financial Foundations</div><div class="s-sub">Lesson 8 · Insurance</div></div>
+  <div class="s-right"><div id="s-name"></div><div id="s-round" style="opacity:.65;font-size:.72rem;margin-top:.1rem"></div></div>
+</div>
+
+<div id="phase-passport">
+  <div id="pp0">
+    <div class="phase-hdr">
+      <div class="eyebrow">Financial Foundations · Lesson 8 of 10</div>
+      <h1 class="phase-title">Insurance</h1>
+      <p class="phase-sub">What you pay for, why you need it, and what happens when you skip it.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep active">Your Name</div><div class="pstep">Character</div><div class="pstep">Confirm</div></div>
+      <div class="card" style="background:#E8F0FB;border-color:#BDD0F5">
+        <div class="card-title" style="color:var(--navy)">🪪 Bring Your Character Passport</div>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65">Get your Passport from your Google Doc. This lesson uses your savings, tier, and career path to build realistic insurance scenarios.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">What should your teacher call you?</div>
+        <label class="field-label" for="name-input">Your Name</label>
+        <input class="field-input" id="name-input" type="text" placeholder="First Last" autocomplete="name">
+        <div style="margin-top:1.25rem"><button class="btn btn-primary btn-full" id="btn-pp0">Continue →</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="pp1" style="display:none">
+    <div class="phase-hdr">
+      <div class="eyebrow">Lesson 8 · Step 2 of 3</div>
+      <h1 class="phase-title">Enter Your Character Info</h1>
+      <p class="phase-sub">Copy from your Passport.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep active">Character</div><div class="pstep">Confirm</div></div>
+      <div class="card">
+        <label class="field-label" for="inp-cname">Character Name</label>
+        <input class="field-input" id="inp-cname" type="text" placeholder="e.g. Jordan Rivera" autocomplete="off" style="margin-bottom:1rem">
+        <div class="card-title" style="margin-top:.5rem">Economic Tier</div>
+        <div class="tier-grid">
+          <button class="tier-opt t1" id="t-btn-1"><div class="ttag">Tier 1</div><div class="tname">Tight</div><div class="tdetail">$175/week</div></button>
+          <button class="tier-opt t2" id="t-btn-2"><div class="ttag">Tier 2</div><div class="tname">Managing</div><div class="tdetail">$275/week</div></button>
+          <button class="tier-opt t3" id="t-btn-3"><div class="ttag">Tier 3</div><div class="tname">Comfortable</div><div class="tdetail">$375/week</div></button>
+        </div>
+        <label class="field-label" for="inp-savings" style="margin-top:.75rem">Current Savings (from Passport)</label>
+        <input class="field-input" id="inp-savings" type="number" placeholder="e.g. 2200" min="0" max="99999" style="margin-bottom:1rem">
+        <div style="margin-bottom:.75rem">
+          <div class="field-label">Career path from Lesson 3?</div>
+          <div class="tgl-row">
+            <button class="tgl" data-grp="career" data-val="high">College — high-demand</button>
+            <button class="tgl" data-grp="career" data-val="passion">College — passion field</button>
+            <button class="tgl" data-grp="career" data-val="trade">Trade school</button>
+            <button class="tgl" data-grp="career" data-val="work">Working</button>
+          </div>
+        </div>
+        <div>
+          <div class="field-label">Emergency fund established?</div>
+          <div class="tgl-row">
+            <button class="tgl" data-grp="ef" data-val="false">No</button>
+            <button class="tgl" data-grp="ef" data-val="true">Yes</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-pp1" disabled>Continue →</button>
+    </div>
+  </div>
+  <div id="pp2" style="display:none">
+    <div class="phase-hdr">
+      <div class="eyebrow">Lesson 8 · Step 3 of 3</div>
+      <h1 class="phase-title">Character Confirmed</h1>
+      <p class="phase-sub">Here's who you're bringing into Lesson 8.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep done">Character</div><div class="pstep active">Confirm</div></div>
+      <div id="char-confirm-box"></div>
+      <div class="card" style="background:#E8F0FB;border-color:#BDD0F5">
+        <div class="card-title" style="color:var(--navy)">What Lesson 8 covers</div>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65">Health insurance plan selection, the deductible reality, auto coverage levels, renters insurance, the fender bender math, the whole life insurance trap, and a year-end strategy review — 8 rounds. About 1 hour.</p>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-pp2">Start Reading →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-read" style="display:none">
+  <div class="phase-hdr">
+    <div class="eyebrow">Lesson 8 · Before You Simulate</div>
+    <h1 class="phase-title">The Thing You Pay For and Hope Never to Use</h1>
+    <p class="phase-sub">Insurance: what it is, why it works, and what gets expensive when you skip it.</p>
+  </div>
+  <div class="container">
+    <div class="read-art">
+      <div class="read-hdr">
+        <div class="read-tag">Personal Finance · Insurance &amp; Risk</div>
+        <div class="read-ttl">Risk Pooling, Deductibles, and the Gamble You Can't Afford to Lose</div>
+      </div>
+      <div class="read-body">
+        <p>Insurance works on a simple idea: bad things happen to a small percentage of people in any given year. If everyone contributes a small amount into a shared pool, the few who experience catastrophe can draw from it without being financially destroyed. You're not betting that you'll get sick or crash your car. You're paying to ensure that if you do, it doesn't ruin you.</p>
+        <p>The problem with insurance is that it's invisible when it works. You pay premiums for years and nothing happens — which feels like money wasted. Then the car gets totaled, or a medical emergency hits, and suddenly that "wasted" money saved you.</p>
+
+        <h3>Health Insurance: The Terms You Need to Know</h3>
+        <table class="ins-terms">
+          <tr><th>Term</th><th>What It Means</th><th>Example</th></tr>
+          <tr><td><span class="term-name">Premium</span></td><td>What you pay monthly to have coverage — regardless of whether you use it</td><td>$150/month = $1,800/year</td></tr>
+          <tr><td><span class="term-name">Deductible</span></td><td>What you pay out-of-pocket before insurance starts covering costs</td><td>$1,500 deductible: you pay first $1,500 each year</td></tr>
+          <tr><td><span class="term-name">Copay</span></td><td>A fixed fee you pay per visit after the deductible is met</td><td>$30 copay per doctor visit</td></tr>
+          <tr><td><span class="term-name">Coinsurance</span></td><td>After the deductible, you pay a percentage; insurance pays the rest</td><td>80/20 means insurance pays 80%, you pay 20%</td></tr>
+          <tr><td><span class="term-name">Out-of-Pocket Max</span></td><td>The most you'll ever pay in a year — insurance covers 100% above this</td><td>$5,000 OOPM: beyond $5,000, it's free</td></tr>
+          <tr><td><span class="term-name">HSA</span></td><td>Health Savings Account — tax-free money for medical expenses, available with HDHP plans</td><td>Contribute pre-tax; funds roll over year to year</td></tr>
+        </table>
+
+        <h3>HDHP vs. PPO: The Most Common Choice for Young Adults</h3>
+        <p>For a healthy 22-year-old who rarely uses medical care, the math almost always favors the High-Deductible Health Plan (HDHP). The premium savings typically exceed the higher deductible in all but the worst health years. And HDHP plans unlock the Health Savings Account — a triple-tax-advantaged investment vehicle.</p>
+        <div class="plan-compare" id="plan-compare-read"></div>
+        <p>The break-even: how much medical care would you need in a year for the PPO to be worth it? If the answer is more than you realistically expect to use, the HDHP is the right choice.</p>
+
+        <h3>Auto Insurance: More Than the Legal Minimum</h3>
+        <p>Every state requires liability insurance — which pays for damage you cause to <em>other people and their property</em>. It pays nothing toward your own vehicle if you're at fault. Collision coverage protects your car when you cause an accident. Comprehensive covers non-collision events: theft, weather, hitting a deer. For any car worth more than $5,000, going without collision coverage is a significant gamble.</p>
+
+        <div class="pq">"The deductible is not punishment. It's the price of having the protection. Insurance is for catastrophes — not oil changes."</div>
+
+        <h3>Renters Insurance: The Most Overlooked Product in Personal Finance</h3>
+        <p>Renters insurance costs about $15–20/month. It covers your personal belongings against theft, fire, and water damage; your liability if a guest is injured in your apartment; and temporary housing if your unit becomes uninhabitable. Most renters skip it — and lose everything when something goes wrong. Your landlord's insurance covers the building. It covers nothing that belongs to you.</p>
+
+        <h3>Insurance You Probably Don't Need Yet</h3>
+        <p><strong>Whole life insurance</strong> is an insurance/investment hybrid sold aggressively to young people. The pitch: "lock in rates while you're healthy." The reality: it's expensive, inflexible, and almost always inferior to buying cheap term life and investing the difference. A healthy 22-year-old with no dependents almost certainly doesn't need any life insurance. If you do have dependents, term life (10–20 year) is nearly always the right tool.</p>
+        <p><strong>Extended warranties</strong> on electronics and appliances are rarely worth their cost. Manufacturers already offer warranties; the probability-adjusted expected value of extended warranties almost always favors the retailer, not you.</p>
+
+        <div class="yn-box">
+          <div class="yn-title" id="yn-title">Your Character's Insurance Snapshot</div>
+          <div class="yn-grid">
+            <div class="yn-item"><div class="yn-val" id="yn-hdhp-prem">—</div><div class="yn-label">HDHP Monthly Premium</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-ppo-prem">—</div><div class="yn-label">PPO Monthly Premium</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-prem-save">—</div><div class="yn-label">Annual Saving (HDHP vs PPO)</div></div>
+            <div class="yn-item"><div class="yn-val">$18</div><div class="yn-label">Renters Insurance/mo</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-auto-min">~$65</div><div class="yn-label">Min Auto/mo (est.)</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-total-ins">—</div><div class="yn-label">Total Insurance Budget/mo</div></div>
+          </div>
+        </div>
+        <p style="font-size:.82rem;color:var(--muted)">Estimates are illustrative. Actual premiums vary by location, driving record, age, and plan specifics. The relative comparisons are directionally accurate.</p>
+      </div>
+    </div>
+
+    <div style="background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin-bottom:1.25rem">
+      <div style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:.35rem">Check Your Understanding</div>
+      <div style="font-size:.85rem;opacity:.8">Three questions. All correct to proceed.</div>
+    </div>
+
+    <div class="qcard" id="qcard-0">
+      <div class="qnum">Question 1 of 3</div>
+      <div class="qq">What is a deductible?</div>
+      <div class="qopts" id="qopts-0">
+        <button class="qopt" data-q="0" data-a="false">The monthly fee you pay to maintain coverage</button>
+        <button class="qopt" data-q="0" data-a="true">The amount you pay out-of-pocket before insurance starts covering costs</button>
+        <button class="qopt" data-q="0" data-a="false">The maximum you'll pay in a year — after which insurance covers everything</button>
+        <button class="qopt" data-q="0" data-a="false">A discount for not making any claims during the policy period</button>
+      </div>
+      <div class="qfb" id="qfb-0"></div>
+    </div>
+
+    <div class="qcard" id="qcard-1" style="display:none">
+      <div class="qnum">Question 2 of 3</div>
+      <div class="qq">You're 23 and healthy. Plan A: $150/month premium, $1,500 deductible. Plan B: $280/month premium, $300 deductible. You rarely use medical care. Which is typically better financially?</div>
+      <div class="qopts" id="qopts-1">
+        <button class="qopt" data-q="1" data-a="false">Plan B — the lower deductible protects against surprises</button>
+        <button class="qopt" data-q="1" data-a="true">Plan A — the $130/month premium savings ($1,560/year) means you'd have to use over $1,260 more in care before Plan B breaks even</button>
+        <button class="qopt" data-q="1" data-a="false">They're equivalent — it's just personal preference</button>
+        <button class="qopt" data-q="1" data-a="false">Plan B — a lower deductible always signals better value</button>
+      </div>
+      <div class="qfb" id="qfb-1"></div>
+    </div>
+
+    <div class="qcard" id="qcard-2" style="display:none">
+      <div class="qnum">Question 3 of 3</div>
+      <div class="qq">Renters insurance typically costs $15–20/month. What does it cover?</div>
+      <div class="qopts" id="qopts-2">
+        <button class="qopt" data-q="2" data-a="false">The building structure and common areas</button>
+        <button class="qopt" data-q="2" data-a="false">Your landlord's personal property inside the unit</button>
+        <button class="qopt" data-q="2" data-a="true">Your personal belongings, liability if someone is injured in your apartment, and temporary housing if the unit becomes uninhabitable</button>
+        <button class="qopt" data-q="2" data-a="false">Only theft and fire — water damage and liability aren't included</button>
+      </div>
+      <div class="qfb" id="qfb-2"></div>
+    </div>
+
+    <div id="quiz-complete" style="display:none">
+      <div class="card" style="background:var(--green-bg);border:1px solid #A8D5A8;text-align:center">
+        <div style="font-size:1.8rem;margin-bottom:.5rem">✓</div>
+        <div style="font-weight:700;color:var(--green);font-size:1.05rem;margin-bottom:.35rem">Reading complete.</div>
+        <div style="font-size:.87rem;color:var(--muted)" id="quiz-summary"></div>
+      </div>
+      <button class="btn btn-primary btn-full btn-start" id="btn-start-sim" style="margin-top:.75rem">Start the Simulation →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-sim" style="display:none">
+  <div id="main" class="container" style="padding-top:1.25rem">
+    <div id="dashboard">
+      <div class="drow">
+        <div class="ditem"><div class="dlabel">Savings</div><div class="dval" id="d-savings">$—</div></div>
+        <div class="ditem"><div class="dlabel">Financial Health</div><div class="dval" id="d-fh">—</div><div class="btrack"><div class="bfill" id="d-fh-bar" style="width:50%"></div></div></div>
+        <div class="ditem"><div class="dlabel">Health Plan</div><div class="dval sm" id="d-health">None</div></div>
+        <div class="ditem"><div class="dlabel">Monthly Insurance</div><div class="dval sm" id="d-ins-cost">$0/mo</div></div>
+      </div>
+    </div>
+    <div class="card" id="round-card"></div>
+    <div id="consequence-card">
+      <div id="cq-area"><div class="cbanner" id="con-banner"><div class="ctitle" id="con-title"></div><div class="ctext" id="con-text"></div></div></div>
+      <div id="save-panel">
+        <div class="stitle">💾 Save Your Progress</div>
+        <div class="ssub">Copy this into your Google Doc before closing the browser.</div>
+        <textarea id="save-out" readonly></textarea>
+        <div class="sbtns">
+          <button class="btn btn-secondary btn-sm" id="save-gen-btn">Refresh Snapshot</button>
+          <button class="btn btn-primary btn-sm" id="save-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="next-btn" style="margin-top:.75rem">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-final" style="display:none">
+  <div class="phase-hdr"><div class="eyebrow">Lesson 8 Complete</div><h1 class="phase-title">Insurance Report Card</h1><p class="phase-sub">Coverage decisions and what they meant when things went wrong.</p></div>
+  <div class="container">
+    <div class="fsc" id="final-card"></div>
+    <div class="card"><div class="card-title">Decision Log</div><div id="f-log"></div></div>
+    <div class="ref-card">
+      <div class="card-title" style="margin-bottom:1rem">Reflection Questions</div>
+      <div class="ref-item rq"><div class="ref-q">1. Explain the difference between a premium, a deductible, and an out-of-pocket maximum. Why would someone choose a high-deductible plan over a low-deductible plan?</div><textarea class="ref-ta" id="ref1" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">2. <span class="ref-cn"></span> faced a situation where something was stolen or damaged. How did having (or not having) renters insurance affect the outcome? What does this illustrate about the purpose of insurance?</div><textarea class="ref-ta" id="ref2" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">3. An insurance agent tells <span class="ref-cn"></span>: "You're young and healthy — buy whole life insurance now to lock in rates." Is this good advice? What should <span class="ref-cn"></span> ask before signing anything?</div><textarea class="ref-ta" id="ref3" placeholder="Write your answer here..."></textarea></div>
+    </div>
+    <div class="exp-sec">
+      <div class="exp-title">🪪 Updated Character Passport + Lesson 8 Export</div>
+      <div class="exp-sub">Copy everything below into your Google Doc under a "Lesson 8" heading. You'll need this for Lesson 9.</div>
+      <textarea id="export-out" readonly></textarea>
+      <div style="display:flex;gap:.75rem;margin-top:.85rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="export-gen-btn">Generate Passport &amp; Export</button>
+        <button class="btn btn-secondary" id="export-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+      </div>
+    </div>
+    <div class="nlcard">
+      <div style="font-weight:700;color:var(--navy-dark);margin-bottom:.35rem">Up Next: Lesson 9 — The True Cost of a Car</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">Sticker price vs. total cost of ownership, depreciation, buy vs. lease, and how insurance and loan terms compound the real number. Bring your Passport.</div>
+      <a href="lesson-09.html" class="btn btn-primary btn-sm">Go to Lesson 9 →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const TIERS={
+  1:{label:'Tight',income:175,hdhpPrem:85,ppoPrem:210},
+  2:{label:'Managing',income:275,hdhpPrem:120,ppoPrem:280},
+  3:{label:'Comfortable',income:375,hdhpPrem:150,ppoPrem:320}
+};
+const SALARIES={high:65000,passion:42000,trade:55000,work:38000,'':45000};
+const QE=[
+  {ok:'Correct — the deductible is what you pay out-of-pocket before insurance kicks in. The premium is the monthly cost of having coverage.',bad:'The deductible is what you pay before insurance starts covering costs. The monthly fee is the premium. The annual maximum is the out-of-pocket max.'},
+  {ok:'Correct — Plan A saves $1,560/year in premiums. You\'d need to use $1,260+ more in care under Plan A for Plan B to break even. For most healthy 23-year-olds, that doesn\'t happen.',bad:'Run the math: Plan B costs $130 more per month = $1,560 more per year. You\'d need over $1,260 more in medical care to justify Plan B\'s higher premium. For a healthy young adult who rarely needs care, Plan A wins.'},
+  {ok:'Correct — renters insurance covers personal belongings, liability for injuries on your property, and additional living expenses. Your landlord\'s insurance covers none of your stuff.',bad:'Renters insurance covers your personal belongings, your liability if someone is hurt in your unit, and alternative housing costs. The landlord\'s insurance covers only the building — not your laptop, furniture, or clothing.'}
+];
+let char={studentName:'',charName:'',tier:0,tierLabel:'',savings:0,careerPath:'',hasEF:false};
+let state={};
+let quizScore=0,currentQ=0,currentRound=0,log=[],selTier=0;
+const ppFlags={career:null,ef:null};
+const $=id=>document.getElementById(id);
+function show(id){const e=$(id);if(e)e.style.display='block';}
+function hide(id){const e=$(id);if(e)e.style.display='none';}
+function fmt(n){return '$'+Math.round(n).toLocaleString();}
+function clamp(n,a,b){return Math.max(a,Math.min(b,n));}
+
+function initState(){
+  if(!char.tier)char.tier=1;
+  if(!char.charName)char.charName='Alex';
+  const t=TIERS[char.tier]||TIERS[1];
+  state={
+    savings:char.savings||t.income*2,
+    income:t.income,
+    salary:SALARIES[char.careerPath]||45000,
+    score:100,fh:55,
+    hasEF:char.hasEF,
+    healthPlan:'',
+    hasHSA:false,
+    hsaBalance:0,
+    monthlyPremium:0,
+    deductible:0,
+    oopMax:0,
+    autoLevel:'',
+    autoMonthly:0,
+    autoDeductible:500,
+    hasRenters:false,
+    rentersMonthly:0,
+    filedClaim:false,
+    rateHike:false,
+    boughtWholeLife:false,
+    totalMonthlyIns:0,
+    lossEventCovered:false,
+    hdhpPrem:t.hdhpPrem,
+    ppoPrem:t.ppoPrem
+  };
+  log=[];
+}
+
+function insLabel(){
+  if(!state.healthPlan)return'None';
+  const map={hdhp:'HDHP+HSA',ppo:'PPO',parents:'Parents\' Plan',none:'Uninsured'};
+  return map[state.healthPlan]||state.healthPlan;
+}
+
+function updateDash(){
+  $('d-savings').textContent=fmt(state.savings);
+  $('d-fh').textContent=state.fh+'/100';
+  const p=clamp(state.fh,0,100);
+  const bar=$('d-fh-bar');
+  bar.style.width=p+'%';
+  bar.style.background=p>=60?'var(--green)':p>=35?'#C49A1A':'var(--red)';
+  $('d-health').textContent=insLabel();
+  const total=state.monthlyPremium+state.autoMonthly+state.rentersMonthly;
+  $('d-ins-cost').textContent=total>0?fmt(total)+'/mo':'$0/mo';
+  $('s-name').textContent=char.charName;
+}
+function updateSticky(t){$('s-round').textContent=t;$('sticky').className='on';}
+
+$('name-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-pp0').click();});
+$('inp-cname').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-pp1').click();});
+
+$('btn-pp0').onclick=function(){
+  const n=$('name-input').value.trim();if(!n){$('name-input').focus();return;}
+  char.studentName=n;hide('pp0');show('pp1');
+};
+[1,2,3].forEach(t=>{
+  $('t-btn-'+t).onclick=function(){
+    document.querySelectorAll('.tier-opt').forEach(el=>el.classList.remove('selected'));
+    this.classList.add('selected');selTier=t;checkReady();
+  };
+});
+document.querySelectorAll('.tgl').forEach(btn=>{
+  btn.onclick=function(){
+    const g=this.dataset.grp;
+    document.querySelectorAll('.tgl[data-grp="'+g+'"]').forEach(el=>el.classList.remove('on'));
+    this.classList.add('on');ppFlags[g]=this.dataset.val;checkReady();
+  };
+});
+function checkReady(){
+  const cn=$('inp-cname').value.trim();
+  const ok=selTier&&cn&&ppFlags.career!==null&&ppFlags.ef!==null;
+  const b=$('btn-pp1');b.disabled=!ok;if(ok)b.textContent='Continue →';
+}
+$('inp-cname').addEventListener('input',checkReady);
+
+$('btn-pp1').onclick=function(){
+  const cn=$('inp-cname').value.trim();if(!cn||!selTier)return;
+  char.charName=cn;char.tier=selTier;char.tierLabel=TIERS[selTier].label;
+  char.savings=parseInt($('inp-savings').value)||TIERS[selTier].income*2;
+  char.careerPath=ppFlags.career||'';
+  char.hasEF=ppFlags.ef==='true';
+  buildConfirm();hide('pp1');show('pp2');
+};
+function buildConfirm(){
+  const t=TIERS[char.tier];
+  const total=t.hdhpPrem+65+18;
+  $('char-confirm-box').innerHTML=`<div class="char-box"><div class="cb-name">${char.charName}</div><div class="cb-tag">Lesson 8 Entry · Tier ${char.tier} — ${char.tierLabel}</div><div class="cb-grid"><div class="cb-stat"><div class="cb-label">Savings</div><div class="cb-val">${fmt(char.savings)}</div></div><div class="cb-stat"><div class="cb-label">Career Path</div><div class="cb-val">${char.careerPath||'Not set'}</div></div><div class="cb-stat"><div class="cb-label">HDHP Premium (est.)</div><div class="cb-val">${fmt(t.hdhpPrem)}/mo</div></div><div class="cb-stat"><div class="cb-label">Full Coverage Budget</div><div class="cb-val">${fmt(total)}/mo est.</div></div></div></div>`;
+}
+$('btn-pp2').onclick=function(){hide('pp2');startReading();};
+
+function startReading(){
+  const t=TIERS[char.tier];
+  const save=(t.ppoPrem-t.hdhpPrem)*12;
+  $('yn-title').textContent=char.charName+"'s Insurance Snapshot";
+  $('yn-hdhp-prem').textContent=fmt(t.hdhpPrem)+'/mo';
+  $('yn-ppo-prem').textContent=fmt(t.ppoPrem)+'/mo';
+  $('yn-prem-save').textContent=fmt(save)+'/yr';
+  $('yn-total-ins').textContent=fmt(t.hdhpPrem+65+18)+'/mo';
+  const hd=t.hdhpPrem,pp=t.ppoPrem;
+  const pcBox=$('plan-compare-read');
+  if(pcBox)pcBox.innerHTML=`<div class="pc-col"><div class="pc-hdr hdhp">Plan A: HDHP + HSA</div><div class="pc-body"><div class="pc-row"><span>Monthly premium</span><span><strong>${fmt(hd)}/mo</strong></span></div><div class="pc-row win"><span>Annual premium</span><span>${fmt(hd*12)}/yr</span></div><div class="pc-row"><span>Deductible</span><span>$1,500</span></div><div class="pc-row"><span>Out-of-pocket max</span><span>$5,000</span></div><div class="pc-row win"><span>HSA eligible</span><span>✓ Yes</span></div><div class="pc-row win"><span>Healthy year total</span><span>${fmt(hd*12)}</span></div></div></div><div class="pc-col"><div class="pc-hdr ppo">Plan B: PPO</div><div class="pc-body"><div class="pc-row"><span>Monthly premium</span><span><strong>${fmt(pp)}/mo</strong></span></div><div class="pc-row lose"><span>Annual premium</span><span>${fmt(pp*12)}/yr</span></div><div class="pc-row"><span>Deductible</span><span>$300</span></div><div class="pc-row"><span>Out-of-pocket max</span><span>$3,000</span></div><div class="pc-row lose"><span>HSA eligible</span><span>✗ No</span></div><div class="pc-row lose"><span>Healthy year total</span><span>${fmt(pp*12)}</span></div></div></div>`;
+  show('phase-read');
+}
+
+document.querySelectorAll('.qopt').forEach(btn=>{
+  btn.onclick=function(){
+    const q=parseInt(this.dataset.q);if(q!==currentQ)return;
+    const opts=document.querySelectorAll('#qopts-'+q+' .qopt');
+    const fb=$('qfb-'+q);const correct=this.dataset.a==='true';
+    opts.forEach(o=>o.disabled=true);
+    this.className='qopt '+(correct?'correct':'incorrect');
+    fb.className='qfb show '+(correct?'ok':'bad');
+    if(correct){
+      quizScore++;
+      fb.innerHTML=`✓ ${QE[q].ok} <button class="btn btn-primary btn-sm" id="qnext-${q}" style="margin-top:.6rem;display:block">${q<2?'Next Question →':'See Results →'}</button>`;
+      $('qnext-'+q).onclick=()=>advQ(q);
+    } else {
+      fb.innerHTML=`✗ ${QE[q].bad} <button class="btn btn-secondary btn-sm" id="qretry-${q}" style="margin-top:.6rem;display:block">Try Again</button>`;
+      $('qretry-'+q).onclick=()=>retryQ(q);
+    }
+  };
+});
+function retryQ(q){document.querySelectorAll('#qopts-'+q+' .qopt').forEach(o=>{o.disabled=false;o.className='qopt';});$('qfb-'+q).className='qfb';}
+function advQ(q){
+  if(q<2){hide('qcard-'+q);currentQ=q+1;show('qcard-'+currentQ);}
+  else{hide('qcard-2');$('quiz-summary').textContent=`You got ${quizScore} out of 3. `+(quizScore===3?'Perfect. Now test it.':quizScore===2?'Solid — the simulation fills in the rest.':'Use the simulation to see these concepts in action.');show('quiz-complete');}
+}
+$('btn-start-sim').onclick=function(){hide('phase-read');initState();startSim();};
+
+const ROUNDS=[
+  {month:'October · Open Enrollment',title:'Choosing a Health Plan',noGood:false,
+   situation:()=>`First real job. Open enrollment: ${char.charName} must choose a health plan by Friday. Two options: HDHP at ${fmt(state.hdhpPrem)}/month (${fmt(state.hdhpPrem*12)}/yr, $1,500 deductible, HSA-eligible) or PPO at ${fmt(state.ppoPrem)}/month (${fmt(state.ppoPrem*12)}/yr, $300 deductible, no HSA). ${char.charName} is 22, healthy, and has had one doctor visit in the past two years.`,
+   context:()=>`HDHP saves ${fmt((state.ppoPrem-state.hdhpPrem)*12)}/year in premiums. To break even with the PPO, ${char.charName} would need to use ${fmt(Math.round((state.ppoPrem-state.hdhpPrem)*12+300))} more in medical care under the HDHP. For a healthy 22-year-old, that is unlikely.`,
+   extra:()=>{
+    const hd=state.hdhpPrem,pp=state.ppoPrem;
+    return `<div class="plan-compare"><div class="pc-col"><div class="pc-hdr hdhp">HDHP + HSA Option</div><div class="pc-body"><div class="pc-row win"><span>Monthly premium</span><span><strong>${fmt(hd)}/mo</strong></span></div><div class="pc-row"><span>Deductible</span><span>$1,500</span></div><div class="pc-row win"><span>HSA eligible — tax-free savings</span><span>✓</span></div><div class="pc-row win"><span>Annual premium cost</span><span>${fmt(hd*12)}</span></div></div></div><div class="pc-col"><div class="pc-hdr ppo">PPO Option</div><div class="pc-body"><div class="pc-row lose"><span>Monthly premium</span><span><strong>${fmt(pp)}/mo</strong></span></div><div class="pc-row"><span>Deductible</span><span>$300</span></div><div class="pc-row lose"><span>HSA eligible</span><span>✗ No</span></div><div class="pc-row lose"><span>Annual premium cost</span><span>${fmt(pp*12)}</span></div></div></div></div>`;
+   },
+   options:[
+    {label:'Choose HDHP + open an HSA immediately',detail:'Lower premium, tax-free HSA savings. Right call for a healthy young adult.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.healthPlan='hdhp';state.hasHSA=true;state.hsaBalance=500;state.monthlyPremium=state.hdhpPrem;state.deductible=1500;state.oopMax=5000;state.totalMonthlyIns+=state.hdhpPrem;state.score+=12;state.fh+=8;log.push(`Health: Chose HDHP at ${fmt(state.hdhpPrem)}/mo — HSA opened with $500`);return{type:'ok',title:'The right plan for the situation.',text:`${char.charName} chose the HDHP and immediately opened a Health Savings Account. Premium savings of ${fmt((state.ppoPrem-state.hdhpPrem)*12)}/year go into the HSA — growing tax-free for future medical expenses. A healthy 22-year-old rarely hits the deductible; the math heavily favors this choice.`};}},
+    {label:'Choose PPO — lower deductible is worth the premium',detail:'Higher monthly cost, lower out-of-pocket when care is needed.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.healthPlan='ppo';state.monthlyPremium=state.ppoPrem;state.deductible=300;state.oopMax=3000;state.totalMonthlyIns+=state.ppoPrem;state.score+=5;state.fh+=3;log.push(`Health: Chose PPO at ${fmt(state.ppoPrem)}/mo — lower deductible, no HSA`);return{type:'ok',title:'More protection — at a real cost.',text:`${char.charName} chose the PPO. The $300 deductible means care costs less when it happens. But ${fmt((state.ppoPrem-state.hdhpPrem)*12)}/year more in premiums means the PPO only wins if ${char.charName} uses substantial medical care. For most healthy 22-year-olds, this is the more expensive choice.`};}},
+    {label:'Stay on parents\' plan — free coverage until age 26',detail:'Preserve take-home pay. Use existing coverage.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{state.healthPlan='parents';state.monthlyPremium=0;state.deductible=1000;state.oopMax=6000;state.score+=10;state.fh+=7;log.push('Health: Staying on parents\' plan until 26 — zero premium cost');return{type:'ok',title:'The Affordable Care Act works for you here.',text:`${char.charName} stays on the parents\' plan until age 26 — a right guaranteed under the ACA. Zero premium cost out of pocket. The tradeoff: less control over the plan and network. But the financial win is clear: those saved premiums go directly to savings or debt repayment.`};}},
+    {label:'Skip insurance — young and healthy, low risk',detail:'Keep the premium money. Self-insure.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.healthPlan='none';state.monthlyPremium=0;state.deductible=999999;state.oopMax=999999;state.score-=15;state.fh-=10;log.push('Health: Declined coverage — uninsured, full financial exposure');return{type:'danger',title:'One ER visit ends this plan.',text:`${char.charName} skipped coverage. A broken arm averages $7,500. An appendectomy averages $28,000. A two-day hospital stay averages $11,000. "Young and healthy" is not a medical guarantee — it's a probability. The one-in-twenty chance of needing care becomes catastrophic without coverage.`};}}
+   ]
+  },
+  {month:'January · Seven Months In',title:'The Unexpected Medical Bill',noGood:true,
+   situation:()=>{
+    const plan=state.healthPlan;
+    const ded=state.deductible;
+    if(plan==='none')return `${char.charName} is uninsured. An unexpected injury requires a trip to urgent care and follow-up X-rays. Total bill: $2,400. There is no insurance to absorb any of it.`;
+    if(plan==='parents')return `${char.charName} is on the parents\' plan. An injury requires urgent care — the plan's deductible is $1,000. ${char.charName} has to pay the first ${fmt(ded)} out-of-pocket before coverage kicks in.`;
+    return `${char.charName} got sick and needed an urgent care visit plus follow-up lab work. Total billed: $1,400. The ${plan==='hdhp'?'HDHP':' PPO'} deductible is ${fmt(ded)} — so ${char.charName} owes up to ${fmt(Math.min(ded,1400))} out of pocket before coverage applies.`;
+   },
+   context:'⚠️ No good option. Insurance reduces the damage — it doesn\'t eliminate it. The deductible is the price of having protection. The goal of insurance is to convert large, unpredictable costs into small, predictable ones.',
+   extra:null,
+   options:[
+    {label:'Pay from the HSA — that\'s what it\'s for',detail:'Tax-free dollars cover medical costs. HSA works exactly as intended.',tag:'savvy',unavail:()=>!state.hasHSA?'No HSA — not available with this plan.':null,
+     apply:()=>{const cost=Math.min(state.deductible,1400);const fromHSA=Math.min(state.hsaBalance,cost);const outPocket=cost-fromHSA;state.hsaBalance-=fromHSA;state.savings-=outPocket;state.score+=10;state.fh+=7;log.push(`Medical bill: Paid ${fmt(cost)} — ${fmt(fromHSA)} from HSA, ${fmt(outPocket)} from savings`);return{type:'ok',title:'This is why the HSA exists.',text:`${fmt(fromHSA)} paid from the HSA — tax-free dollars specifically set aside for exactly this. ${outPocket>0?`The remaining ${fmt(outPocket)} came from savings. `:''}The HSA turned a stressful medical bill into a manageable, pre-planned expense.`};}},
+    {label:'Pay from savings — take the hit',detail:'Cover the deductible from the emergency fund or savings.',tag:'disciplined',unavail:()=>state.savings<Math.min(state.deductible,1400)?'Not enough in savings to cover this.':null,
+     apply:()=>{const cost=Math.min(state.deductible,state.healthPlan==='none'?2400:1400);state.savings-=cost;state.score+=6;state.fh+=4;log.push(`Medical bill: Paid ${fmt(cost)} from savings — deductible covered`);return{type:'ok',title:'Painful — but financially correct.',text:`${fmt(cost)} paid from savings. The insurance (if any) covers costs above the deductible. This is exactly the scenario the emergency fund exists for. The savings balance is lower — but the bill is settled. No debt added.`};}},
+    {label:'Put it on the credit card — pay it off over time',detail:'Spread the pain. Interest accrues.',tag:'risky',unavail:()=>null,
+     apply:()=>{const cost=Math.min(state.deductible,state.healthPlan==='none'?2400:1400);const interest=Math.round(cost*.24/12*3);state.score-=5;state.fh-=3;log.push(`Medical bill: Put ${fmt(cost)} on credit card — ${fmt(interest)} in interest before paid off`);return{type:'warning',title:'Convenience with a surcharge.',text:`${fmt(cost)} went on the credit card. At 24% APR, carrying it for three months adds ${fmt(interest)} in interest. The bill is manageable — but credit card debt on a medical expense is a reminder that a funded HSA or emergency fund eliminates this cost entirely.`};}},
+    {label:'Negotiate a payment plan with the provider',detail:'Most hospitals offer interest-free payment plans. Takes a phone call.',tag:'balanced',unavail:()=>null,
+     apply:()=>{const cost=Math.min(state.deductible,state.healthPlan==='none'?2400:1400);state.savings-=Math.round(cost/4);state.score+=7;state.fh+=5;log.push(`Medical bill: Negotiated payment plan — ${fmt(Math.round(cost/4))}/month, zero interest`);return{type:'ok',title:'Most people never ask — and most providers say yes.',text:`${char.charName} called the billing department and arranged a payment plan: ${fmt(Math.round(cost/4))}/month, zero interest. The bill gets paid. The cash flow impact is spread over time. This option is almost always available and almost never offered proactively.`};}}
+   ]
+  },
+  {month:'February · Getting a Car',title:'Auto Insurance Coverage Level',noGood:false,
+   situation:()=>`${char.charName} just bought a used car — a 4-year-old sedan worth about $12,000. The state requires liability insurance at minimum. Three coverage levels are available. The decision affects both monthly cost and what happens if the car is damaged.`,
+   context:'Liability insurance only covers damage you cause to others. It pays nothing if your car is damaged in an accident you caused or totaled. For a car worth $12,000, going unprotected is a significant financial risk.',
+   extra:()=>`<table class="auto-compare"><tr><th>Coverage</th><th>Monthly Cost</th><th>Your car if you\'re at fault?</th><th>Your car if totaled?</th><th>Their car/injuries?</th></tr><tr><td>State Minimum (liability only)</td><td>~$65</td><td style="color:var(--red)">Not covered</td><td style="color:var(--red)">Not covered</td><td style="color:var(--green)">Covered</td></tr><tr><td>Liability + Collision</td><td>~$100</td><td style="color:var(--green)">Covered ($500 ded.)</td><td style="color:var(--green)">Covered</td><td style="color:var(--green)">Covered</td></tr><tr><td>Full (Liability+Collision+Comp)</td><td>~$130</td><td style="color:var(--green)">Covered ($500 ded.)</td><td style="color:var(--green)">Covered</td><td style="color:var(--green)">Covered</td></tr></table>`,
+   options:[
+    {label:'Liability + Collision — protects the car you just bought',detail:'~$100/month. Covers your $12,000 car if you cause an accident.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.autoLevel='collision';state.autoMonthly=100;state.autoDeductible=500;state.totalMonthlyIns+=100;state.score+=12;state.fh+=8;log.push('Auto: Liability + collision, $500 deductible — $100/mo');return{type:'ok',title:'Right tool for the asset.',text:`${char.charName} chose collision coverage on a $12,000 car. The $500 deductible protects against total loss and at-fault damage. At $100/month, the annual cost is $1,200 — which is what you\'d lose the first month without insurance if the car were totaled.`};}},
+    {label:'Full coverage — liability, collision, and comprehensive',detail:'~$130/month. Adds protection against theft, weather, and non-collision events.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.autoLevel='full';state.autoMonthly=130;state.autoDeductible=500;state.totalMonthlyIns+=130;state.score+=10;state.fh+=7;log.push('Auto: Full coverage (liability+collision+comprehensive) — $130/mo');return{type:'ok',title:'Comprehensive protection.',text:`Full coverage adds comprehensive — which covers theft, weather damage, and other non-collision events. For a $12,000 car in a high-theft area or bad-weather region, this is worth the extra $30/month. The distinction between collision and comprehensive matters for understanding what each covers.`};}},
+    {label:'State minimum liability only — save the premium difference',detail:'~$65/month. Required by law. Car is completely unprotected.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.autoLevel='minimum';state.autoMonthly=65;state.autoDeductible=0;state.totalMonthlyIns+=65;state.score-=5;state.fh-=3;log.push('Auto: Minimum liability only — car unprotected if damaged at fault');return{type:'warning',title:'Legal — but your car is on its own.',text:`${char.charName} is covered for other people\'s damage and injuries. But if ${char.charName} causes an accident — a fender bender, a slide on ice — the cost of repairing a $12,000 car falls entirely on savings. At $65/month, the savings is $35/month compared to collision. It only takes one at-fault accident to eliminate years of premium savings.`};}},
+    {label:'Skip auto insurance entirely — drive and hope',detail:'Illegal in every state. Catastrophic exposure.',tag:'risky',unavail:()=>'Required by law — cannot proceed without minimum coverage.',
+     apply:()=>{return{type:'danger',title:'',text:''};}}
+   ]
+  },
+  {month:'April · Fender Bender',title:'File the Claim or Pay Out of Pocket?',noGood:false,
+   situation:()=>`${char.charName} backed into a pole in a parking lot. Damage to the rear bumper: estimated $800. The auto insurance deductible is ${fmt(state.autoDeductible)}. Filing a claim would pay out ${fmt(Math.max(0,800-state.autoDeductible))} net — but could trigger a rate increase of $200–300/year for 3–5 years.`,
+   context:'The math on minor claims often favors paying out of pocket. Filing a claim for small amounts frequently costs more in rate increases than it saves in the immediate payout.',
+   extra:()=>{
+    const net=Math.max(0,800-state.autoDeductible);
+    const rateHikeCost=250*4;
+    return `<div class="claim-math"><div class="cm-title">Claim Math — $800 Damage</div><div class="cm-row"><span>Repair cost</span><span>$800</span></div><div class="cm-row"><span>Deductible paid</span><span>${fmt(state.autoDeductible)}</span></div><div class="cm-row"><span>Insurance pays</span><span>${fmt(net)}</span></div><div class="cm-row"><span>Rate hike (est. $250/yr × 4 yrs)</span><span class="cm-net-bad">−$1,000</span></div><div class="cm-row"><span>Net outcome — file claim</span><span class="cm-net-bad">−${fmt(1000-net)}</span></div><div class="cm-row"><span>Net outcome — pay out of pocket</span><span class="cm-net-good">−$800 (no rate hike)</span></div></div>`;
+   },
+   options:[
+    {label:'Pay out of pocket — avoid the rate hike',detail:'$800 now. Clean record. No multi-year rate increase.',tag:'savvy',unavail:()=>state.savings<800?'Not enough in savings to pay out of pocket.':null,
+     apply:()=>{state.savings-=800;state.score+=10;state.fh+=7;log.push('Fender bender: Paid $800 out of pocket — avoided rate hike');return{type:'ok',title:'The math-correct decision.',text:`${char.charName} paid the $800 directly. No claim filed. The rate hike that would have followed ($250+/year for 3–5 years) costs more than the $800 repair in most scenarios. Keeping a clean claim record also matters for long-term premium management.`};}},
+    {label:'File the insurance claim',detail:()=>`Net payout: ${fmt(Math.max(0,800-state.autoDeductible))} after deductible. Rate hike likely.`,tag:'risky',unavail:()=>null,
+     apply:()=>{const net=Math.max(0,800-state.autoDeductible);state.savings+=net;state.savings-=state.autoDeductible;state.filedClaim=true;state.rateHike=true;state.autoMonthly+=20;state.score-=3;state.fh-=2;log.push(`Fender bender: Filed claim — received ${fmt(net)}, rate hike applied (+$20/mo)`);return{type:'warning',title:fmt(net)+' now — more later.',text:`${char.charName} filed the claim. Insurance paid ${fmt(net)} after the deductible. The rate increased by approximately $20/month. Over 4 years, that rate hike costs ${fmt(20*12*4)} — significantly more than the repair bill. Insurance is most valuable for large, catastrophic losses — not minor dents.`};}},
+    {label:'Negotiate directly with the repair shop',detail:'Get multiple estimates. See if the number comes down.',tag:'balanced',unavail:()=>null,
+     apply:()=>{const actual=620;state.savings-=actual;state.score+=8;state.fh+=5;log.push(`Fender bender: Got competing estimates — paid ${fmt(actual)} directly`);return{type:'ok',title:'Second opinion on estimates is always smart.',text:`${char.charName} got two more estimates. The actual repair cost came to $620 — $180 less than the first quote. Paid directly, no claim filed, no rate hike. Shopping estimates on auto repairs consistently saves money and is one of the most underused consumer skills.`};}},
+    {label:'Delay the repair — it\'s cosmetic, still drivable',detail:'Save the money. Deal with the dent later.',tag:'neutral',unavail:()=>null,
+     apply:()=>{state.score+=2;log.push('Fender bender: Deferred repair — cosmetic damage tolerated');return{type:'ok',title:'A reasonable call on cosmetic damage.',text:`The dent is cosmetic — the car drives fine. ${char.charName} deferred the repair. This is a perfectly valid approach for minor cosmetic damage on a used car. The money stays in savings. The tradeoff: rust can develop on exposed metal over time if left unaddressed.`};}}
+   ]
+  },
+  {month:'May · New Apartment',title:'Renters Insurance Decision',noGood:false,
+   situation:()=>`${char.charName} just signed a lease on a first apartment. The landlord doesn\'t require renters insurance. Monthly cost: $18. What\'s inside the apartment: laptop ($1,100), TV ($600), clothes and furniture ($3,000+). Total personal property value: approximately $5,000–8,000.`,
+   context:'Most renters skip renters insurance and assume the landlord\'s policy covers them. It doesn\'t. The landlord\'s policy covers only the building. Your belongings have zero protection without renters insurance.',
+   extra:()=>`<div class="renters-box"><div class="rb-title">What $18/month covers:</div><div class="rb-item">💻 Personal property up to $25,000 (theft, fire, water damage)</div><div class="rb-item">⚖️ Liability up to $100,000 if a guest is injured in your apartment</div><div class="rb-item">🏨 Temporary housing costs if your unit becomes uninhabitable</div><div class="rb-item">🎒 Off-premises theft — your laptop stolen at a coffee shop</div><div class="rb-item" style="color:var(--red)">❌ Not covered: floods, earthquakes, your car, your landlord's belongings</div></div>`,
+   options:[
+    {label:'Get renters insurance — $18/month, $216/year',detail:'Comprehensive protection for property, liability, and displacement.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{state.hasRenters=true;state.rentersMonthly=18;state.totalMonthlyIns+=18;state.score+=12;state.fh+=8;log.push('Renters insurance: Purchased at $18/mo — property and liability covered');return{type:'ok',title:'$216/year to protect $5,000+ in belongings.',text:`${char.charName} bought renters insurance. The cost-benefit math is unambiguous: $216/year to protect thousands in personal property, plus $100,000 in liability coverage. This is one of the clearest value-for-money purchases in personal finance.`};}},
+    {label:'Skip it — the probability of needing it is low',detail:'Save $18/month. Self-insure the belongings.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.hasRenters=false;state.rentersMonthly=0;state.score-=8;state.fh-=5;log.push('Renters insurance: Skipped — personal property unprotected');return{type:'warning',title:'Unprotected.',text:`${char.charName} skipped renters insurance. The $18/month savings is real. So is the exposure: any theft, fire, or water damage falls entirely on savings or credit. The probability of needing it in any given year is about 1 in 20 — which means over 20 years of renting, you\'re likely to need it at least once.`};}},
+    {label:'Check if parents\' homeowners policy covers the apartment',detail:'Some policies extend to children living elsewhere — worth a call.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.hasRenters=true;state.rentersMonthly=0;state.score+=10;state.fh+=6;log.push('Renters insurance: Confirmed covered under parents\' homeowners policy — $0 additional cost');return{type:'ok',title:'Free coverage — if it applies.',text:`${char.charName} called the parents\' insurance agent. The homeowners policy extends coverage to a dependent child\'s belongings off-premises — up to $5,000. Not perfect, but protection exists at no additional cost. The smart follow-up: buy a separate renters policy once off-dependent-status.`};}},
+    {label:'Only get it if the landlord requires it',detail:'Wait for an external requirement to add protection.',tag:'neutral',unavail:()=>null,
+     apply:()=>{state.hasRenters=false;state.score+=1;log.push('Renters insurance: Deferred — waiting for landlord requirement that never came');return{type:'warning',title:'Most landlords never require it.',text:`Most landlords don\'t require renters insurance — which means waiting for that requirement means waiting indefinitely. The absence of a requirement is not an absence of risk. The belongings in the apartment are unprotected.`};}}
+   ]
+  },
+  {month:'August · Three Months Later',title:'The Theft Event',noGood:false,
+   situation:()=>{
+    const hasR=state.hasRenters;
+    return hasR?`${char.charName}\'s apartment was broken into. The laptop ($1,100) and a camera ($400) were stolen. Total loss: $1,500. ${char.charName} has renters insurance with a $200 deductible. Claim or handle out of pocket?`:`${char.charName}\'s apartment was broken into. The laptop ($1,100) and a camera ($400) were stolen. Total loss: $1,500. ${char.charName} has no renters insurance. The $1,500 in stolen property is entirely unprotected.`;
+   },
+   context:()=>state.hasRenters?'Having renters insurance means this is a managed loss, not a crisis. Pay the deductible, get reimbursed for the rest.':'Without renters insurance, every path from here requires spending money that wasn\'t budgeted for this.',
+   extra:null,
+   options:[
+    {label:'File the renters insurance claim — that\'s what it\'s for',detail:'Pay $200 deductible. Insurance covers the remaining $1,300.',tag:'savvy',unavail:()=>!state.hasRenters?'No renters insurance on file.':null,
+     apply:()=>{state.savings-=200;state.lossEventCovered=true;state.score+=12;state.fh+=8;log.push('Theft: Filed renters claim — paid $200 deductible, recovered $1,300');return{type:'ok',title:'Insurance absorbed the loss.',text:`${char.charName} filed the claim. $200 deductible paid. $1,300 reimbursed by insurance. A $1,500 loss became a $200 inconvenience. This is the exact scenario renters insurance is designed for. The $18/month in premiums paid for itself with this one event.`};}},
+    {label:'Pay out of pocket to avoid the rate hike',detail:'Keep the claim record clean. Pay $1,500 from savings.',tag:'balanced',unavail:()=>!state.hasRenters?'No insurance — this is the only option.':state.savings<1500?'Not enough in savings to self-cover.':null,
+     apply:()=>{state.savings-=1500;state.lossEventCovered=true;state.score+=5;state.fh+=3;log.push('Theft: Paid $1,500 out of pocket — preserved claim record');return{type:'ok',title:'Saved the record — at real cost.',text:`${char.charName} paid out of pocket. The claim record stays clean. But $1,500 from savings is a significant hit. Renters insurance rate hikes for theft claims are typically modest — this may have been the wrong call mathematically, but it\'s a defensible choice.`};}},
+    {label:'Put the replacement on a credit card',detail:'Buy a new laptop now. Pay it off over time with interest.',tag:'risky',unavail:()=>state.hasRenters?'Insurance available — no need to use credit.':null,
+     apply:()=>{state.score-=8;state.fh-=5;log.push('Theft: Replaced stolen items on credit — no insurance, debt added');return{type:'danger',title:'An uninsured loss, now with interest.',text:`Without renters insurance, ${char.charName} put $1,500 on a credit card. At 24% APR, carrying this balance for six months adds about $90 in interest. The stolen items are replaced — but the uninsured loss created debt. This is the cost of skipping $18/month in coverage.`};}},
+    {label:'Go without the laptop temporarily — work from the library',detail:'Delay the replacement. Avoid the debt.',tag:'neutral',unavail:()=>state.hasRenters?'Insurance available — no need to go without.':null,
+     apply:()=>{state.score-=5;log.push('Theft: Went without stolen items — no replacement, productivity affected');return{type:'warning',title:'Austere — but no new debt.',text:`${char.charName} is going without the stolen items. No new debt. But going without a laptop affects work, job applications, and productivity. This is a real cost of being uninsured — not just financial, but operational. The $18/month in avoided premiums is costing more than $18/month now.`};}}
+   ]
+  },
+  {month:'October · Insurance Sales Pitch',title:'The Whole Life Insurance Offer',noGood:false,
+   situation:()=>`A financial advisor calls ${char.charName} at home. Pitch: "You\'re 22 and healthy — this is the best time to lock in whole life insurance rates. It builds cash value, protects your family, and acts as an investment. Just $180/month." ${char.charName} has no dependents. Current financial priorities: student loans, investing, and building savings.`,
+   context:'Whole life insurance combines life insurance with a savings component. It\'s significantly more expensive than term life for the same death benefit. The investment component typically underperforms index funds. Most financial planners recommend term life for those who need coverage — and no life insurance at all for young people without dependents.',
+   extra:()=>`<div class="wl-compare"><div class="wlc-col whole"><div class="wlc-name">Whole Life — What was pitched</div><div class="wlc-row">$180/month ($2,160/year)</div><div class="wlc-row">Permanent coverage + "cash value"</div><div class="wlc-row">Investment returns: ~3–4%</div><div class="wlc-row">Surrender penalties if cancelled early</div><div class="wlc-row" style="color:var(--red)">Return to agent: high commission</div></div><div class="wlc-col term"><div class="wlc-name">Term Life — If coverage needed</div><div class="wlc-row">$20–25/month for $500K, 20-year term</div><div class="wlc-row">Pure coverage, no cash value</div><div class="wlc-row">Invest the $155 difference at 7%</div><div class="wlc-row">Cancel anytime, no penalty</div><div class="wlc-row" style="color:var(--green)">Better protection + better returns</div></div></div>`,
+   options:[
+    {label:'Decline — no dependents, no need for life insurance right now',detail:'Life insurance protects people who depend on your income. No dependents = no immediate need.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.score+=12;state.fh+=8;log.push('Life insurance: Declined whole life — no dependents, correctly identified misfit');return{type:'ok',title:'Right understanding of who life insurance is for.',text:`${char.charName} declined. Life insurance replaces income that dependents rely on. ${char.charName} has no dependents. There is no financial vacuum that life insurance would fill. The $180/month is better directed toward paying off student loans or investing. The agent earns a significant commission on whole life sales — that incentive is worth understanding.`};}},
+    {label:'Ask for more information — research before deciding',detail:'Get the policy details. Compare to alternatives.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.score+=8;state.fh+=5;log.push('Life insurance: Requested written details before deciding — declined after research');return{type:'ok',title:'Due diligence before a $2,160/year commitment.',text:`${char.charName} asked for the policy documents and took a week to research. After comparing whole life returns to index fund returns, and reading about the surrender charges, the answer was clear: decline. The best insurance decisions are made after comparison, not during a phone call.`};}},
+    {label:'Buy term life instead — if coverage matters, buy it right',detail:'$20/month for $500K, 20-year term. No cash value, pure protection.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{state.totalMonthlyIns+=20;state.score+=6;state.fh+=4;log.push('Life insurance: Bought 20-year term at $20/mo — appropriate product if coverage desired');return{type:'ok',title:'Term life: the right tool if coverage is the goal.',text:`${char.charName} recognized that if life insurance has any role right now, term life is the right product. $20/month provides $500,000 in coverage for 20 years. The $160/month difference goes to investing — where it generates substantially better returns than the whole life policy\'s cash value component.`};}},
+    {label:'Buy the whole life policy — the agent made good points',detail:'$180/month. Permanent coverage and "investment."',tag:'risky',unavail:()=>null,
+     apply:()=>{state.boughtWholeLife=true;state.savings-=180;state.totalMonthlyIns+=180;state.score-=12;state.fh-=8;log.push('Life insurance: Bought whole life at $180/mo — expensive mismatch for situation');return{type:'danger',title:'The wrong product for the situation.',text:`${char.charName} bought the policy. The agent earned a commission. The cash value grows at 3–4% annually — while index funds average 7–10%. The surrender charges make it expensive to exit early. There are no dependents to protect. This $2,160/year is working harder for the agent than for ${char.charName}.`};}}
+   ]
+  },
+  {month:'December · Year-End Review',title:'Building an Insurance Strategy',noGood:false,
+   situation:()=>{
+    const total=state.monthlyPremium+state.autoMonthly+state.rentersMonthly;
+    const covered=[];
+    if(state.healthPlan&&state.healthPlan!=='none')covered.push('health');
+    if(state.autoLevel&&state.autoLevel!=='none')covered.push('auto');
+    if(state.hasRenters)covered.push('renters');
+    const missing=[];
+    if(!covered.includes('health'))missing.push('health');
+    if(!covered.includes('renters'))missing.push('renters');
+    return `Year-end insurance review. ${char.charName}\'s current monthly insurance spend: ${fmt(total)}. Covered: ${covered.length?covered.join(', '):'nothing'}. ${missing.length?'Notable gaps: '+missing.join(', ')+'.':''} The question: is the portfolio optimized?`;
+   },
+   context:'Good insurance strategy: cover catastrophic risks (health, major liability), skip expensive coverage for small risks you can self-insure with savings, review annually as life changes.',
+   extra:()=>{
+    const total=state.monthlyPremium+state.autoMonthly+state.rentersMonthly;
+    const items=[];
+    if(state.healthPlan&&state.healthPlan!=='none')items.push([`Health (${insLabel()})`,fmt(state.monthlyPremium)+'/mo']);
+    if(state.autoLevel&&state.autoLevel!=='none')items.push([`Auto (${state.autoLevel})`,fmt(state.autoMonthly)+'/mo']);
+    if(state.hasRenters)items.push(['Renters insurance',fmt(state.rentersMonthly)+'/mo']);
+    if(state.boughtWholeLife)items.push(['Whole life (reconsider)',fmt(180)+'/mo']);
+    if(!items.length)items.push(['No active coverage','$0/mo']);
+    const rows=items.map(([l,v])=>`<div class="ib-row"><span>${l}</span><span>${v}</span></div>`).join('');
+    return `<div class="ins-budget"><div class="ib-title">Current Insurance Portfolio</div>${rows}<div class="ib-row"><span>Total monthly</span><span>${fmt(total)}/mo (${fmt(total*12)}/yr)</span></div></div>`;
+   },
+   options:[
+    {label:'Full review — optimize each policy, remove mismatches',detail:'Cancel whole life if purchased. Confirm HDHP math. Verify renters coverage limits.',tag:'savvy',unavail:()=>null,
+     apply:()=>{
+      if(state.boughtWholeLife){state.totalMonthlyIns-=180;state.boughtWholeLife=false;state.score+=8;}
+      state.score+=12;state.fh+=8;
+      log.push('Year-end: Full insurance review — portfolio optimized');
+      return{type:'ok',title:'Annual review is the habit that keeps coverage aligned with life.',text:`${char.charName} did a full review. ${state.boughtWholeLife?'The whole life policy was cancelled — surrender value recovered. ':''}Each policy was checked against current needs and rates. Gaps identified. No overpaying on coverage that no longer fits. This is the behavior of someone who treats insurance as a managed expense, not a set-and-forget cost.`};
+     }},
+    {label:'Add disability insurance — protect income, not stuff',detail:'The most underrated insurance product. A disability is more likely than death before 65.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{state.totalMonthlyIns+=35;state.score+=10;state.fh+=7;log.push('Insurance: Added disability insurance — income protected against illness/injury');return{type:'ok',title:'The insurance most people never think about.',text:`${char.charName} added disability insurance. A 30-year-old is 3x more likely to become disabled than to die before 65. Disability insurance replaces 60–70% of income if an illness or injury prevents working. It\'s rarely offered proactively and widely overlooked. Adding it now while healthy and young locks in lower rates.`};}},
+    {label:'Increase emergency fund — self-insure small risks',detail:'More savings = less need for low-deductible plans. A $5K EF eliminates small-claim risk.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.savings+=500;state.score+=8;state.fh+=6;log.push('Insurance strategy: Increased emergency fund — can self-insure minor risks');return{type:'ok',title:'Self-insurance is a legitimate strategy for small risks.',text:`${char.charName} increased the emergency fund. A fully-funded EF means minor unexpected costs — small car repairs, small medical bills, replacing a broken phone — don\'t require insurance. Save insurance for catastrophes. Self-insure small risks. This is the correct framework.`};}},
+    {label:'Set a calendar reminder for annual review — automate the habit',detail:'Review every November during open enrollment season.',tag:'neutral',unavail:()=>null,
+     apply:()=>{state.score+=6;state.fh+=4;log.push('Insurance: Set annual review calendar reminder — behavioral system in place');return{type:'ok',title:'The habit that keeps coverage from drifting.',text:`${char.charName} set a recurring annual reminder for November — when open enrollment runs and there\'s an obvious prompt to review all coverage. Life changes: salary changes, relationship status changes, car value depreciates. Insurance should track those changes. A calendar reminder is a $0 investment in long-term financial protection.`};}}
+   ]
+  }
+];
+
+function startSim(){show('phase-sim');updateSticky('Round 1 of 8');updateDash();showRound(0);}
+
+function showRound(n){
+  currentRound=n;
+  const r=ROUNDS[n];
+  updateSticky('Round '+(n+1)+' of '+ROUNDS.length);
+  updateDash();
+  hide('consequence-card');show('round-card');
+  const ctx=typeof r.context==='function'?r.context():r.context;
+  const extraHTML=typeof r.extra==='function'?r.extra():r.extra||'';
+  let optsHTML='';
+  r.options.forEach((opt,i)=>{
+    const um=opt.unavail();
+    const dis=um?'disabled':'';
+    const detail=typeof opt.detail==='function'?opt.detail():opt.detail;
+    const lbl=typeof opt.label==='function'?opt.label():opt.label;
+    const dTxt=um?`<div class="odetail opt-det" style="color:#999;font-style:italic">${um}</div>`:`<div class="odetail opt-det">${detail}</div>`;
+    optsHTML+=`<button class="obtn opt" id="ob-${n}-${i}" ${dis}><div class="otag tag-${um?'unavailable':opt.tag}">${um?'UNAVAILABLE':opt.tag.toUpperCase()}</div><div class="olabel">${lbl}</div>${dTxt}</button>`;
+  });
+  const ngBanner=r.noGood?'<div class="nogood"><strong>⚠️ No good option this round.</strong> Every choice has a cost. Pick the best long-term path.</div>':'';
+  $('round-card').innerHTML=`<div class="rhdr"><div class="rbadge">${n+1}</div><div><div class="rmonth">${r.month}</div><div class="rtitle-el" id="rtitle">${r.title}</div></div></div>${ngBanner}<div class="situation">${r.situation()}</div>${extraHTML}<div class="ctxbox"><strong>Context:</strong> ${ctx}</div><div class="olist">${optsHTML}</div>`;
+  r.options.forEach((opt,i)=>{
+    const btn=$('ob-'+n+'-'+i);
+    if(btn&&!btn.disabled)btn.onclick=()=>pick(n,i);
+  });
+}
+
+function pick(rIdx,oIdx){
+  const r=ROUNDS[rIdx];
+  const result=r.options[oIdx].apply();
+  r.options.forEach((_,i)=>{const b=$('ob-'+rIdx+'-'+i);if(b){b.disabled=true;b.style.opacity=i===oIdx?'1':'0.35';}});
+  const cc=$('consequence-card');
+  $('con-banner').className='cbanner '+result.type;
+  $('con-title').textContent=result.title;
+  $('con-text').textContent=result.text;
+  cc.style.display='block';
+  genSave();show('save-panel');
+  const nb=$('next-btn');
+  const isLast=rIdx===ROUNDS.length-1;
+  nb.textContent=isLast?'See My Results →':'Continue →';
+  nb.onclick=isLast?showFinal:()=>showRound(rIdx+1);
+  try{cc.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
+}
+
+function genSave(){
+  $('save-out').value=buildSave();
+  const cb=$('save-copy-btn');cb.style.display='inline-block';
+  $('save-gen-btn').onclick=()=>{$('save-out').value=buildSave();cb.style.display='inline-block';};
+  cb.onclick=()=>{navigator.clipboard.writeText($('save-out').value).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('save-out').select();document.execCommand('copy');});};
+}
+function buildSave(){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const total=state.monthlyPremium+state.autoMonthly+state.rentersMonthly;
+  return['=== LESSON 8 PROGRESS SAVE ===',`Date: ${now}`,`Student: ${char.studentName}`,`Character: ${char.charName} | Tier ${char.tier} — ${char.tierLabel}`,`Round: ${currentRound+1} of ${ROUNDS.length}`,'--- STATUS ---',`Savings: ${fmt(state.savings)}`,`Health Plan: ${insLabel()}`,`Auto Coverage: ${state.autoLevel||'none'}`,`Renters Insurance: ${state.hasRenters?'Yes':'No'}`,`Monthly Insurance Total: ${fmt(total)}`,`Score: ${state.score}`,'--- LOG ---',...log.map((l,i)=>`${i+1}. ${l}`)].join('\n');
+}
+
+function showFinal(){
+  hide('phase-sim');show('phase-final');
+  const fc=$('final-card');if(fc)fc.style.display='block';
+  const rc=$('round-card');if(rc)rc.innerHTML='';
+  document.querySelectorAll('.ref-cn').forEach(el=>el.textContent=char.charName);
+  const sc=clamp(state.score,0,100);
+  const total=state.monthlyPremium+state.autoMonthly+state.rentersMonthly;
+  let tn,td,tc;
+  if(sc>=80){tn='Well Covered';td='Strong insurance decisions. Right plans chosen, renters coverage in place, life insurance trap avoided. The portfolio is coherent.';tc='#1B5E1B';}
+  else if(sc>=60){tn='Mostly Protected';td='Good core coverage with some gaps or costly missteps. The fundamentals are there — refine the edges.';tc='#8B6914';}
+  else if(sc>=40){tn='Underinsured';td='Significant coverage gaps and/or costly choices. The next loss event will cost more than it should.';tc='#C45A00';}
+  else{tn='Exposed';td:'Major coverage decisions missed. Uninsured health or renters loss leaves real financial vulnerability.';tc='#7A0000';}
+  fc.innerHTML=`<div class="fslabel">Final Score</div><div class="fsnum" id="final-score">${sc}</div><div class="fsname" style="color:${tc}">${tn}</div><div class="fsdesc">${td}</div><div class="fstats"><div class="fstat"><div class="fstat-label">Monthly Insurance</div><div class="fstat-val">${fmt(total)}/mo</div></div><div class="fstat"><div class="fstat-label">Theft Covered?</div><div class="fstat-val" style="color:${state.lossEventCovered?'#90EE90':'#FF9999'}">${state.lossEventCovered?'Yes ✓':'No ⚠'}</div></div><div class="fstat"><div class="fstat-label">Whole Life Trap?</div><div class="fstat-val" style="color:${state.boughtWholeLife?'#FF9999':'#90EE90'}">${state.boughtWholeLife?'Caught ⚠':'Avoided ✓'}</div></div></div>`;
+  $('f-log').innerHTML=log.map((l,i)=>`<div class="logitem">${i+1}. ${l}</div>`).join('');
+  $('export-gen-btn').onclick=function(){
+    const txt=buildExport(total);
+    $('export-out').value=txt;
+    const cb=$('export-copy-btn');cb.style.display='inline-block';
+    try{
+      localStorage.setItem('fs_student_name',char.studentName);localStorage.setItem('fs_character_name',char.charName);
+      localStorage.setItem('fs_tier',char.tier);localStorage.setItem('fs_tier_label',char.tierLabel);
+      localStorage.setItem('fs_savings',state.savings);localStorage.setItem('fs_fh',state.fh);
+      localStorage.setItem('fs_health_plan',state.healthPlan);localStorage.setItem('fs_auto_level',state.autoLevel);
+      localStorage.setItem('fs_has_renters',state.hasRenters);localStorage.setItem('fs_monthly_ins',total);
+      localStorage.setItem('fs_passport',txt);localStorage.setItem('fs_lesson_08_complete','true');
+    }catch(e){}
+    cb.onclick=()=>{navigator.clipboard.writeText(txt).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('export-out').select();document.execCommand('copy');});};
+  };
+  try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
+}
+
+function buildExport(totalIns){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const r1=$('ref1').value||'[No response]';const r2=$('ref2').value||'[No response]';const r3=$('ref3').value||'[No response]';
+  return[
+    '╔══════════════════════════════════════════════╗','║   FINANCIAL FOUNDATIONS — CHARACTER PASSPORT  ║','╚══════════════════════════════════════════════╝',
+    '',`STUDENT: ${char.studentName}`,`DATE: ${now}`,'',
+    '--- CHARACTER ---',`Name: ${char.charName}`,`Tier: ${char.tier} — ${char.tierLabel}`,'',
+    '--- FINANCES ---',
+    `Weekly Gross: ${fmt(TIERS[char.tier]?TIERS[char.tier].income:175)}`,
+    `Current Savings: ${fmt(state.savings)}`,`Financial Health: ${state.fh}/100`,
+    '--- INSURANCE PORTFOLIO ---',
+    `Health Plan: ${insLabel()||'None'}`,
+    `HSA: ${state.hasHSA?'Yes — active':'No'}`,
+    `Auto Coverage: ${state.autoLevel||'None'}`,
+    `Renters Insurance: ${state.hasRenters?'YES':'No — gap in coverage'}`,
+    `Whole Life Policy: ${state.boughtWholeLife?'YES — review recommended':'No'}`,
+    `Total Monthly Insurance: ${fmt(totalIns)}`,'',
+    '--- LESSON 8 RESULTS ---',`Final Score: ${clamp(state.score,0,100)}/100`,'',
+    '--- DECISION LOG ---',...log.map((l,i)=>`${i+1}. ${l}`),'',
+    '--- REFLECTION ---',`Q1: ${r1}`,`Q2: ${r2}`,`Q3: ${r3}`,'',
+    '--- LESSON STATUS ---',
+    '✓ Lesson 1 — Budgeting & Cash Flow: COMPLETE','✓ Lesson 2 — Your First Paycheck: COMPLETE',
+    '✓ Lesson 3 — Careers & Earning Potential: COMPLETE','✓ Lesson 4 — Banking & Your Safety Net: COMPLETE',
+    '✓ Lesson 5 — Credit: Scores & Cards: COMPLETE','✓ Lesson 6 — Debt: Good, Bad & Student Loans: COMPLETE',
+    '✓ Lesson 7 — Inflation & Investing: COMPLETE','✓ Lesson 8 — Insurance: COMPLETE',
+    '  Lesson 9 — The True Cost of a Car: Pending','  Lesson 10 — Renting vs. Buying: Pending','',
+    '══════════════════════════════════════════════','Paste this block at the top of your Google Doc.','══════════════════════════════════════════════'
+  ].join('\n');
+}
+</script>
+</body>
+</html>

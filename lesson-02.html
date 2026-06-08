@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 2 — Your First Paycheck | Financial Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#0b4ba0;--navy-dark:#1A2744;--red:#7A0000;--cream:#F5F2EC;--white:#fff;--muted:#555;--border:#D8D4CC;--green:#1B5E1B;--green-bg:#EFF7EF;--red-bg:#FDF0F0;--amber:#FFF3CD;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:#1A1A1A;line-height:1.6;font-size:16px;}
+#sticky{position:sticky;top:0;z-index:100;background:var(--navy-dark);color:white;padding:.65rem 1.25rem;display:none;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+#sticky.on{display:flex;}
+.s-brand{font-family:'Playfair Display',serif;font-size:.95rem;}.s-sub{font-size:.68rem;opacity:.6;margin-top:.1rem;}.s-right{font-size:.78rem;text-align:right;}
+.container{max-width:860px;margin:0 auto;padding:1.5rem 1.25rem;}
+.phase-hdr{background:linear-gradient(140deg,var(--navy-dark) 0%,var(--navy) 100%);color:white;padding:2.75rem 1.5rem 2.25rem;text-align:center;}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;opacity:.65;margin-bottom:.6rem;}
+.phase-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.1;margin-bottom:.55rem;}
+.phase-sub{font-size:1rem;opacity:.82;font-weight:300;}
+.psteps{display:flex;margin-bottom:2rem;border-bottom:2px solid var(--border);}
+.pstep{flex:1;text-align:center;padding:.45rem .2rem;font-size:.72rem;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;}
+.pstep.active{border-bottom-color:var(--navy);color:var(--navy);}.pstep.done{border-bottom-color:var(--green);color:var(--green);}
+.card{background:white;border-radius:8px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);padding:1.5rem;margin-bottom:1.25rem;}
+.card-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.6rem;}
+.card-sub{font-size:.87rem;color:var(--muted);margin-bottom:1rem;line-height:1.55;}
+.btn{display:inline-block;padding:.7rem 1.5rem;border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;border:none;min-height:44px;transition:opacity .15s,transform .1s;text-decoration:none;}
+.btn:hover{opacity:.88;transform:translateY(-1px);}.btn:active{transform:translateY(0);}
+.btn-primary{background:var(--navy);color:white;}.btn-secondary{background:white;color:var(--navy);border:2px solid var(--navy);}
+.btn-full{width:100%;text-align:center;display:block;}.btn-sm{padding:.45rem .9rem;font-size:.84rem;}
+.field-label{display:block;font-weight:600;font-size:.87rem;color:var(--navy-dark);margin-bottom:.4rem;}
+.field-input{width:100%;padding:.7rem .9rem;border:2px solid var(--border);border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:1rem;background:white;color:#1A1A1A;min-height:44px;}
+.field-input:focus{outline:none;border-color:var(--navy);}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.85rem;margin:1rem 0;}
+.tier-opt{border:2px solid var(--border);border-radius:8px;padding:1.1rem;cursor:pointer;transition:border-color .15s,background .15s;background:white;text-align:left;width:100%;}
+.tier-opt:hover{border-color:var(--navy);background:#f0f5ff;}.tier-opt.selected{border-color:var(--navy);background:#E8F0FB;}
+.ttag{font-size:.64rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:.25rem;}
+.tname{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:.25rem;}.tdetail{font-size:.78rem;color:var(--muted);line-height:1.45;}
+.t1{border-top:3px solid var(--red);}.t2{border-top:3px solid #C49A1A;}.t3{border-top:3px solid var(--green);}
+.t1 .ttag{color:var(--red);}.t2 .ttag{color:#8B6914;}.t3 .ttag{color:var(--green);}
+.toggle-row{display:flex;gap:.65rem;margin:.65rem 0;flex-wrap:wrap;}
+.tgl{border:2px solid var(--border);border-radius:6px;padding:.55rem 1rem;cursor:pointer;font-size:.88rem;font-weight:600;background:white;color:var(--muted);transition:all .15s;min-height:44px;}
+.tgl:hover{border-color:var(--navy);color:var(--navy);}.tgl.on{border-color:var(--navy);background:var(--navy);color:white;}
+.char-box{background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin:1rem 0;}
+.cb-name{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:.2rem;}
+.cb-tag{font-size:.7rem;opacity:.65;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;}
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;}
+.cb-stat{background:rgba(255,255,255,.08);border-radius:6px;padding:.65rem .85rem;}
+.cb-label{font-size:.62rem;opacity:.6;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem;}.cb-val{font-weight:700;font-size:.9rem;}
+/* READING */
+.read-art{background:white;border-radius:10px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);overflow:hidden;margin-bottom:1.25rem;}
+.read-hdr{background:var(--navy);color:white;padding:1.5rem;}
+.read-tag{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7;margin-bottom:.4rem;}
+.read-ttl{font-family:'Playfair Display',serif;font-size:1.5rem;line-height:1.2;}
+.read-body{padding:1.5rem;}
+.read-body p{margin-bottom:1rem;font-size:.93rem;line-height:1.7;color:#2A2A2A;}
+.read-body h3{font-weight:700;font-size:1rem;color:var(--navy-dark);margin:1.4rem 0 .5rem;}
+.pq{background:var(--amber);border-left:4px solid #C49A1A;padding:1rem 1.25rem;margin:1.25rem 0;border-radius:0 6px 6px 0;font-style:italic;font-size:.95rem;color:#5A3C00;line-height:1.65;}
+/* PAY STUB VISUAL */
+.paystub{background:white;border:2px solid var(--border);border-radius:8px;overflow:hidden;margin:1.25rem 0;font-family:'Source Sans 3',sans-serif;}
+.ps-hdr{background:var(--navy-dark);color:white;padding:.85rem 1.25rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;}
+.ps-co{font-family:'Playfair Display',serif;font-size:1rem;}.ps-period{font-size:.75rem;opacity:.7;}
+.ps-body{padding:1.25rem;}
+.ps-section{margin-bottom:1rem;}
+.ps-section-title{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--muted);margin-bottom:.5rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+.ps-row{display:flex;justify-content:space-between;align-items:center;padding:.3rem 0;font-size:.88rem;}
+.ps-row.total{font-weight:700;border-top:2px solid var(--border);margin-top:.35rem;padding-top:.5rem;}
+.ps-row.net{font-weight:700;font-size:1.05rem;color:var(--green);border-top:2px solid var(--border);margin-top:.35rem;padding-top:.5rem;}
+.ps-row span:last-child{font-weight:600;}
+.ps-deduct{color:var(--red);}
+/* TAX BRACKET VISUAL */
+.bracket-vis{margin:1.25rem 0;display:flex;flex-direction:column;gap:.4rem;}
+.bracket-row{display:flex;align-items:center;gap:.75rem;}
+.bracket-bar-wrap{flex:1;background:#E5E5E5;border-radius:3px;height:22px;position:relative;overflow:hidden;}
+.bracket-bar{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:.5rem;font-size:.72rem;font-weight:700;color:white;transition:width .5s ease;}
+.bracket-label{font-size:.78rem;color:var(--muted);min-width:140px;}
+.bracket-pct{font-size:.78rem;font-weight:700;color:var(--navy-dark);min-width:32px;text-align:right;}
+.yn-box{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.25rem;margin:1.25rem 0;}
+.yn-title{font-weight:700;color:var(--navy-dark);margin-bottom:.75rem;font-size:.95rem;}
+.yn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;}
+.yn-item{background:white;border-radius:6px;padding:.7rem;text-align:center;border:1px solid #BDD0F5;}
+.yn-val{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy);}
+.yn-label{font-size:.68rem;color:var(--muted);margin-top:.2rem;}
+/* QUIZ */
+.qcard{background:white;border-radius:10px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.qnum{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.4rem;font-weight:600;}
+.qq{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:1rem;line-height:1.45;}
+.qopts{display:flex;flex-direction:column;gap:.5rem;}
+.qopt{padding:.7rem 1rem;border:2px solid var(--border);border-radius:6px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:.9rem;background:white;transition:border-color .15s,background .15s;text-align:left;min-height:44px;line-height:1.4;width:100%;}
+.qopt:hover:not(:disabled){border-color:var(--navy);background:#f0f5ff;}
+.qopt.correct{border-color:var(--green)!important;background:var(--green-bg)!important;color:var(--green);font-weight:700;}
+.qopt.incorrect{border-color:var(--red)!important;background:var(--red-bg)!important;color:var(--red);}
+.qfb{margin-top:.75rem;padding:.75rem 1rem;border-radius:6px;font-size:.87rem;display:none;line-height:1.55;}
+.qfb.show{display:block;}.qfb.ok{background:var(--green-bg);color:var(--green);border:1px solid #A8D5A8;}.qfb.bad{background:var(--red-bg);color:var(--red);border:1px solid #EEB8B8;}
+/* DASHBOARD */
+#dashboard{background:white;border-radius:8px;border:1px solid var(--border);padding:1rem 1.25rem;margin-bottom:1.25rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.drow{display:flex;gap:1rem;flex-wrap:wrap;}
+.ditem{flex:1;min-width:110px;}
+.dlabel{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.3rem;font-weight:600;}
+.dval{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy-dark);}
+.dval.sm{font-family:'Source Sans 3',sans-serif;font-size:.88rem;}
+.btrack{background:#E5E5E5;border-radius:3px;height:6px;margin-top:.3rem;overflow:hidden;}
+.bfill{height:100%;border-radius:3px;transition:width .4s ease,background .4s;}
+/* ROUND */
+.rhdr{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;}
+.rbadge{background:var(--navy);color:white;font-family:'Playfair Display',serif;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;flex-shrink:0;}
+.rmonth{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+.rtitle{font-weight:700;font-size:1.1rem;color:var(--navy-dark);}
+.situation{background:#F0F4F8;border-left:4px solid var(--navy);border-radius:0 6px 6px 0;padding:1rem 1.25rem;margin:1rem 0;font-size:.93rem;line-height:1.65;color:#2A2A2A;}
+.ctxbox{background:var(--amber);border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;line-height:1.55;color:#5A3C00;}
+.ctxbox strong{color:#3A2000;}
+.nogood{background:var(--red-bg);border:1px solid #EEB8B8;border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;color:var(--red);}
+/* MINI PAYSTUB IN SIM */
+.mini-stub{background:#F8FAFF;border:1px solid #BDD0F5;border-radius:6px;padding:1rem;margin:.75rem 0;font-size:.84rem;}
+.ms-row{display:flex;justify-content:space-between;padding:.2rem 0;}
+.ms-row.total{font-weight:700;border-top:1px solid var(--border);margin-top:.35rem;padding-top:.4rem;}
+.ms-row.net{font-weight:700;color:var(--green);font-size:.95rem;}
+.ms-deduct{color:var(--red);}
+/* OPTIONS */
+.olist{display:flex;flex-direction:column;gap:.65rem;margin:1rem 0;}
+.obtn{border:2px solid var(--border);border-radius:8px;padding:1rem 1.1rem;cursor:pointer;text-align:left;background:white;font-family:'Source Sans 3',sans-serif;transition:border-color .15s,background .15s,opacity .15s;min-height:44px;width:100%;}
+.obtn:not(:disabled):hover{border-color:var(--navy);background:#f0f5ff;}
+.obtn:disabled{opacity:.4;cursor:not-allowed;background:#f8f8f8;}
+.otag{display:inline-block;font-size:.62rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700;padding:.12rem .5rem;border-radius:8px;margin-bottom:.3rem;}
+.tag-balanced{background:#E8F0FB;color:var(--navy);}.tag-disciplined{background:var(--green-bg);color:var(--green);}.tag-risky{background:var(--red-bg);color:var(--red);}
+.tag-savvy{background:#E3F2F9;color:#1565A0;}.tag-social{background:#FCE8F3;color:#9A1B6A;}.tag-neutral{background:#F0F0F0;color:#555;}
+.tag-cautious{background:var(--green-bg);color:var(--green);}.tag-unavailable{background:#F0F0F0;color:#999;}
+.olabel{font-weight:700;font-size:.97rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.odetail{font-size:.82rem;color:var(--muted);line-height:1.45;}
+/* CONSEQUENCE */
+#consequence-card{display:none;margin-top:1rem;}
+.cbanner{padding:1.1rem 1.25rem;border-radius:8px;margin-bottom:1rem;}
+.cbanner.ok{background:var(--green-bg);border:1px solid #A8D5A8;}.cbanner.warning{background:var(--amber);border:1px solid #E5CB6A;}.cbanner.danger{background:var(--red-bg);border:1px solid #EEB8B8;}
+.ctitle{font-weight:700;font-size:1rem;margin-bottom:.35rem;}
+.cbanner.ok .ctitle{color:var(--green);}.cbanner.warning .ctitle{color:#7A5000;}.cbanner.danger .ctitle{color:var(--red);}
+.ctext{font-size:.88rem;line-height:1.6;}
+/* SAVE */
+#save-panel{display:none;background:white;border:2px dashed var(--border);border-radius:8px;padding:1.25rem;margin:.75rem 0;}
+.stitle{font-weight:700;font-size:.95rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.ssub{font-size:.79rem;color:var(--muted);margin-bottom:.75rem;}
+#save-out{width:100%;height:80px;font-family:monospace;font-size:.76rem;border:1px solid var(--border);border-radius:4px;padding:.5rem;resize:none;color:#2A2A2A;background:#FAFAFA;}
+.sbtns{display:flex;gap:.6rem;margin-top:.6rem;flex-wrap:wrap;}
+/* FINAL */
+.fsc{background:var(--navy-dark);color:white;border-radius:10px;padding:2rem;text-align:center;margin-bottom:1.25rem;}
+.fslabel{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;opacity:.65;margin-bottom:.5rem;}
+.fsnum{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:700;line-height:1;margin-bottom:.4rem;}
+.fsname{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;}
+.fsdesc{font-size:.87rem;opacity:.82;line-height:1.6;max-width:480px;margin:0 auto;}
+.fstats{margin-top:1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;}
+.fstat{background:rgba(255,255,255,.1);border-radius:6px;padding:.75rem;}
+.fstat-label{font-size:.62rem;opacity:.65;text-transform:uppercase;letter-spacing:.08em;}
+.fstat-val{font-weight:700;font-size:1rem;margin-top:.2rem;}
+.ref-card{background:white;border-radius:8px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem;}
+.ref-q{font-weight:700;color:var(--navy-dark);margin-bottom:.65rem;font-size:.95rem;line-height:1.45;}
+.ref-ta{width:100%;border:2px solid var(--border);border-radius:6px;padding:.75rem;font-family:'Source Sans 3',sans-serif;font-size:.9rem;line-height:1.55;resize:vertical;min-height:80px;}
+.ref-ta:focus{outline:none;border-color:var(--navy);}
+.ref-item{margin-bottom:1.25rem;}.ref-item:last-child{margin-bottom:0;}
+.exp-sec{background:white;border-radius:10px;border:2px solid var(--navy);padding:1.75rem;margin-bottom:1.25rem;}
+.exp-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.3rem;}
+.exp-sub{font-size:.83rem;color:var(--muted);margin-bottom:1rem;line-height:1.5;}
+#export-out{width:100%;height:300px;font-family:monospace;font-size:.74rem;border:1px solid var(--border);border-radius:4px;padding:.75rem;resize:vertical;background:#FAFAFA;color:#2A2A2A;}
+.logitem{padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.84rem;color:#2A2A2A;line-height:1.5;}
+.logitem:last-child{border-bottom:none;}
+.nlcard{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.5rem;text-align:center;margin-bottom:2rem;}
+@media(max-width:580px){.tier-grid{grid-template-columns:1fr;}.cb-grid{grid-template-columns:1fr;}.yn-grid{grid-template-columns:1fr 1fr;}.fstats{grid-template-columns:1fr;}.bracket-label{min-width:100px;}.psteps{font-size:.62rem;}}
+</style>
+</head>
+<body>
+<div id="sticky">
+  <div><div class="s-brand">Financial Foundations</div><div class="s-sub">Lesson 2 · Your First Paycheck</div></div>
+  <div class="s-right"><div id="s-name"></div><div id="s-round" style="opacity:.65;font-size:.72rem;margin-top:.1rem"></div></div>
+</div>
+
+<!-- PASSPORT ENTRY -->
+<div id="phase-passport">
+  <div id="pp0">
+    <div class="phase-hdr">
+      <div class="eyebrow">Financial Foundations · Lesson 2 of 10</div>
+      <h1 class="phase-title">Your First Paycheck</h1>
+      <p class="phase-sub">Gross, net, withholding, and why the numbers never match what you expected.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep active">Your Name</div><div class="pstep">Character</div><div class="pstep">Confirm</div></div>
+      <div class="card" style="background:#E8F0FB;border-color:#BDD0F5">
+        <div class="card-title" style="color:var(--navy)">🪪 Bring Your Character Passport</div>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65">Before starting, get your Character Passport from your Google Doc. You'll need your character name, tier, and a few values from Lesson 1. You'll enter them on the next screen.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">What should your teacher call you?</div>
+        <div class="card-sub">Use your real first and last name — this appears on your export.</div>
+        <label class="field-label" for="name-input">Your Name</label>
+        <input class="field-input" id="name-input" type="text" placeholder="First Last" autocomplete="name">
+        <div style="margin-top:1.25rem"><button class="btn btn-primary btn-full" id="btn-pp0">Continue →</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="pp1" style="display:none">
+    <div class="phase-hdr">
+      <div class="eyebrow">Lesson 2 · Step 2 of 3</div>
+      <h1 class="phase-title">Enter Your Character Info</h1>
+      <p class="phase-sub">Copy these values from your Passport in your Google Doc.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep active">Character</div><div class="pstep">Confirm</div></div>
+      <div class="card">
+        <div class="card-title">Character Name</div>
+        <div class="card-sub">From your Passport — the name you gave your character in Lesson 1.</div>
+        <label class="field-label" for="inp-cname">Character Name</label>
+        <input class="field-input" id="inp-cname" type="text" placeholder="e.g. Jordan Rivera" autocomplete="off">
+      </div>
+      <div class="card">
+        <div class="card-title">Economic Tier</div>
+        <div class="card-sub">Which tier did you choose in Lesson 1?</div>
+        <div class="tier-grid">
+          <button class="tier-opt t1" id="t-btn-1"><div class="ttag">Tier 1</div><div class="tname">Tight</div><div class="tdetail">$175/week · $300 starting savings</div></button>
+          <button class="tier-opt t2" id="t-btn-2"><div class="ttag">Tier 2</div><div class="tname">Managing</div><div class="tdetail">$275/week · $800 starting savings</div></button>
+          <button class="tier-opt t3" id="t-btn-3"><div class="ttag">Tier 3</div><div class="tname">Comfortable</div><div class="tdetail">$375/week · $1,500 starting savings</div></button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Lesson 1 Outcomes</div>
+        <div class="card-sub">Check your Passport for these values. Estimates are fine if you're not sure.</div>
+        <label class="field-label" for="inp-savings">Current Savings (from Passport)</label>
+        <input class="field-input" id="inp-savings" type="number" placeholder="e.g. 540" min="0" max="9999" style="margin-bottom:1rem">
+        <div style="margin-bottom:.5rem">
+          <div class="field-label">Did your character miss a payment in Lesson 1?</div>
+          <div class="toggle-row">
+            <button class="tgl" id="tgl-missed-no">No missed payment</button>
+            <button class="tgl" id="tgl-missed-yes">Yes — missed a payment</button>
+          </div>
+        </div>
+        <div>
+          <div class="field-label">Did your character set up an emergency fund?</div>
+          <div class="toggle-row">
+            <button class="tgl" id="tgl-ef-no">No emergency fund</button>
+            <button class="tgl" id="tgl-ef-yes">Yes — emergency fund established</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-pp1" disabled>Continue →</button>
+    </div>
+  </div>
+  <div id="pp2" style="display:none">
+    <div class="phase-hdr">
+      <div class="eyebrow">Lesson 2 · Step 3 of 3</div>
+      <h1 class="phase-title">Character Confirmed</h1>
+      <p class="phase-sub">Here is who you are bringing into Lesson 2.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep done">Character</div><div class="pstep active">Confirm</div></div>
+      <div id="char-confirm-box"></div>
+      <div class="card" style="background:#E8F0FB;border-color:#BDD0F5">
+        <div class="card-title" style="color:var(--navy)">What Lesson 2 covers</div>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65">A short reading on gross pay, net pay, withholding, and tax brackets — then a simulation across your senior year where paycheck decisions have real consequences. About 1 hour total.</p>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-pp2">Start Reading →</button>
+    </div>
+  </div>
+</div>
+
+<!-- READING -->
+<div id="phase-read" style="display:none">
+  <div class="phase-hdr">
+    <div class="eyebrow">Lesson 2 · Before You Simulate</div>
+    <h1 class="phase-title">The Paycheck Explained</h1>
+    <p class="phase-sub">An 8-minute read. Then you make the decisions.</p>
+  </div>
+  <div class="container">
+    <div class="read-art">
+      <div class="read-hdr">
+        <div class="read-tag">Personal Finance · Earned Income & Taxation</div>
+        <div class="read-ttl">Why Your First Paycheck Is Smaller Than You Think</div>
+      </div>
+      <div class="read-body">
+        <p>You worked 20 hours. You're making $8.75 an hour. That's $175 — and you need it. Then the check arrives and the number is $156. Where did $19 go? Nobody explained this to you. Most adults don't fully understand it either.</p>
+        <p>Here's the breakdown.</p>
+
+        <h3>Gross Pay vs. Net Pay: The Gap</h3>
+        <p><strong>Gross pay</strong> is what you earned before anything is taken out. <strong>Net pay</strong> (also called take-home pay) is what actually lands in your account. The difference is <strong>withholding</strong> — money your employer sends to the government on your behalf before you ever see it.</p>
+        <p>This isn't the government taking your money arbitrarily. It's a system called <em>pay-as-you-go</em> taxation: instead of owing a lump sum in April, small amounts are deducted from every check throughout the year. The W-4 form you fill out when you start a job tells your employer how much to withhold.</p>
+
+        <h3>What's Actually Being Taken Out</h3>
+        <p>Look at a typical first paycheck for a teen earning $175 a week:</p>
+        <div class="paystub" id="paystub-example">
+          <div class="ps-hdr">
+            <div><div class="ps-co">EARNINGS STATEMENT</div><div class="ps-period" style="margin-top:.2rem">Pay Period: Oct 2 – Oct 8, 2025</div></div>
+            <div style="text-align:right;font-size:.75rem;opacity:.75">Keep for your records</div>
+          </div>
+          <div class="ps-body">
+            <div class="ps-section">
+              <div class="ps-section-title">Earnings</div>
+              <div class="ps-row"><span>Regular Pay (20 hrs × $8.75)</span><span id="ps-gross">$175.00</span></div>
+              <div class="ps-row total"><span>Gross Pay</span><span id="ps-gross2">$175.00</span></div>
+            </div>
+            <div class="ps-section">
+              <div class="ps-section-title">Deductions</div>
+              <div class="ps-row"><span>Federal Income Tax</span><span class="ps-deduct" id="ps-fed">-$0.00</span></div>
+              <div class="ps-row"><span>Social Security (6.2%)</span><span class="ps-deduct" id="ps-ss">-$10.85</span></div>
+              <div class="ps-row"><span>Medicare (1.45%)</span><span class="ps-deduct" id="ps-med">-$2.54</span></div>
+              <div class="ps-row"><span>State Income Tax (NY ~3%)</span><span class="ps-deduct" id="ps-state">-$5.25</span></div>
+              <div class="ps-row total"><span>Total Deductions</span><span class="ps-deduct" id="ps-total-ded">-$18.64</span></div>
+            </div>
+            <div class="ps-row net"><span>NET PAY</span><span id="ps-net">$156.36</span></div>
+          </div>
+        </div>
+        <p>A few things to notice: <strong>Federal Income Tax is $0.00.</strong> Most teenagers earn less than $14,600/year — the 2025 standard deduction. That means you owe zero federal income tax. But <strong>FICA taxes</strong> (Social Security at 6.2% + Medicare at 1.45%) are unavoidable for any worker. You pay 7.65% regardless of how little you make.</p>
+        <p>State taxes vary. In New York, the rate on lower incomes is roughly 3–4%.</p>
+
+        <h3>Tax Brackets: The Biggest Misunderstanding in Personal Finance</h3>
+        <p>People panic when they hear "I'm getting a raise — that might push me into a higher tax bracket." Here's the truth: <strong>brackets are marginal</strong>. A higher bracket only applies to the dollars above the threshold — not your entire income.</p>
+        <div class="bracket-vis">
+          <div class="bracket-row"><div class="bracket-label">$0 – $11,600 (10%)</div><div class="bracket-bar-wrap"><div class="bracket-bar" style="width:60%;background:#0b4ba0">10% on this portion</div></div><div class="bracket-pct">10%</div></div>
+          <div class="bracket-row"><div class="bracket-label">$11,601 – $47,150 (12%)</div><div class="bracket-bar-wrap"><div class="bracket-bar" style="width:85%;background:#1565A0">12% on this portion only</div></div><div class="bracket-pct">12%</div></div>
+          <div class="bracket-row"><div class="bracket-label">$47,151 – $100,525 (22%)</div><div class="bracket-bar-wrap"><div class="bracket-bar" style="width:100%;background:#1A2744">22% on this portion only</div></div><div class="bracket-pct">22%</div></div>
+        </div>
+        <p>If you earn $12,000, you pay 10% on the first $11,600 ($1,160) and 12% on the remaining $400 ($48). Your total tax is $1,208 — an <em>effective rate</em> of about 10.1%, not 12%. A raise never makes you take home less. More money is always more money.</p>
+
+        <div class="pq">"A big tax refund isn't free money from the government. It means you were overpaying all year — and the government held your money interest-free."</div>
+
+        <h3>The W-4: Your First Act of Financial Agency</h3>
+        <p>When you start a job, your employer hands you a W-4 form. This tells them how much federal income tax to withhold from each paycheck. If your income is below the standard deduction ($14,600 in 2025), you can write "Exempt" in Step 4(c) — meaning <em>zero</em> federal withholding. More money in every paycheck, no refund in April.</p>
+        <p>Most teenagers don't know this. Their employer says "just put zero" and they lose a few dollars every paycheck unnecessarily. Knowing how to fill out a W-4 correctly is one of the most practical financial skills you can have.</p>
+
+        <div class="yn-box" id="yn-box">
+          <div class="yn-title" id="yn-title">Your Character's Paycheck Breakdown</div>
+          <div class="yn-grid">
+            <div class="yn-item"><div class="yn-val" id="yn-gross">—</div><div class="yn-label">Weekly Gross</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-fica">—</div><div class="yn-label">FICA (7.65%)</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-state-t">—</div><div class="yn-label">State Tax (~3%)</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-fed-t">—</div><div class="yn-label">Federal Tax</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-net">—</div><div class="yn-label">Weekly Net Pay</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-annual">—</div><div class="yn-label">Annual Gross</div></div>
+          </div>
+        </div>
+        <p style="font-size:.85rem;color:var(--muted)">Notice: if annual gross is below $14,600, federal income tax is $0. You are still paying FICA and state tax on every check regardless.</p>
+      </div>
+    </div>
+
+    <div style="background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin-bottom:1.25rem">
+      <div style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:.35rem">Check Your Understanding</div>
+      <div style="font-size:.85rem;opacity:.8">Three questions. Get them right to move forward.</div>
+    </div>
+
+    <div class="qcard" id="qcard-0">
+      <div class="qnum">Question 1 of 3</div>
+      <div class="qq">A teen earns $175/week ($8,750/year). How much federal income tax do they owe under 2025 tax law?</div>
+      <div class="qopts" id="qopts-0">
+        <button class="qopt" data-q="0" data-a="false">About $875 (10% of earnings)</button>
+        <button class="qopt" data-q="0" data-a="true">$0 — their income is below the $14,600 standard deduction</button>
+        <button class="qopt" data-q="0" data-a="false">About $1,050 (12% bracket)</button>
+        <button class="qopt" data-q="0" data-a="false">Whatever is withheld from their paycheck</button>
+      </div>
+      <div class="qfb" id="qfb-0"></div>
+    </div>
+
+    <div class="qcard" id="qcard-1" style="display:none">
+      <div class="qnum">Question 2 of 3</div>
+      <div class="qq">Your boss gives you a raise that moves you into the 22% tax bracket. What happens to your overall tax rate?</div>
+      <div class="qopts" id="qopts-1">
+        <button class="qopt" data-q="1" data-a="false">Your entire income is now taxed at 22%</button>
+        <button class="qopt" data-q="1" data-a="false">You will take home less money than before the raise</button>
+        <button class="qopt" data-q="1" data-a="true">Only the dollars above the threshold are taxed at 22% — you still take home more</button>
+        <button class="qopt" data-q="1" data-a="false">You should ask to keep your old salary</button>
+      </div>
+      <div class="qfb" id="qfb-1"></div>
+    </div>
+
+    <div class="qcard" id="qcard-2" style="display:none">
+      <div class="qnum">Question 3 of 3</div>
+      <div class="qq">You get a $600 tax refund in April. What does this tell you about your W-4 withholding?</div>
+      <div class="qopts" id="qopts-2">
+        <button class="qopt" data-q="2" data-a="false">You set your W-4 perfectly — this is the ideal outcome</button>
+        <button class="qopt" data-q="2" data-a="false">You owe the government money and need to pay it back</button>
+        <button class="qopt" data-q="2" data-a="true">You overwithhheld — you gave the government an interest-free loan of $600 throughout the year</button>
+        <button class="qopt" data-q="2" data-a="false">The government owes you a bonus for good work</button>
+      </div>
+      <div class="qfb" id="qfb-2"></div>
+    </div>
+
+    <div id="quiz-complete" style="display:none">
+      <div class="card" style="background:var(--green-bg);border:1px solid #A8D5A8;text-align:center">
+        <div style="font-size:1.8rem;margin-bottom:.5rem">✓</div>
+        <div style="font-weight:700;color:var(--green);font-size:1.05rem;margin-bottom:.35rem">Reading complete.</div>
+        <div style="font-size:.87rem;color:var(--muted)" id="quiz-summary"></div>
+      </div>
+      <button class="btn btn-primary btn-full btn-start" id="btn-start-sim" style="margin-top:.75rem">Start the Simulation →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SIMULATION -->
+<div id="phase-sim" style="display:none">
+  <div id="main" class="container" style="padding-top:1.25rem">
+    <div id="dashboard">
+      <div class="drow">
+        <div class="ditem"><div class="dlabel">Savings</div><div class="dval" id="d-savings">$—</div></div>
+        <div class="ditem"><div class="dlabel">Financial Health</div><div class="dval" id="d-fh">—</div><div class="btrack"><div class="bfill" id="d-fh-bar" style="width:50%"></div></div></div>
+        <div class="ditem"><div class="dlabel">W-4 Status</div><div class="dval sm" id="d-w4">Not set</div></div>
+        <div class="ditem"><div class="dlabel">Understands Tax</div><div class="dval sm" id="d-tax">Learning</div></div>
+      </div>
+    </div>
+    <div class="card" id="round-card"></div>
+    <div id="consequence-card">
+      <div id="cq-area"><div class="cbanner" id="con-banner"><div class="ctitle" id="con-title"></div><div class="ctext" id="con-text"></div></div></div>
+      <div id="save-panel">
+        <div class="stitle">💾 Save Your Progress</div>
+        <div class="ssub">Copy this into your Google Doc. Close the browser without saving and you may lose your place.</div>
+        <textarea id="save-out" readonly></textarea>
+        <div class="sbtns">
+          <button class="btn btn-secondary btn-sm" id="save-gen-btn">Refresh Snapshot</button>
+          <button class="btn btn-primary btn-sm" id="save-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="next-btn" style="margin-top:.75rem">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div id="phase-final" style="display:none">
+  <div class="phase-hdr"><div class="eyebrow">Lesson 2 Complete</div><h1 class="phase-title">Paycheck Report Card</h1><p class="phase-sub">Here's what the year looked like — and what carries into Lesson 3.</p></div>
+  <div class="container">
+    <div class="fsc" id="final-card"></div>
+    <div class="card"><div class="card-title">Decision Log</div><div id="f-log"></div></div>
+    <div class="ref-card">
+      <div class="card-title" style="margin-bottom:1rem">Reflection Questions</div>
+      <div class="ref-item rq"><div class="ref-q">1. What surprised you most about how a paycheck works? How does this change how you'd think about a job offer or a raise?</div><textarea class="ref-ta" id="ref1" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">2. What is the difference between your effective tax rate and your marginal tax rate? Why does the distinction matter?</div><textarea class="ref-ta" id="ref2" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">3. Based on <span class="ref-cn"></span>'s W-4 decision, do you think they optimized their take-home pay? What would you do differently?</div><textarea class="ref-ta" id="ref3" placeholder="Write your answer here..."></textarea></div>
+    </div>
+    <div class="exp-sec">
+      <div class="exp-title">🪪 Updated Character Passport + Lesson 2 Export</div>
+      <div class="exp-sub">Copy everything below into your Google Doc — under a "Lesson 2" heading. Update your Passport at the top of your Doc with the new values. You'll need this for Lesson 3.</div>
+      <textarea id="export-out" readonly></textarea>
+      <div style="display:flex;gap:.75rem;margin-top:.85rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="export-gen-btn">Generate Passport &amp; Export</button>
+        <button class="btn btn-secondary" id="export-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+      </div>
+    </div>
+    <div class="nlcard">
+      <div style="font-weight:700;color:var(--navy-dark);margin-bottom:.35rem">Up Next: Lesson 3 — Careers &amp; Earning Potential</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">Salary vs. hourly, benefits as pay, negotiation, gig work. What earning looks like for the next 10 years. Bring your Passport.</div>
+      <a href="lesson-03.html" class="btn btn-primary btn-sm">Go to Lesson 3 →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const TIERS={1:{label:'Tight',income:175,family:false},2:{label:'Managing',income:275,family:'limited'},3:{label:'Comfortable',income:375,family:true}};
+const QE=[
+  {ok:'Correct — below the $14,600 standard deduction means zero federal income tax liability.',bad:'Below $14,600/year, the standard deduction wipes out your entire tax liability. Federal income tax owed = $0.'},
+  {ok:'Correct — marginal rates only apply to the dollars above each threshold. A raise always means more take-home pay.',bad:'Tax brackets are marginal. Only the dollars above the threshold are taxed at the higher rate. A raise always increases take-home pay.'},
+  {ok:'Correct — a refund means you overwitheld. You gave the government an interest-free loan of $600 across the year.',bad:'A refund means you paid too much during the year — overwithholding. The government held your money interest-free and returned it in April.'}
+];
+let char={studentName:'',charName:'',tier:0,tierLabel:'',savings:0,missedPayment:false,hasEF:false};
+let state={};
+let quizScore=0,currentQ=0,currentRound=0,log=[],selTier=0;
+const ppFlags={missed:null,ef:null};
+const $=id=>document.getElementById(id);
+function show(id){const e=$(id);if(e)e.style.display='block';}
+function hide(id){const e=$(id);if(e)e.style.display='none';}
+function fmt(n){return '$'+Math.round(n).toLocaleString();}
+function fmtd(n){return '-$'+Math.abs(Math.round(n)).toLocaleString();}
+function clamp(n,a,b){return Math.max(a,Math.min(b,n));}
+
+function netPay(gross,tier){
+  const fica=gross*.0765;
+  const state=gross*.03;
+  // Federal: 0 if annual < 14600, else small amount for Tier 3
+  const annualGross=gross*52;
+  const fedRate=annualGross>14600?(annualGross-14600)*.10/annualGross:0;
+  const fed=gross*fedRate;
+  return{gross,fica,state,fed,net:gross-fica-state-fed};
+}
+
+function initState(){
+  if(!char.tier)char.tier=1;
+  if(!char.charName)char.charName='Alex';
+  const t=TIERS[char.tier]||TIERS[1];
+  const pc=netPay(t.income,char.tier);
+  state={
+    savings:char.savings||t.income*2,
+    income:t.income,
+    weeklyNet:pc.net,
+    score:100, fh:55,
+    missedPayment:char.missedPayment,
+    hasEF:char.hasEF,
+    w4Choice:'default',     // 'exempt','one','default','skip'
+    understoodBrackets:false,
+    understoodW4:false,
+    sideHustleTaxes:false,
+    refundReceived:0,
+    extraIncome:0,
+    debtFromSideHustle:0
+  };
+  log=[];
+}
+
+function updateDash(){
+  $('d-savings').textContent=fmt(state.savings);
+  $('d-fh').textContent=state.fh+'/100';
+  const pct=clamp(state.fh,0,100);
+  const bar=$('d-fh-bar');
+  bar.style.width=pct+'%';
+  bar.style.background=pct>=60?'var(--green)':pct>=35?'#C49A1A':'var(--red)';
+  const w4labels={default:'Default (claim 0)',exempt:'Exempt filed',one:'1 allowance',skip:'Not filed'};
+  $('d-w4').textContent=w4labels[state.w4Choice]||'Not set';
+  $('d-tax').textContent=state.understoodBrackets?'✓ Brackets clear':'Learning';
+  $('s-name').textContent=char.charName;
+}
+
+function updateSticky(t){$('s-round').textContent=t;$('sticky').className='on';}
+
+// PASSPORT ENTRY
+$('name-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-pp0').click();});
+$('inp-cname').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-pp1').click();});
+
+$('btn-pp0').onclick=function(){
+  const n=$('name-input').value.trim();
+  if(!n){$('name-input').focus();return;}
+  char.studentName=n;
+  hide('pp0');show('pp1');
+};
+
+[1,2,3].forEach(t=>{
+  $('t-btn-'+t).onclick=function(){
+    document.querySelectorAll('.tier-opt').forEach(el=>el.classList.remove('selected'));
+    this.classList.add('selected');selTier=t;checkPP1Ready();
+  };
+});
+
+function toggleBtn(id,group,val){
+  document.querySelectorAll('[data-grp="'+group+'"]').forEach(el=>el.classList.remove('on'));
+  $(id).classList.add('on');
+  ppFlags[group]=val;
+  checkPP1Ready();
+}
+
+$('tgl-missed-no').dataset.grp='missed';$('tgl-missed-yes').dataset.grp='missed';
+$('tgl-ef-no').dataset.grp='ef';$('tgl-ef-yes').dataset.grp='ef';
+$('tgl-missed-no').onclick=function(){toggleBtn('tgl-missed-no','missed',false);};
+$('tgl-missed-yes').onclick=function(){toggleBtn('tgl-missed-yes','missed',true);};
+$('tgl-ef-no').onclick=function(){toggleBtn('tgl-ef-no','ef',false);};
+$('tgl-ef-yes').onclick=function(){toggleBtn('tgl-ef-yes','ef',true);};
+
+function checkPP1Ready(){
+  const cname=$('inp-cname').value.trim();
+  const ok=selTier&&cname&&ppFlags.missed!==null&&ppFlags.ef!==null;
+  const btn=$('btn-pp1');
+  btn.disabled=!ok;
+  if(ok)btn.textContent='Continue →';
+}
+$('inp-cname').addEventListener('input',checkPP1Ready);
+
+$('btn-pp1').onclick=function(){
+  const cname=$('inp-cname').value.trim();
+  if(!cname||!selTier)return;
+  char.charName=cname;
+  char.tier=selTier;
+  char.tierLabel=TIERS[selTier].label;
+  const savingsRaw=parseInt($('inp-savings').value)||0;
+  char.savings=savingsRaw>0?savingsRaw:TIERS[selTier].income*2;
+  char.missedPayment=ppFlags.missed;
+  char.hasEF=ppFlags.ef;
+  buildConfirm();
+  hide('pp1');show('pp2');
+};
+
+function buildConfirm(){
+  const t=TIERS[char.tier];
+  const pc=netPay(t.income,char.tier);
+  $('char-confirm-box').innerHTML=`<div class="char-box"><div class="cb-name">${char.charName}</div><div class="cb-tag">Lesson 2 Entry · Tier ${char.tier} — ${char.tierLabel}</div><div class="cb-grid"><div class="cb-stat"><div class="cb-label">Weekly Gross</div><div class="cb-val">${fmt(t.income)}/week</div></div><div class="cb-stat"><div class="cb-label">Weekly Net</div><div class="cb-val">${fmt(pc.net)}/week</div></div><div class="cb-stat"><div class="cb-label">Current Savings</div><div class="cb-val">${fmt(char.savings)}</div></div><div class="cb-stat"><div class="cb-label">From Lesson 1</div><div class="cb-val">${char.missedPayment?'⚠ Missed payment':char.hasEF?'✓ Emergency fund':'No flags'}</div></div></div></div>`;
+}
+
+$('btn-pp2').onclick=function(){hide('pp2');startReading();};
+
+// READING
+function startReading(){
+  const t=TIERS[char.tier];
+  const pc=netPay(t.income,char.tier);
+  // Update "Your Numbers" box
+  $('yn-title').textContent=char.charName+"'s Paycheck Numbers";
+  $('yn-gross').textContent=fmt(t.income);
+  $('yn-fica').textContent=fmt(pc.fica);
+  $('yn-state-t').textContent=fmt(pc.state);
+  $('yn-fed-t').textContent=pc.fed>0?fmt(pc.fed):'$0';
+  $('yn-net').textContent=fmt(pc.net);
+  $('yn-annual').textContent=fmt(t.income*52);
+  // Update paystub with tier-specific numbers
+  $('ps-gross').textContent=fmt(t.income);
+  $('ps-gross2').textContent=fmt(t.income);
+  $('ps-fed').textContent=pc.fed>0?fmtd(pc.fed):'-$0.00';
+  $('ps-ss').textContent=fmtd(t.income*.062);
+  $('ps-med').textContent=fmtd(t.income*.0145);
+  $('ps-state').textContent=fmtd(pc.state);
+  $('ps-total-ded').textContent=fmtd(pc.fica+pc.state+pc.fed);
+  $('ps-net').textContent=fmt(pc.net);
+  show('phase-read');
+}
+
+document.querySelectorAll('.qopt').forEach(btn=>{
+  btn.onclick=function(){
+    const q=parseInt(this.dataset.q);if(q!==currentQ)return;
+    const opts=document.querySelectorAll('#qopts-'+q+' .qopt');
+    const fb=$('qfb-'+q);const correct=this.dataset.a==='true';
+    opts.forEach(o=>o.disabled=true);
+    this.className='qopt '+(correct?'correct':'incorrect');
+    fb.className='qfb show '+(correct?'ok':'bad');
+    if(correct){
+      quizScore++;
+      fb.innerHTML=`✓ ${QE[q].ok} <button class="btn btn-primary btn-sm" id="qnext-${q}" style="margin-top:.6rem;display:block">${q<2?'Next Question →':'See Results →'}</button>`;
+      $('qnext-'+q).onclick=()=>advQ(q);
+    } else {
+      fb.innerHTML=`✗ ${QE[q].bad} <button class="btn btn-secondary btn-sm" id="qretry-${q}" style="margin-top:.6rem;display:block">Try Again</button>`;
+      $('qretry-'+q).onclick=()=>retryQ(q);
+    }
+  };
+});
+
+function retryQ(q){document.querySelectorAll('#qopts-'+q+' .qopt').forEach(o=>{o.disabled=false;o.className='qopt';});$('qfb-'+q).className='qfb';}
+function advQ(q){
+  if(q<2){hide('qcard-'+q);currentQ=q+1;show('qcard-'+currentQ);}
+  else{hide('qcard-2');$('quiz-summary').textContent=`You got ${quizScore} out of 3. `+(quizScore===3?'Perfect. The simulation will test it.':quizScore===2?'Solid — the sim will reinforce the rest.':'Use the simulation to see these concepts in action.');show('quiz-complete');}
+}
+
+$('btn-start-sim').onclick=function(){hide('phase-read');initState();startSim();};
+
+// ROUNDS
+function miniStub(label,gross,w4){
+  const pc=netPay(gross,char.tier);
+  const fedAmt=w4==='exempt'?0:pc.fed;
+  const net=gross-pc.fica-pc.state-fedAmt;
+  return `<div class="mini-stub"><div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--muted);margin-bottom:.5rem">${label}</div><div class="ms-row"><span>Gross Pay</span><span>${fmt(gross)}</span></div><div class="ms-row"><span class="ms-deduct">FICA (7.65%)</span><span class="ms-deduct">${fmtd(pc.fica)}</span></div><div class="ms-row"><span class="ms-deduct">State Tax (~3%)</span><span class="ms-deduct">${fmtd(pc.state)}</span></div><div class="ms-row"><span class="ms-deduct">Federal Tax</span><span class="ms-deduct">${fedAmt>0?fmtd(fedAmt):'-$0.00'}</span></div><div class="ms-row net"><span>Net Pay</span><span>${fmt(net)}</span></div></div>`;
+}
+
+const ROUNDS=[
+  {month:'September · Week 1',title:'Reading the Pay Stub',noGood:false,
+   situation:()=>`${char.charName}'s first paycheck of the school year just arrived — ${fmt(state.income)} in gross pay. But the actual deposit is ${fmt(state.weeklyNet)}. That\'s a gap of ${fmt(state.income-state.weeklyNet)}. What\'s the move?`,
+   context:'Most people see a smaller-than-expected check and feel cheated. The ones who get ahead figure out exactly where every dollar went.',
+   extra:()=>miniStub('This Week\'s Check',state.income,state.w4Choice),
+   options:[
+    {label:'Look up every deduction line by line',detail:'Figure out exactly what FICA, Medicare, and state tax mean.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.score+=10;state.fh+=8;state.understoodW4=true;log.push(`Pay stub: Researched every deduction — fully understood the check`);return{type:'ok',title:'Now you actually know.',text:`${char.charName} knows what FICA is, why it\'s unavoidable, and why federal tax is zero (below the standard deduction). This knowledge pays dividends every paycheck for the rest of their life.`};}},
+    {label:'Ask a parent or guardian to explain it',detail:'Get a real-world perspective from someone who has dealt with this.',tag:'social',unavail:()=>null,
+     apply:()=>{state.score+=6;state.fh+=4;state.understoodW4=true;log.push(`Pay stub: Asked parent for explanation — learned the basics`);return{type:'ok',title:'Solid move.',text:`The deductions are explained. ${char.charName} now understands gross vs. net, even if they don\'t know every acronym. Better than ignoring it.`};}},
+    {label:'Accept the number and move on',detail:'It\'s less than expected but still money. Just work with what landed.',tag:'neutral',unavail:()=>null,
+     apply:()=>{log.push(`Pay stub: Accepted the gap without investigating`);return{type:'warning',title:'Missed opportunity.',text:`${char.charName} has the money and it\'ll get used. But without understanding why the check was short, every paycheck will feel like a surprise. Understanding the stub takes 10 minutes and changes everything.`};}},
+    {label:'Assume the employer made an error and flag it',detail:'The number looks wrong — ask your manager about it.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.score-=3;state.social-=5;log.push(`Pay stub: Flagged as employer error — was actually correct withholding`);return{type:'danger',title:'Not an error.',text:`The employer did the math right. Federal withholding, FICA, state tax — it all checks out. ${char.charName} learned that the hard way. Understanding the stub first would have avoided the awkward conversation.`};}}
+   ]
+  },
+  {month:'September · Week 2',title:'The W-4 Decision',noGood:false,
+   situation:()=>`HR emails ${char.charName} a W-4 to complete for payroll. ${char.tierLabel==='Comfortable'?`At Tier 3, annual gross is ${fmt(state.income*52)} — above the standard deduction, so some federal withholding applies.`:`At ${state.income}/week (${fmt(state.income*52)}/year), annual income is below the $14,600 standard deduction. Federal income tax owed this year: $0. ${char.charName} can legally write "Exempt" in Step 4(c).`} How do they fill out the form?`,
+   context:'The W-4 controls how much federal tax is withheld per check. Overwithheld → smaller checks, big refund. Exempt (if eligible) → biggest take-home, no refund. Default → employer plays it safe, takes the most out.',
+   extra:null,
+   options:[
+    {label:'Claim Exempt — zero federal withholding',detail:()=>char.tier===3?'Not eligible — Tier 3 income exceeds the standard deduction.':'Write "Exempt" on the form. Largest take-home. No April refund.',
+     tag:char.tier===3?'unavailable':'savvy',
+     unavail:()=>char.tier===3?'Annual income exceeds $14,600 — cannot claim Exempt.':null,
+     apply:()=>{state.w4Choice='exempt';const boost=Math.round(state.income*0.01)*52;state.savings+=Math.round(boost/12);state.score+=10;state.fh+=8;state.understoodW4=true;log.push(`W-4: Claimed Exempt — max take-home, no federal withholding`);return{type:'ok',title:'Optimal for your income level.',text:`${char.charName} keeps every dollar they\'re legally entitled to. No overwithholding, no April refund that should have been in every check all year. This is the right call below the standard deduction.`};}},
+    {label:'Claim 1 — reduced withholding',detail:'Small amount withheld each check. Small refund or small balance due in April.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.w4Choice='one';state.score+=5;state.fh+=3;log.push(`W-4: Claimed 1 allowance — reduced withholding`);return{type:'ok',title:'A reasonable middle ground.',text:`Less withheld than default, more take-home per check. ${char.charName} might owe a small amount or get a small refund in April. Not optimal — but much better than leaving money with the government all year.`};}},
+    {label:'Use default (claim 0) — maximum withholding',detail:'Smallest checks. Large refund in April.',tag:'cautious',unavail:()=>null,
+     apply:()=>{state.w4Choice='default';const lost=Math.round(state.income*.01*52);state.score+=2;log.push(`W-4: Default (claim 0) — max withholding, will get refund`);return{type:'warning',title:'Technically safe — but not optimal.',text:`The refund will feel good in April. But that $${Math.round(lost)} was the government holding ${char.charName}\'s money interest-free all year. If eligible for Exempt, this leaves money on the table every paycheck.`};}},
+    {label:'Skip the form — let HR use their default',detail:'Employer uses default withholding settings.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.w4Choice='skip';state.score-=5;state.fh-=3;log.push(`W-4: Skipped form — employer using default withholding`);return{type:'danger',title:'Disengaged from your own paycheck.',text:`Same result as claiming 0 — maximum withholding — but ${char.charName} didn\'t even engage with the decision. Understanding and controlling your W-4 is one of the few places an employee has real agency over their take-home pay.`};}}
+   ]
+  },
+  {month:'October · Week 3',title:'The Raise Myth',noGood:false,
+   situation:()=>{const raise=char.tier===1?1.25:char.tier===2?1.50:2.00;return`${char.charName}\'s boss offers a raise of ${fmt(raise)}/hour — a solid bump. A coworker overhears and warns: "Careful. That might push you into a higher tax bracket. You could take home less." Is the coworker right?`;},
+   context:'Tax brackets are marginal. Only dollars above each threshold are taxed at the higher rate. A raise ALWAYS increases your take-home pay — no exceptions.',
+   extra:null,
+   options:[
+    {label:'Turn down the raise — believe the coworker',detail:'Decline the offer. The math sounds too risky.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.score-=15;state.fh-=10;log.push(`Raise myth: Turned down raise due to bracket fear — costly mistake`);return{type:'danger',title:'The coworker was wrong. This was a costly mistake.',text:`A raise NEVER makes you take home less. Only the dollars above a bracket threshold are taxed at the higher rate. ${char.charName} gave up real income because of a common misunderstanding. This is why knowing how marginal rates work matters.`};}},
+    {label:'Accept — and look up how marginal rates work',detail:'Take the money and understand the math.',tag:'savvy',unavail:()=>null,
+     apply:()=>{const raise=char.tier===1?1.25:char.tier===2?1.50:2.00;const weeklyBoost=Math.round(raise*20*.85);state.savings+=weeklyBoost*4;state.score+=12;state.fh+=10;state.understoodBrackets=true;log.push(`Raise: Accepted and researched marginal rates — correct decision, extra income`);return{type:'ok',title:'Correct — and now you actually understand why.',text:`More money, and ${char.charName} now knows the bracket myth is false. Only the dollars above a threshold get taxed at the higher rate. This understanding protects them from bad decisions every time they get a raise for the rest of their career.`};}},
+    {label:'Accept — just take the money without thinking about it',detail:'More money. Not going to overthink it.',tag:'balanced',unavail:()=>null,
+     apply:()=>{const raise=char.tier===1?1.25:char.tier===2?1.50:2.00;const weeklyBoost=Math.round(raise*20*.85);state.savings+=weeklyBoost*4;state.score+=5;log.push(`Raise: Accepted without investigating tax implications`);return{type:'ok',title:'More money — right instinct, incomplete understanding.',text:`The raise is real and the check is bigger. But ${char.charName} still doesn\'t know why the coworker was wrong. Next time someone makes a similar claim, they won\'t have the tools to push back.`};}},
+    {label:'Ask your employer to clarify before deciding',detail:'Request an explanation from HR or your manager.',tag:'social',unavail:()=>null,
+     apply:()=>{const raise=char.tier===1?1.25:char.tier===2?1.50:2.00;const weeklyBoost=Math.round(raise*20*.85);state.savings+=weeklyBoost*4;state.score+=8;state.fh+=5;state.understoodBrackets=true;log.push(`Raise: Asked employer for tax clarification before accepting`);return{type:'ok',title:'Smart. You asked and now you know.',text:`HR confirmed: the raise is yours and marginal rates mean you only pay the higher rate on the additional income. ${char.charName} accepted, earns more, and understands the math.`};}}
+   ]
+  },
+  {month:'November · Week 2',title:'The Employer Underpayment',noGood:true,
+   situation:()=>`${char.charName}\'s latest check is short by $65 — a payroll error. The employer acknowledges it. Their options aren\'t comfortable.`,
+   context:'⚠️ No good option. Both paths involve a real cost. This is a know-your-rights moment.',
+   extra:null,
+   options:[
+    {label:'Wait for correction in the next paycheck',detail:'Standard process. Employer will include it next cycle.',tag:'cautious',unavail:()=>null,
+     apply:()=>{state.savings-=65;state.score+=5;log.push(`Underpayment: Waited for next-paycheck correction — professionally handled`);return{type:'ok',title:'Patient and professional.',text:`$65 temporarily missing from this check, corrected next cycle. This is how most payroll issues are handled. The inconvenience is real but the relationship with the employer stays intact.`};}},
+    {label:'Insist on immediate correction — it\'s owed now',detail:'Assert your right to correct pay. Creates some friction.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.score+=3;state.social-=4;log.push(`Underpayment: Pushed for immediate correction — got paid but created tension`);return{type:'warning',title:'Legally right. Socially complicated.',text:`${char.charName} knew their rights and pushed back. The $65 came. The workplace relationship took a small hit. Knowing when to assert your rights and how to do it professionally is a real skill.`};}},
+    {label:'Let it go — not worth the hassle',detail:'Absorb the $65 loss. Keep things smooth.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.savings-=65;state.score-=8;state.fh-=5;log.push(`Underpayment: Let $65 shortfall go — did not advocate for correct pay`);return{type:'danger',title:'$65 gone. And no lesson learned.',text:`The money is lost and there was no reason for it to be. Workers are entitled to correct pay. Not advocating for yourself when the employer admits the error teaches the wrong lesson — that it\'s okay to be underpaid.`};}},
+    {label:'File a wage complaint with the Labor Board',detail:'The nuclear option. Correct but severe for a $65 error.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.score-=5;state.social-=10;log.push(`Underpayment: Filed Labor Board complaint over $65 — disproportionate response`);return{type:'danger',title:'Technically correct. Wildly disproportionate.',text:`This is a real legal remedy for wage theft. But for a $65 error the employer already acknowledged, it\'s like calling 911 for a parking dispute. The relationship is destroyed and the outcome is worse than waiting a paycheck.`};}}
+   ]
+  },
+  {month:'December · Week 1',title:'The Side Hustle Tax Trap',noGood:false,
+   situation:()=>`${char.charName}\'s neighbor offers $200 cash to do yard work and odd jobs over winter break. Sounds easy. But self-employment income — any cash you earn outside a formal employer — is subject to a 15.3% self-employment tax (both the employee AND employer share of FICA). Most people don\'t find out until they owe the IRS.`,
+   context:'Regular employment: employer pays half your FICA (7.65%), you pay the other half. Self-employment: you pay both halves (15.3%). On $200, that\'s $30.60 in SE tax owed.',
+   extra:null,
+   options:[
+    {label:'Take the job and set aside 15% for taxes',detail:'Earn $200. Keep $170 for yourself. Set $30 aside for SE tax.',tag:'savvy',unavail:()=>null,
+     apply:()=>{const seTax=Math.round(200*.153);state.savings+=200-seTax;state.sideHustleTaxes=true;state.extraIncome+=200;state.score+=10;state.fh+=5;log.push(`Side hustle: Took job, set aside ${fmt(seTax)} for SE tax — correct approach`);return{type:'ok',title:'Exactly right.',text:`${char.charName} made $200, correctly calculated the self-employment tax, set aside $30, and kept $170. At tax time, there\'s no surprise bill. This habit — set aside taxes immediately when you earn freelance income — is what separates smart gig workers from ones who owe money in April.`};}},
+    {label:'Take the job and spend all $200',detail:'Cash in hand. Spend it. Deal with taxes later.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.savings+=200;state.extraIncome+=200;state.debtFromSideHustle=Math.round(200*.153);state.score-=8;state.fh-=5;log.push(`Side hustle: Took job, spent all $200 — will owe SE tax at filing`);return{type:'danger',title:'The bill is coming.',text:`$200 in the account now. But $30.60 in self-employment tax will be owed at filing — plus potential penalties if the quarterly payment deadline passed. "Spend now, deal later" is how people end up owing the IRS money they\'ve already spent.`};}},
+    {label:'Decline — too complicated',detail:'Pass on the money. Too much to track.',tag:'cautious',unavail:()=>null,
+     apply:()=>{state.score+=2;log.push(`Side hustle: Declined due to tax complexity`);return{type:'warning',title:'Safe but unnecessarily cautious.',text:`There\'s nothing complicated about setting aside 15% of cash income. Understanding it takes 5 minutes. ${char.charName} passed on $170 of real money because of avoidable confusion.`};}},
+    {label:'Take it and assume cash income is tax-free',detail:"It's cash — the IRS doesn't track it. Right?",tag:'risky',unavail:()=>null,
+     apply:()=>{state.savings+=200;state.extraIncome+=200;state.debtFromSideHustle=Math.round(200*.153);state.score-=12;state.fh-=8;log.push(`Side hustle: Assumed cash was tax-free — incorrect, SE tax owed`);return{type:'danger',title:'This is a common and costly misunderstanding.',text:`Cash income is fully taxable. The IRS doesn\'t need a W-2 to know about it — self-employment income over $400/year must be reported. ${char.charName} owes $30.60 at filing, plus possible penalties. "It was cash" is not a legal defense.`};}}
+   ]
+  },
+  {month:'February · Tax Season',title:'The Refund Arrives',noGood:false,
+   situation:()=>{
+    let refundAmt=0;
+    let refundNote='';
+    if(state.w4Choice==='default'||state.w4Choice==='skip'){refundAmt=Math.round(state.income*.01*26);refundNote=`Because ${char.charName} used default withholding, they overwitheld throughout the year.`;}
+    else if(state.w4Choice==='one'){refundAmt=Math.round(state.income*.005*26);refundNote=`With 1 allowance, there was slight overwithholding.`;}
+    else{refundAmt=0;refundNote=`${char.charName} claimed Exempt — no federal overwithholding, no federal refund.`;}
+    state.refundReceived=refundAmt;
+    if(refundAmt>0){return`It\'s February. Tax filing time. ${refundNote} Refund incoming: ${fmt(refundAmt)}. What does ${char.charName} do with it?`;}
+    return`It\'s February. Tax filing time. ${refundNote} ${char.charName} claimed Exempt — no overwithholding, no refund. But there\'s still a decision here: does this confirm the strategy was right?`;
+   },
+   context:()=>state.refundReceived>0?'A refund is NOT a bonus. It\'s your own money returned after being held interest-free by the government. The right response depends on what you do with it.':'Claiming Exempt when eligible means keeping your money throughout the year instead of getting it returned in a lump sum. This is the preferred outcome.',
+   extra:null,
+   options:[
+    {label:'Add it all to savings / emergency fund',detail:'Treat the refund like the savings it always was.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.savings+=state.refundReceived>0?state.refundReceived:50;state.score+=10;state.fh+=5;log.push(`Tax refund: Added ${state.refundReceived>0?fmt(state.refundReceived):'$50 equivalent'} to savings`);return{type:'ok',title:'Best move.',text:state.refundReceived>0?`${fmt(state.refundReceived)} added to savings. This is exactly what it should be — not a windfall, but a return of ${char.charName}\'s own money now put to use.`:`No refund, no problem. ${char.charName}\'s money worked all year instead of sitting with the IRS.`};}},
+    {label:'Put it toward senior year / college costs',detail:'Earmark it for an upcoming expense.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{state.savings+=state.refundReceived>0?state.refundReceived:0;state.score+=8;state.fh+=4;log.push(`Tax refund: Directed to college/upcoming costs`);return{type:'ok',title:'Forward-thinking.',text:`Earmarked for a real upcoming need. This is intentional spending — one of the better uses of a refund.`};}},
+    {label:'Treat it as free money — spend on something fun',detail:'It feels like a windfall. Use it like one.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.score-=5;log.push(`Tax refund: Treated as "free money" — spent on discretionary item`);return{type:'warning',title:'Not free money.',text:`A refund is ${char.charName}\'s own money coming back after sitting with the government all year. Spending it on something fun is a choice — but calling it "free money" is a misunderstanding that leads to this same cycle every year.`};}},
+    {label:'Adjust W-4 so this doesn\'t happen next year',detail:'Fix the overwithholding going forward. Keep more per check.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.w4Choice=state.w4Choice==='default'?'one':state.w4Choice;state.savings+=state.refundReceived>0?state.refundReceived:0;state.score+=12;state.fh+=8;state.understoodW4=true;log.push(`Tax refund: Used as catalyst to fix W-4 — forward-thinking`);return{type:'ok',title:'This is the right lesson to take from a big refund.',text:`${char.charName} used the refund as a signal, not a celebration. Adjusting the W-4 means more money in every check next year instead of a lump sum in February. The system is now working for them, not the other way around.`};}}
+   ]
+  },
+  {month:'March · Spring',title:'The Big Refund Myth',noGood:false,
+   situation:()=>`A classmate brags about a $900 tax refund and calls it "the best part of working — free money from the government." Is it actually free money?`,
+   context:'This is one of the most persistent myths in personal finance. A big refund means you overpaid throughout the year. The correct response is to understand why — and fix it.',
+   extra:null,
+   options:[
+    {label:'"That\'s amazing! I hope I get one that big."',detail:'A big refund sounds great — agree and move on.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.score-=10;state.fh-=5;log.push(`Refund myth: Agreed a large refund is ideal — incorrect understanding`);return{type:'danger',title:'The myth spreads.',text:`A $900 refund means $75/month that could have been in your pocket, earning interest in a savings account, or going toward actual goals. Instead it was held by the government interest-free. This feels like winning. It isn\'t.`};}},
+    {label:'"Actually — a big refund means you overwitheld all year."',detail:'Correct the record. A refund is your own money returned.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.score+=12;state.fh+=10;state.understoodBrackets=true;log.push(`Refund myth: Correctly explained overwithholding — strong financial literacy`);return{type:'ok',title:'Right — and now maybe a classmate knows too.',text:`A $900 refund means $75/month held interest-free by the IRS for 12 months. The correct goal is a refund close to $0 — meaning your withholding was accurate all year and you kept your money throughout. ${char.charName} understands this.`};}},
+    {label:'Ask your parent what to think about it',detail:'Defer to an adult\'s perspective.',tag:'social',unavail:()=>null,
+     apply:()=>{state.score+=5;state.fh+=3;log.push(`Refund myth: Asked parent — learned the correct view`);return{type:'ok',title:'Decent move — got the right answer.',text:`A parent confirmed: a big refund isn\'t a bonus. It\'s the government returning money that should have been in your pocket all along. ${char.charName} didn\'t know, but now does.`};}},
+    {label:'Nod along — it doesn\'t really matter either way',detail:'Let it go. Refunds are just refunds.',tag:'neutral',unavail:()=>null,
+     apply:()=>{log.push(`Refund myth: Let it pass without engaging`);return{type:'warning',title:'A missed teaching moment.',text:`It matters. Every year ${char.charName} overwitholds, that\'s real money sitting with the government instead of in their account or savings. The myth survives when no one pushes back.`};}}
+   ]
+  },
+  {month:'April · Year-End Planning',title:'Prepare for Next Year',noGood:false,
+   situation:()=>`Senior year is almost over. College starts in the fall and ${char.charName} will likely work over the summer again. Based on everything learned this year — paycheck literacy, withholding, and how taxes actually work — what\'s the most important change to make going forward?`,
+   context:'This round is about applying everything. The right answer varies by situation, but it should reflect what you\'ve actually learned.',
+   extra:null,
+   options:[
+    {label:'Update the W-4 to optimize take-home pay',detail:'Check eligibility for Exempt or reduce withholding if overwithholding.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.score+=12;state.fh+=10;state.understoodW4=true;log.push(`Planning: Updated W-4 for optimal withholding — applied lesson correctly`);return{type:'ok',title:'Lesson applied.',text:`${char.charName} now controls their withholding deliberately instead of by default. Every extra dollar per paycheck compounds throughout the year. This is what financial literacy in action looks like.`};}},
+    {label:'Set up a dedicated account for side hustle tax payments',detail:'Put 15% of any cash income aside automatically.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{state.score+=10;state.fh+=8;state.sideHustleTaxes=true;log.push(`Planning: Created system for side hustle tax savings`);return{type:'ok',title:'Building a system.',text:`No more tax surprises at filing. ${char.charName} has a dedicated account for self-employment tax — 15% goes in every time cash income arrives, before it can be spent. The IRS won\'t catch them off guard.`};}},
+    {label:'Keep every pay stub and document income sources',detail:'Build a paper trail for next year\'s filing.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.score+=7;state.fh+=5;log.push(`Planning: Started keeping pay stubs and income documentation`);return{type:'ok',title:'Good habit.',text:`Documentation makes tax filing faster and protects against discrepancies. ${char.charName} goes into next year with a clear record of every dollar earned.`};}},
+    {label:'Leave everything the same — it worked out okay',detail:'No changes. Repeat the year.',tag:'neutral',unavail:()=>null,
+     apply:()=>{state.score+=2;log.push(`Planning: No changes made for next year`);return{type:'warning',title:'Stable — but an opportunity missed.',text:`This year worked out. But without deliberate adjustments, ${char.charName} will repeat the same outcomes — same overwithholding, same potential tax surprises, same level of understanding. A year of experience is wasted if you don\'t change anything.`};}}
+   ]
+  }
+];
+
+function startSim(){
+  show('phase-sim');
+  updateSticky('Round 1 of 8');
+  updateDash();
+  showRound(0);
+}
+
+function showRound(n){
+  currentRound=n;
+  const r=ROUNDS[n];
+  updateSticky(`Round ${n+1} of ${ROUNDS.length}`);
+  updateDash();
+  hide('consequence-card');
+  show('round-card');
+  const ctx=typeof r.context==='function'?r.context():r.context;
+  let optsHTML='';
+  r.options.forEach((opt,i)=>{
+    const um=opt.unavail();
+    const dis=um?'disabled':'';
+    const detail=typeof opt.detail==='function'?opt.detail():opt.detail;
+    const detailTxt=um?`<div class="odetail opt-det" style="color:#999;font-style:italic">${um}</div>`:`<div class="odetail opt-det">${detail}</div>`;
+    optsHTML+=`<button class="obtn opt" id="ob-${n}-${i}" ${dis}><div class="otag tag-${um?'unavailable':opt.tag}">${um?'UNAVAILABLE':opt.tag.toUpperCase()}</div><div class="olabel">${opt.label}</div>${detailTxt}</button>`;
+  });
+  const ngBanner=r.noGood?'<div class="nogood"><strong>⚠️ No good option this round.</strong> Both choices cost something. Choose what hurts least and understand why.</div>':'';
+  const extraHTML=r.extra?r.extra():'';
+  $('round-card').innerHTML=`<div class="rhdr"><div class="rbadge">${n+1}</div><div><div class="rmonth">${r.month}</div><div class="rtitle" id="rtitle">${r.title}</div></div></div>${ngBanner}<div class="situation">${r.situation()}</div>${extraHTML}<div class="ctxbox"><strong>Context:</strong> ${ctx}</div><div class="olist" id="ol-${n}">${optsHTML}</div>`;
+  r.options.forEach((opt,i)=>{
+    const btn=$('ob-'+n+'-'+i);
+    if(btn&&!btn.disabled){btn.onclick=()=>pick(n,i);}
+  });
+}
+
+function pick(rIdx,oIdx){
+  const r=ROUNDS[rIdx];
+  const result=r.options[oIdx].apply();
+  r.options.forEach((_,i)=>{
+    const b=$('ob-'+rIdx+'-'+i);
+    if(b){b.disabled=true;b.style.opacity=i===oIdx?'1':'0.35';}
+  });
+  const cc=$('consequence-card');
+  $('con-banner').className='cbanner '+result.type;
+  $('con-title').textContent=result.title;
+  $('con-text').textContent=result.text;
+  cc.style.display='block';
+  genSave();
+  show('save-panel');
+  const nb=$('next-btn');
+  const isLast=rIdx===ROUNDS.length-1;
+  nb.textContent=isLast?'See My Results →':'Continue →';
+  nb.onclick=isLast?showFinal:()=>showRound(rIdx+1);
+  try{cc.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
+}
+
+function genSave(){
+  $('save-out').value=buildSave();
+  const cb=$('save-copy-btn');cb.style.display='inline-block';
+  $('save-gen-btn').onclick=()=>{$('save-out').value=buildSave();cb.style.display='inline-block';};
+  cb.onclick=()=>{navigator.clipboard.writeText($('save-out').value).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('save-out').select();document.execCommand('copy');});};
+}
+
+function buildSave(){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  return['=== LESSON 2 PROGRESS SAVE ===',`Date: ${now}`,`Student: ${char.studentName}`,`Character: ${char.charName} | Tier ${char.tier} — ${char.tierLabel}`,`Round: ${currentRound+1} of ${ROUNDS.length}`,'','--- STATUS ---',`Savings: ${fmt(state.savings)}`,`W-4 Choice: ${state.w4Choice}`,`Understands Brackets: ${state.understoodBrackets}`,`Score: ${state.score}`,'','--- LOG ---',...log.map((l,i)=>`${i+1}. ${l}`)].join('\n');
+}
+
+function showFinal(){
+  hide('phase-sim');show('phase-final');
+  const fc=$('final-card');if(fc)fc.style.display='block';
+  const rc=$('round-card');if(rc)rc.innerHTML='';
+  document.querySelectorAll('.ref-cn').forEach(el=>el.textContent=char.charName);
+  const sc=clamp(state.score,0,100);
+  let tn,td,tc;
+  if(sc>=80){tn='Paycheck Literate';td='Strong financial decisions all year. You understand how your money moves — from gross to net to savings.';tc='#1B5E1B';}
+  else if(sc>=60){tn='Getting the Hang of It';td='Good instincts on some rounds, missed the mark on others. The core concepts are clear — now comes applying them.';tc='#8B6914';}
+  else if(sc>=40){tn='Still Learning';td='Some costly decisions this year — especially around withholding and the tax bracket myth. The concepts are learnable. Review the reading.';tc='#C45A00';}
+  else{tn='Hard Year';td='Important misunderstandings about taxes and paychecks led to real costs. These are fixable — but fixing them requires knowing what was wrong.';tc='#7A0000';}
+  const w4desc={default:'Default (overwithholding)',exempt:'Exempt — optimal',one:'1 allowance — reduced',skip:'Skipped — default applied'};
+  fc.innerHTML=`<div class="fslabel">Final Score</div><div class="fsnum" id="final-score">${sc}</div><div class="fsname" style="color:${tc}">${tn}</div><div class="fsdesc">${td}</div><div class="fstats"><div class="fstat"><div class="fstat-label">Final Savings</div><div class="fstat-val">${fmt(state.savings)}</div></div><div class="fstat"><div class="fstat-label">W-4 Filed As</div><div class="fstat-val" style="font-size:.8rem;font-family:'Source Sans 3',sans-serif">${w4desc[state.w4Choice]||'—'}</div></div><div class="fstat"><div class="fstat-label">Brackets Understood</div><div class="fstat-val">${state.understoodBrackets?'✓ Yes':'✗ Not yet'}</div></div></div>`;
+  $('f-log').innerHTML=log.map((l,i)=>`<div class="logitem">${i+1}. ${l}</div>`).join('');
+  $('export-gen-btn').onclick=function(){
+    const txt=buildExport();
+    $('export-out').value=txt;
+    const cb=$('export-copy-btn');cb.style.display='inline-block';
+    try{localStorage.setItem('fs_student_name',char.studentName);localStorage.setItem('fs_character_name',char.charName);localStorage.setItem('fs_tier',char.tier);localStorage.setItem('fs_tier_label',char.tierLabel);localStorage.setItem('fs_savings',state.savings);localStorage.setItem('fs_fh',state.fh);localStorage.setItem('fs_missed_payment',state.missedPayment);localStorage.setItem('fs_has_ef',state.hasEF);localStorage.setItem('fs_w4',state.w4Choice);localStorage.setItem('fs_understands_brackets',state.understoodBrackets);localStorage.setItem('fs_passport',txt);localStorage.setItem('fs_lesson_02_complete','true');}catch(e){}
+    cb.onclick=()=>{navigator.clipboard.writeText(txt).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('export-out').select();document.execCommand('copy');});};
+  };
+  try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
+}
+
+function buildExport(){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const r1=$('ref1').value||'[No response]';
+  const r2=$('ref2').value||'[No response]';
+  const r3=$('ref3').value||'[No response]';
+  const w4desc={default:'Default (overwithholding)',exempt:'Exempt — optimal',one:'1 allowance — reduced',skip:'Skipped — default applied'};
+  return['╔══════════════════════════════════════════════╗','║   FINANCIAL FOUNDATIONS — CHARACTER PASSPORT  ║','╚══════════════════════════════════════════════╝','',`STUDENT: ${char.studentName}`,`DATE: ${now}`,'','--- CHARACTER ---',`Name: ${char.charName}`,`Tier: ${char.tier} — ${char.tierLabel}`,'','--- FINANCES (paste into each lesson) ---',`Weekly Gross: ${fmt(TIERS[char.tier].income)}`,`Weekly Net: ${fmt(state.weeklyNet)} (approx)`,`Current Savings: ${fmt(state.savings)}`,`Financial Health: ${state.fh}/100`,`Emergency Fund: ${state.hasEF?'YES':'NO'}`,`Missed Payment on Record: ${state.missedPayment?'YES — affects Lesson 5':'No'}`,`W-4 Status: ${w4desc[state.w4Choice]||'—'}`,`Understands Tax Brackets: ${state.understoodBrackets?'YES':'No'}`,'','--- LESSON 2 RESULTS ---',`Final Score: ${clamp(state.score,0,100)}/100`,`Extra Income This Year: ${fmt(state.extraIncome)}`,`SE Tax Owed (if any): ${state.debtFromSideHustle>0?fmt(state.debtFromSideHustle):'$0'}`,'','--- DECISION LOG ---',...log.map((l,i)=>`${i+1}. ${l}`),'','--- REFLECTION ---',`Q1: ${r1}`,`Q2: ${r2}`,`Q3: ${r3}`,'','--- LESSON STATUS ---','✓ Lesson 1 — Budgeting & Cash Flow: COMPLETE','✓ Lesson 2 — Your First Paycheck: COMPLETE','  Lesson 3 — Careers & Earning Potential: Pending','  Lesson 4 — Banking & Your Safety Net: Pending','  Lesson 5 — Credit: Scores & Cards: Pending','  Lesson 6 — Debt: Good, Bad & Student Loans: Pending','  Lesson 7 — Inflation & Investing: Pending','  Lesson 8 — Insurance: Pending','  Lesson 9 — The True Cost of a Car: Pending','  Lesson 10 — Renting vs. Buying: Pending','','══════════════════════════════════════════════','Paste this block at the top of your Google Doc.','Update it after each lesson.','══════════════════════════════════════════════'].join('\n');
+}
+</script>
+</body>
+</html>

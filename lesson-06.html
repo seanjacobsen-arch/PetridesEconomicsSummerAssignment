@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 6 — Debt: Good, Bad & Student Loans | Financial Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#0b4ba0;--navy-dark:#1A2744;--red:#7A0000;--cream:#F5F2EC;--white:#fff;--muted:#555;--border:#D8D4CC;--green:#1B5E1B;--green-bg:#EFF7EF;--red-bg:#FDF0F0;--amber:#FFF3CD;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:#1A1A1A;line-height:1.6;font-size:16px;}
+#sticky{position:sticky;top:0;z-index:100;background:var(--navy-dark);color:white;padding:.65rem 1.25rem;display:none;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+#sticky.on{display:flex;}
+.s-brand{font-family:'Playfair Display',serif;font-size:.95rem;}.s-sub{font-size:.68rem;opacity:.6;margin-top:.1rem;}.s-right{font-size:.78rem;text-align:right;}
+.container{max-width:860px;margin:0 auto;padding:1.5rem 1.25rem;}
+.phase-hdr{background:linear-gradient(140deg,var(--navy-dark) 0%,var(--navy) 100%);color:white;padding:2.75rem 1.5rem 2.25rem;text-align:center;}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;opacity:.65;margin-bottom:.6rem;}
+.phase-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.1;margin-bottom:.55rem;}
+.phase-sub{font-size:1rem;opacity:.82;font-weight:300;}
+.psteps{display:flex;margin-bottom:2rem;border-bottom:2px solid var(--border);}
+.pstep{flex:1;text-align:center;padding:.45rem .2rem;font-size:.72rem;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;}
+.pstep.active{border-bottom-color:var(--navy);color:var(--navy);}.pstep.done{border-bottom-color:var(--green);color:var(--green);}
+.card{background:white;border-radius:8px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);padding:1.5rem;margin-bottom:1.25rem;}
+.card-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.6rem;}
+.card-sub{font-size:.87rem;color:var(--muted);margin-bottom:1rem;line-height:1.55;}
+.btn{display:inline-block;padding:.7rem 1.5rem;border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;border:none;min-height:44px;transition:opacity .15s,transform .1s;text-decoration:none;}
+.btn:hover{opacity:.88;transform:translateY(-1px);}.btn:active{transform:translateY(0);}
+.btn-primary{background:var(--navy);color:white;}.btn-secondary{background:white;color:var(--navy);border:2px solid var(--navy);}
+.btn-full{width:100%;text-align:center;display:block;}.btn-sm{padding:.45rem .9rem;font-size:.84rem;}
+.field-label{display:block;font-weight:600;font-size:.87rem;color:var(--navy-dark);margin-bottom:.4rem;}
+.field-input{width:100%;padding:.7rem .9rem;border:2px solid var(--border);border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:1rem;background:white;color:#1A1A1A;min-height:44px;}
+.field-input:focus{outline:none;border-color:var(--navy);}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.85rem;margin:1rem 0;}
+.tier-opt{border:2px solid var(--border);border-radius:8px;padding:1.1rem;cursor:pointer;transition:border-color .15s,background .15s;background:white;text-align:left;width:100%;}
+.tier-opt:hover{border-color:var(--navy);background:#f0f5ff;}.tier-opt.selected{border-color:var(--navy);background:#E8F0FB;}
+.ttag{font-size:.64rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:.25rem;}
+.tname{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:.25rem;}.tdetail{font-size:.78rem;color:var(--muted);line-height:1.45;}
+.t1{border-top:3px solid var(--red);}.t2{border-top:3px solid #C49A1A;}.t3{border-top:3px solid var(--green);}
+.t1 .ttag{color:var(--red);}.t2 .ttag{color:#8B6914;}.t3 .ttag{color:var(--green);}
+.tgl-row{display:flex;gap:.65rem;margin:.65rem 0;flex-wrap:wrap;}
+.tgl{border:2px solid var(--border);border-radius:6px;padding:.55rem 1rem;cursor:pointer;font-size:.88rem;font-weight:600;background:white;color:var(--muted);transition:all .15s;min-height:44px;}
+.tgl:hover{border-color:var(--navy);color:var(--navy);}.tgl.on{border-color:var(--navy);background:var(--navy);color:white;}
+.char-box{background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin:1rem 0;}
+.cb-name{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:.2rem;}
+.cb-tag{font-size:.7rem;opacity:.65;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;}
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;}
+.cb-stat{background:rgba(255,255,255,.08);border-radius:6px;padding:.65rem .85rem;}
+.cb-label{font-size:.62rem;opacity:.6;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem;}.cb-val{font-weight:700;font-size:.9rem;}
+.read-art{background:white;border-radius:10px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);overflow:hidden;margin-bottom:1.25rem;}
+.read-hdr{background:var(--navy);color:white;padding:1.5rem;}
+.read-tag{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7;margin-bottom:.4rem;}
+.read-ttl{font-family:'Playfair Display',serif;font-size:1.5rem;line-height:1.2;}
+.read-body{padding:1.5rem;}
+.read-body p{margin-bottom:1rem;font-size:.93rem;line-height:1.7;color:#2A2A2A;}
+.read-body h3{font-weight:700;font-size:1rem;color:var(--navy-dark);margin:1.4rem 0 .5rem;}
+.pq{background:var(--amber);border-left:4px solid #C49A1A;padding:1rem 1.25rem;margin:1.25rem 0;border-radius:0 6px 6px 0;font-style:italic;font-size:.95rem;color:#5A3C00;line-height:1.65;}
+.debt-table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.84rem;}
+.debt-table th{background:var(--navy-dark);color:white;padding:.6rem .85rem;text-align:left;font-size:.73rem;text-transform:uppercase;letter-spacing:.06em;}
+.debt-table td{padding:.55rem .85rem;border-bottom:1px solid var(--border);vertical-align:top;}
+.debt-table tr:last-child td{border-bottom:none;}
+.debt-good{background:#EFF7EF;}.debt-bad{background:#FFF5EE;}.debt-ugly{background:#FDF0F0;}
+.good-txt{color:var(--green);font-weight:700;}.bad-txt{color:#C45A00;font-weight:700;}.ugly-txt{color:var(--red);font-weight:700;}
+.loan-compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0;}
+.loan-col{border-radius:8px;overflow:hidden;border:2px solid var(--border);}
+.loan-hdr{padding:.75rem 1rem;font-weight:700;font-size:.88rem;color:white;}
+.loan-hdr.sub{background:var(--green);}.loan-hdr.unsub{background:#C45A00;}
+.loan-body{padding:.85rem 1rem;}
+.loan-row{font-size:.83rem;padding:.3rem 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;}
+.loan-row:last-child{border-bottom:none;font-weight:700;}
+.loan-row.better{color:var(--green);}.loan-row.worse{color:var(--red);}
+.repay-table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.84rem;}
+.repay-table th{background:#1A2744;color:white;padding:.6rem .85rem;text-align:left;font-size:.73rem;text-transform:uppercase;letter-spacing:.06em;}
+.repay-table td{padding:.55rem .85rem;border-bottom:1px solid var(--border);}
+.repay-table tr:last-child td{border-bottom:none;}
+.repay-table tr:nth-child(even) td{background:#FAFAFA;}
+.hi-row td{background:#FDF0F0!important;color:var(--red);}
+.yn-box{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.25rem;margin:1.25rem 0;}
+.yn-title{font-weight:700;color:var(--navy-dark);margin-bottom:.75rem;font-size:.95rem;}
+.yn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;}
+.yn-item{background:white;border-radius:6px;padding:.7rem;text-align:center;border:1px solid #BDD0F5;}
+.yn-val{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--navy);}
+.yn-label{font-size:.68rem;color:var(--muted);margin-top:.2rem;}
+.qcard{background:white;border-radius:10px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.qnum{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.4rem;font-weight:600;}
+.qq{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:1rem;line-height:1.45;}
+.qopts{display:flex;flex-direction:column;gap:.5rem;}
+.qopt{padding:.7rem 1rem;border:2px solid var(--border);border-radius:6px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:.9rem;background:white;transition:border-color .15s,background .15s;text-align:left;min-height:44px;line-height:1.4;width:100%;}
+.qopt:hover:not(:disabled){border-color:var(--navy);background:#f0f5ff;}
+.qopt.correct{border-color:var(--green)!important;background:var(--green-bg)!important;color:var(--green);font-weight:700;}
+.qopt.incorrect{border-color:var(--red)!important;background:var(--red-bg)!important;color:var(--red);}
+.qfb{margin-top:.75rem;padding:.75rem 1rem;border-radius:6px;font-size:.87rem;display:none;line-height:1.55;}
+.qfb.show{display:block;}.qfb.ok{background:var(--green-bg);color:var(--green);border:1px solid #A8D5A8;}.qfb.bad{background:var(--red-bg);color:var(--red);border:1px solid #EEB8B8;}
+#dashboard{background:white;border-radius:8px;border:1px solid var(--border);padding:1rem 1.25rem;margin-bottom:1.25rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.drow{display:flex;gap:1rem;flex-wrap:wrap;}
+.ditem{flex:1;min-width:110px;}
+.dlabel{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.3rem;font-weight:600;}
+.dval{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy-dark);}
+.dval.sm{font-family:'Source Sans 3',sans-serif;font-size:.88rem;}
+.btrack{background:#E5E5E5;border-radius:3px;height:6px;margin-top:.3rem;overflow:hidden;}
+.bfill{height:100%;border-radius:3px;transition:width .4s ease,background .4s;}
+.rhdr{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;}
+.rbadge{background:var(--navy);color:white;font-family:'Playfair Display',serif;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;flex-shrink:0;}
+.rmonth{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+.rtitle-el{font-weight:700;font-size:1.1rem;color:var(--navy-dark);}
+.situation{background:#F0F4F8;border-left:4px solid var(--navy);border-radius:0 6px 6px 0;padding:1rem 1.25rem;margin:1rem 0;font-size:.93rem;line-height:1.65;color:#2A2A2A;}
+.ctxbox{background:var(--amber);border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;line-height:1.55;color:#5A3C00;}
+.ctxbox strong{color:#3A2000;}
+.nogood{background:var(--red-bg);border:1px solid #EEB8B8;border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;color:var(--red);}
+.aid-pkg{background:white;border:2px solid var(--border);border-radius:8px;overflow:hidden;margin:.85rem 0;}
+.aid-hdr{background:var(--navy-dark);color:white;padding:.75rem 1.1rem;font-weight:700;font-size:.9rem;}
+.aid-row{display:flex;justify-content:space-between;padding:.5rem 1.1rem;font-size:.85rem;border-bottom:1px solid var(--border);align-items:center;}
+.aid-row:last-child{border-bottom:none;font-weight:700;font-size:.9rem;}
+.aid-type{font-size:.65rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700;padding:.12rem .45rem;border-radius:8px;margin-left:.5rem;}
+.aid-free{background:var(--green-bg);color:var(--green);}.aid-work{background:#E8F0FB;color:var(--navy);}
+.aid-loan{background:var(--amber);color:#7A5000;}.aid-usloan{background:var(--red-bg);color:var(--red);}
+.payday-compare{background:var(--red-bg);border:1px solid #EEB8B8;border-radius:8px;padding:1.1rem;margin:.75rem 0;}
+.pc-title{font-weight:700;color:var(--red);margin-bottom:.75rem;font-size:.9rem;}
+.pc-row{display:flex;justify-content:space-between;padding:.3rem 0;font-size:.84rem;border-bottom:1px solid #F5D5D5;}
+.pc-row:last-child{border-bottom:none;font-weight:700;font-size:.88rem;}
+.repay-compare{background:white;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:.75rem 0;}
+.rc-hdr{background:#1A2744;color:white;padding:.65rem 1.1rem;font-size:.8rem;font-weight:700;}
+.rc-row{display:flex;justify-content:space-between;padding:.45rem 1.1rem;font-size:.83rem;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:.25rem;}
+.rc-row:last-child{border-bottom:none;}.rc-plan{font-weight:600;color:var(--navy-dark);}
+.olist{display:flex;flex-direction:column;gap:.65rem;margin:1rem 0;}
+.obtn{border:2px solid var(--border);border-radius:8px;padding:1rem 1.1rem;cursor:pointer;text-align:left;background:white;font-family:'Source Sans 3',sans-serif;transition:border-color .15s,background .15s,opacity .15s;min-height:44px;width:100%;}
+.obtn:not(:disabled):hover{border-color:var(--navy);background:#f0f5ff;}
+.obtn:disabled{opacity:.4;cursor:not-allowed;background:#f8f8f8;}
+.otag{display:inline-block;font-size:.62rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700;padding:.12rem .5rem;border-radius:8px;margin-bottom:.3rem;}
+.tag-balanced{background:#E8F0FB;color:var(--navy);}.tag-disciplined{background:var(--green-bg);color:var(--green);}.tag-risky{background:var(--red-bg);color:var(--red);}
+.tag-savvy{background:#E3F2F9;color:#1565A0;}.tag-social{background:#FCE8F3;color:#9A1B6A;}.tag-neutral{background:#F0F0F0;color:#555;}
+.tag-cautious{background:var(--green-bg);color:var(--green);}.tag-unavailable{background:#F0F0F0;color:#999;}
+.olabel{font-weight:700;font-size:.97rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.odetail{font-size:.82rem;color:var(--muted);line-height:1.45;}
+#consequence-card{display:none;margin-top:1rem;}
+.cbanner{padding:1.1rem 1.25rem;border-radius:8px;margin-bottom:1rem;}
+.cbanner.ok{background:var(--green-bg);border:1px solid #A8D5A8;}.cbanner.warning{background:var(--amber);border:1px solid #E5CB6A;}.cbanner.danger{background:var(--red-bg);border:1px solid #EEB8B8;}
+.ctitle{font-weight:700;font-size:1rem;margin-bottom:.35rem;}
+.cbanner.ok .ctitle{color:var(--green);}.cbanner.warning .ctitle{color:#7A5000;}.cbanner.danger .ctitle{color:var(--red);}
+.ctext{font-size:.88rem;line-height:1.6;}
+#save-panel{display:none;background:white;border:2px dashed var(--border);border-radius:8px;padding:1.25rem;margin:.75rem 0;}
+.stitle{font-weight:700;font-size:.95rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.ssub{font-size:.79rem;color:var(--muted);margin-bottom:.75rem;}
+#save-out{width:100%;height:80px;font-family:monospace;font-size:.76rem;border:1px solid var(--border);border-radius:4px;padding:.5rem;resize:none;color:#2A2A2A;background:#FAFAFA;}
+.sbtns{display:flex;gap:.6rem;margin-top:.6rem;flex-wrap:wrap;}
+.fsc{background:var(--navy-dark);color:white;border-radius:10px;padding:2rem;text-align:center;margin-bottom:1.25rem;}
+.fslabel{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;opacity:.65;margin-bottom:.5rem;}
+.fsnum{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:700;line-height:1;margin-bottom:.4rem;}
+.fsname{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;}
+.fsdesc{font-size:.87rem;opacity:.82;line-height:1.6;max-width:480px;margin:0 auto;}
+.fstats{margin-top:1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;}
+.fstat{background:rgba(255,255,255,.1);border-radius:6px;padding:.75rem;}
+.fstat-label{font-size:.62rem;opacity:.65;text-transform:uppercase;letter-spacing:.08em;}
+.fstat-val{font-weight:700;font-size:.95rem;margin-top:.2rem;}
+.ref-card{background:white;border-radius:8px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem;}
+.ref-q{font-weight:700;color:var(--navy-dark);margin-bottom:.65rem;font-size:.95rem;line-height:1.45;}
+.ref-ta{width:100%;border:2px solid var(--border);border-radius:6px;padding:.75rem;font-family:'Source Sans 3',sans-serif;font-size:.9rem;line-height:1.55;resize:vertical;min-height:80px;}
+.ref-ta:focus{outline:none;border-color:var(--navy);}
+.ref-item{margin-bottom:1.25rem;}.ref-item:last-child{margin-bottom:0;}
+.exp-sec{background:white;border-radius:10px;border:2px solid var(--navy);padding:1.75rem;margin-bottom:1.25rem;}
+.exp-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.3rem;}
+.exp-sub{font-size:.83rem;color:var(--muted);margin-bottom:1rem;line-height:1.5;}
+#export-out{width:100%;height:300px;font-family:monospace;font-size:.74rem;border:1px solid var(--border);border-radius:4px;padding:.75rem;resize:vertical;background:#FAFAFA;color:#2A2A2A;}
+.logitem{padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.84rem;color:#2A2A2A;line-height:1.5;}
+.logitem:last-child{border-bottom:none;}
+.nlcard{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.5rem;text-align:center;margin-bottom:2rem;}
+@media(max-width:580px){.tier-grid,.loan-compare,.fstats{grid-template-columns:1fr;}.cb-grid{grid-template-columns:1fr;}.yn-grid{grid-template-columns:1fr 1fr;}.psteps{font-size:.62rem;}.debt-table,.repay-table{font-size:.77rem;}}
+</style>
+</head>
+<body>
+<div id="sticky">
+  <div><div class="s-brand">Financial Foundations</div><div class="s-sub">Lesson 6 · Debt: Good, Bad &amp; Student Loans</div></div>
+  <div class="s-right"><div id="s-name"></div><div id="s-round" style="opacity:.65;font-size:.72rem;margin-top:.1rem"></div></div>
+</div>
+
+<div id="phase-passport">
+  <div id="pp0">
+    <div class="phase-hdr">
+      <div class="eyebrow">Financial Foundations · Lesson 6 of 10</div>
+      <h1 class="phase-title">Debt: Good, Bad &amp; Student Loans</h1>
+      <p class="phase-sub">FAFSA, subsidized vs. unsubsidized, and what repayment looks like the month after graduation.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep active">Your Name</div><div class="pstep">Character</div><div class="pstep">Confirm</div></div>
+      <div class="card" style="background:#E8F0FB;border-color:#BDD0F5">
+        <div class="card-title" style="color:var(--navy)">🪪 Bring Your Character Passport</div>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65">Get your Passport from your Google Doc. This lesson uses your tier and career path to calculate realistic loan and repayment numbers.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">What should your teacher call you?</div>
+        <label class="field-label" for="name-input">Your Name</label>
+        <input class="field-input" id="name-input" type="text" placeholder="First Last" autocomplete="name">
+        <div style="margin-top:1.25rem"><button class="btn btn-primary btn-full" id="btn-pp0">Continue →</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="pp1" style="display:none">
+    <div class="phase-hdr">
+      <div class="eyebrow">Lesson 6 · Step 2 of 3</div>
+      <h1 class="phase-title">Enter Your Character Info</h1>
+      <p class="phase-sub">Copy from your Passport.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep active">Character</div><div class="pstep">Confirm</div></div>
+      <div class="card">
+        <label class="field-label" for="inp-cname">Character Name</label>
+        <input class="field-input" id="inp-cname" type="text" placeholder="e.g. Jordan Rivera" autocomplete="off" style="margin-bottom:1rem">
+        <div class="card-title" style="margin-top:.5rem">Economic Tier</div>
+        <div class="tier-grid">
+          <button class="tier-opt t1" id="t-btn-1"><div class="ttag">Tier 1</div><div class="tname">Tight</div><div class="tdetail">$175/week · Higher aid eligibility</div></button>
+          <button class="tier-opt t2" id="t-btn-2"><div class="ttag">Tier 2</div><div class="tname">Managing</div><div class="tdetail">$275/week · Moderate aid</div></button>
+          <button class="tier-opt t3" id="t-btn-3"><div class="ttag">Tier 3</div><div class="tname">Comfortable</div><div class="tdetail">$375/week · Lower aid eligibility</div></button>
+        </div>
+        <label class="field-label" for="inp-savings" style="margin-top:.75rem">Current Savings (from Passport)</label>
+        <input class="field-input" id="inp-savings" type="number" placeholder="e.g. 900" min="0" max="9999" style="margin-bottom:1rem">
+        <div style="margin-bottom:.75rem">
+          <div class="field-label">Career path chosen in Lesson 3?</div>
+          <div class="tgl-row">
+            <button class="tgl" data-grp="career" data-val="high">College — high-demand major</button>
+            <button class="tgl" data-grp="career" data-val="passion">College — passion field</button>
+            <button class="tgl" data-grp="career" data-val="trade">Trade school</button>
+            <button class="tgl" data-grp="career" data-val="work">Working directly</button>
+          </div>
+        </div>
+        <div>
+          <div class="field-label">Missed payment on record? (from Lesson 1)</div>
+          <div class="tgl-row">
+            <button class="tgl" data-grp="missed" data-val="false">No</button>
+            <button class="tgl" data-grp="missed" data-val="true">Yes</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-pp1" disabled>Continue →</button>
+    </div>
+  </div>
+  <div id="pp2" style="display:none">
+    <div class="phase-hdr">
+      <div class="eyebrow">Lesson 6 · Step 3 of 3</div>
+      <h1 class="phase-title">Character Confirmed</h1>
+      <p class="phase-sub">Here's who you're bringing into Lesson 6.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep done">Character</div><div class="pstep active">Confirm</div></div>
+      <div id="char-confirm-box"></div>
+      <div class="card" style="background:#E8F0FB;border-color:#BDD0F5">
+        <div class="card-title" style="color:var(--navy)">What Lesson 6 covers</div>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65">Good debt vs. bad debt, FAFSA strategy, subsidized vs. unsubsidized loans, the payday loan trap, and what repayment actually looks like at graduation — through 8 simulation rounds. About 1 hour.</p>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-pp2">Start Reading →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-read" style="display:none">
+  <div class="phase-hdr">
+    <div class="eyebrow">Lesson 6 · Before You Simulate</div>
+    <h1 class="phase-title">Not All Debt Is the Enemy — But Most of It Is</h1>
+    <p class="phase-sub">How to borrow without getting buried.</p>
+  </div>
+  <div class="container">
+    <div class="read-art">
+      <div class="read-hdr">
+        <div class="read-tag">Personal Finance · Debt &amp; Student Loans</div>
+        <div class="read-ttl">The Debt That Builds vs. the Debt That Destroys</div>
+      </div>
+      <div class="read-body">
+        <p>Debt has a reputation problem. People say "avoid all debt" — which sounds prudent until you realize that the path to homeownership, education, and building a business almost always runs through borrowing. The real question isn't "should I have debt" — it's "is this debt working for me or against me?"</p>
+
+        <h3>Good Debt vs. Bad Debt vs. Predatory Debt</h3>
+        <table class="debt-table">
+          <tr><th>Type</th><th>Examples</th><th>Why It Matters</th><th>Risk Level</th></tr>
+          <tr class="debt-good"><td><span class="good-txt">Good Debt</span></td><td>Mortgage, federal student loans, small business loan</td><td>Finances an appreciating asset or investment in future earning power. Manageable interest rate.</td><td>Low to moderate — if managed</td></tr>
+          <tr class="debt-bad"><td><span class="bad-txt">Bad Debt</span></td><td>Car loan, credit card balance, personal loan for consumer goods</td><td>Finances depreciating assets or consumption. Higher rates. No return on the borrowed money.</td><td>Moderate to high</td></tr>
+          <tr class="debt-ugly"><td><span class="ugly-txt">Predatory Debt</span></td><td>Payday loans, rent-to-own, 400%+ APR "cash advance" products</td><td>Designed to trap borrowers in cycles. Often targets people in financial distress.</td><td>Extreme — avoid at all cost</td></tr>
+        </table>
+
+        <h3>Student Loans: Federal First, Always</h3>
+        <p>Federal student loans come with fixed interest rates, income-driven repayment options, forgiveness programs, and deferment/forbearance protections. Private loans have none of these. The rule is simple: exhaust all federal options before considering a single dollar of private student debt.</p>
+        <p>Federal loans come in two types. The distinction is one of the most important financial facts a college student can know:</p>
+        <div class="loan-compare">
+          <div class="loan-col">
+            <div class="loan-hdr sub">✓ Subsidized Loan</div>
+            <div class="loan-body">
+              <div class="loan-row"><span>Who pays interest during school?</span><span><strong>The government</strong></span></div>
+              <div class="loan-row"><span>Balance at graduation (on $5,500)</span><span><strong>$5,500</strong></span></div>
+              <div class="loan-row"><span>Monthly payment (10 yr, 5.5%)</span><span><strong>$59.73</strong></span></div>
+              <div class="loan-row better"><span>Total interest paid</span><span>$1,667</span></div>
+            </div>
+          </div>
+          <div class="loan-col">
+            <div class="loan-hdr unsub">⚠ Unsubsidized Loan</div>
+            <div class="loan-body">
+              <div class="loan-row"><span>Who pays interest during school?</span><span><strong>You do</strong></span></div>
+              <div class="loan-row"><span>Interest accrued (4 yrs)</span><span><strong>$1,210</strong></span></div>
+              <div class="loan-row"><span>Balance at graduation (capitalized)</span><span><strong>$6,710</strong></span></div>
+              <div class="loan-row worse"><span>Total interest paid</span><span>$2,034 (+$367)</span></div>
+            </div>
+          </div>
+        </div>
+        <p>Same loan amount. Same interest rate. The subsidized version costs $367 less — just because the government covers in-school interest. Always accept subsidized before unsubsidized. And if you can pay the interest on unsubsidized loans during school, that $1,210 stays out of your principal.</p>
+
+        <h3>FAFSA: The Form That Changes Everything</h3>
+        <p>The Free Application for Federal Student Aid opens October 1 each year. It determines eligibility for Pell Grants (free money), federal loans, and work-study. Most states have separate deadlines — many as early as February — and aid is often first-come, first-served. Filing late means leaving money on the table. Not filing means leaving all of it.</p>
+        <p><strong>Everyone should file FAFSA.</strong> Income caps are higher than most people assume. Families earning $60,000–$80,000/year often still qualify for some aid. The form takes about 45 minutes and costs nothing.</p>
+
+        <div class="pq">"FAFSA is the most valuable 45-minute task a college-bound student will ever complete. Millions of dollars in grants go unclaimed every year because people assume they won't qualify."</div>
+
+        <h3>What Repayment Actually Looks Like</h3>
+        <p>Here's what $27,000 in student loans (a realistic four-year total) costs under different repayment plans:</p>
+        <table class="repay-table">
+          <tr><th>Plan</th><th>Monthly Payment</th><th>Repayment Term</th><th>Total Paid</th><th>Total Interest</th></tr>
+          <tr><td>Standard (10 yr)</td><td>$305/mo</td><td>10 years</td><td>$36,600</td><td>$9,600</td></tr>
+          <tr><td>Extended (25 yr)</td><td>$185/mo</td><td>25 years</td><td>$55,500</td><td>$28,500</td></tr>
+          <tr><td>Income-Driven (20 yr)</td><td>~$175/mo*</td><td>20 years</td><td>$42,000</td><td>$15,000</td></tr>
+          <tr class="hi-row"><td>Interest only (no principal)</td><td>$146/mo</td><td>Never paid off</td><td>∞</td><td>∞</td></tr>
+        </table>
+        <p style="font-size:.82rem;color:var(--muted)">*Income-driven payment varies by income. At $45,000/year salary, IBR payment is approximately $150–175/month. Assumes 6.5% APR.</p>
+
+        <h3>The Payday Loan: Financial Quicksand</h3>
+        <p>A payday loan lets you borrow $400 and repay $460 in two weeks. That sounds manageable. Annualized, that's 391% APR. If you can't repay in two weeks — which most borrowers can't — the loan rolls over, adding fees each cycle. A $400 emergency can become $1,600 of debt in four months. There is almost always a better option.</p>
+
+        <div class="yn-box" id="yn-box">
+          <div class="yn-title" id="yn-title">Your Character's Loan Snapshot</div>
+          <div class="yn-grid">
+            <div class="yn-item"><div class="yn-val" id="yn-sub">—</div><div class="yn-label">Annual Subsidized Aid</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-grant">—</div><div class="yn-label">Expected Grant Aid</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-grad-debt">—</div><div class="yn-label">Est. Debt at Graduation</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-monthly-pmt">—</div><div class="yn-label">Monthly Payment (10 yr)</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-salary">—</div><div class="yn-label">Est. Starting Salary</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-dti">—</div><div class="yn-label">Debt-to-Income Ratio</div></div>
+          </div>
+        </div>
+        <p style="font-size:.82rem;color:var(--muted)">Estimates assume 4 years of college or equivalent. Actual aid varies by school, state, and FAFSA filing. DTI is the percentage of gross monthly income that goes to debt payments — under 15% is manageable; above 20% is a warning sign.</p>
+      </div>
+    </div>
+
+    <div style="background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin-bottom:1.25rem">
+      <div style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:.35rem">Check Your Understanding</div>
+      <div style="font-size:.85rem;opacity:.8">Three questions. All correct to proceed.</div>
+    </div>
+
+    <div class="qcard" id="qcard-0">
+      <div class="qnum">Question 1 of 3</div>
+      <div class="qq">What is the key difference between a subsidized and an unsubsidized federal student loan?</div>
+      <div class="qopts" id="qopts-0">
+        <button class="qopt" data-q="0" data-a="false">Subsidized loans have lower interest rates</button>
+        <button class="qopt" data-q="0" data-a="true">Subsidized loans don't accrue interest while you're enrolled at least half-time — the government pays it</button>
+        <button class="qopt" data-q="0" data-a="false">Unsubsidized loans are only for graduate students</button>
+        <button class="qopt" data-q="0" data-a="false">Subsidized loans have longer repayment terms</button>
+      </div>
+      <div class="qfb" id="qfb-0"></div>
+    </div>
+
+    <div class="qcard" id="qcard-1" style="display:none">
+      <div class="qnum">Question 2 of 3</div>
+      <div class="qq">You borrow $27,000 in federal student loans at 6.5% APR. On the standard 10-year repayment plan, approximately what is your monthly payment?</div>
+      <div class="qopts" id="qopts-1">
+        <button class="qopt" data-q="1" data-a="false">About $150/month</button>
+        <button class="qopt" data-q="1" data-a="false">About $225/month</button>
+        <button class="qopt" data-q="1" data-a="true">About $305/month</button>
+        <button class="qopt" data-q="1" data-a="false">About $500/month</button>
+      </div>
+      <div class="qfb" id="qfb-1"></div>
+    </div>
+
+    <div class="qcard" id="qcard-2" style="display:none">
+      <div class="qnum">Question 3 of 3</div>
+      <div class="qq">Which of the following is considered "good debt"?</div>
+      <div class="qopts" id="qopts-2">
+        <button class="qopt" data-q="2" data-a="false">A payday loan at 391% APR to cover rent</button>
+        <button class="qopt" data-q="2" data-a="false">A credit card balance at 24% APR</button>
+        <button class="qopt" data-q="2" data-a="true">A federal student loan financing a degree in a field with strong earning potential</button>
+        <button class="qopt" data-q="2" data-a="false">A personal loan to buy a gaming PC</button>
+      </div>
+      <div class="qfb" id="qfb-2"></div>
+    </div>
+
+    <div id="quiz-complete" style="display:none">
+      <div class="card" style="background:var(--green-bg);border:1px solid #A8D5A8;text-align:center">
+        <div style="font-size:1.8rem;margin-bottom:.5rem">✓</div>
+        <div style="font-weight:700;color:var(--green);font-size:1.05rem;margin-bottom:.35rem">Reading complete.</div>
+        <div style="font-size:.87rem;color:var(--muted)" id="quiz-summary"></div>
+      </div>
+      <button class="btn btn-primary btn-full btn-start" id="btn-start-sim" style="margin-top:.75rem">Start the Simulation →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-sim" style="display:none">
+  <div id="main" class="container" style="padding-top:1.25rem">
+    <div id="dashboard">
+      <div class="drow">
+        <div class="ditem"><div class="dlabel">Savings</div><div class="dval" id="d-savings">$—</div></div>
+        <div class="ditem"><div class="dlabel">Financial Health</div><div class="dval" id="d-fh">—</div><div class="btrack"><div class="bfill" id="d-fh-bar" style="width:50%"></div></div></div>
+        <div class="ditem"><div class="dlabel">Total Loans</div><div class="dval sm" id="d-loans">$0</div></div>
+        <div class="ditem"><div class="dlabel">Monthly Pmt (est.)</div><div class="dval sm" id="d-pmt">—</div></div>
+      </div>
+    </div>
+    <div class="card" id="round-card"></div>
+    <div id="consequence-card">
+      <div id="cq-area"><div class="cbanner" id="con-banner"><div class="ctitle" id="con-title"></div><div class="ctext" id="con-text"></div></div></div>
+      <div id="save-panel">
+        <div class="stitle">💾 Save Your Progress</div>
+        <div class="ssub">Copy this into your Google Doc before closing the browser.</div>
+        <textarea id="save-out" readonly></textarea>
+        <div class="sbtns">
+          <button class="btn btn-secondary btn-sm" id="save-gen-btn">Refresh Snapshot</button>
+          <button class="btn btn-primary btn-sm" id="save-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="next-btn" style="margin-top:.75rem">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-final" style="display:none">
+  <div class="phase-hdr"><div class="eyebrow">Lesson 6 Complete</div><h1 class="phase-title">Debt &amp; Loan Report</h1><p class="phase-sub">Your loan decisions and what they cost at graduation.</p></div>
+  <div class="container">
+    <div class="fsc" id="final-card"></div>
+    <div class="card"><div class="card-title">Decision Log</div><div id="f-log"></div></div>
+    <div class="ref-card">
+      <div class="card-title" style="margin-bottom:1rem">Reflection Questions</div>
+      <div class="ref-item rq"><div class="ref-q">1. What's the difference between a subsidized and unsubsidized student loan in your own words? Why does paying the interest during school matter?</div><textarea class="ref-ta" id="ref1" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">2. Based on <span class="ref-cn"></span>'s loan total and expected salary, is their debt-to-income ratio manageable? What does that tell you about the relationship between borrowing and career choice?</div><textarea class="ref-ta" id="ref2" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">3. A payday loan charges $60 to borrow $400 for two weeks. Why is this "good debt" or "bad debt"? What would be a better alternative in a true emergency?</div><textarea class="ref-ta" id="ref3" placeholder="Write your answer here..."></textarea></div>
+    </div>
+    <div class="exp-sec">
+      <div class="exp-title">🪪 Updated Character Passport + Lesson 6 Export</div>
+      <div class="exp-sub">Copy everything below into your Google Doc under a "Lesson 6" heading. Update the Passport block at the top. You'll need this for Lesson 7.</div>
+      <textarea id="export-out" readonly></textarea>
+      <div style="display:flex;gap:.75rem;margin-top:.85rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="export-gen-btn">Generate Passport &amp; Export</button>
+        <button class="btn btn-secondary" id="export-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+      </div>
+    </div>
+    <div class="nlcard">
+      <div style="font-weight:700;color:var(--navy-dark);margin-bottom:.35rem">Up Next: Lesson 7 — Inflation &amp; Investing</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">Why keeping cash loses value over time — and what to do about it. Stocks, index funds, and the reason starting at 20 beats starting at 30. Bring your Passport.</div>
+      <a href="lesson-07.html" class="btn btn-primary btn-sm">Go to Lesson 7 →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const TIERS={
+  1:{label:'Tight',income:175,grant:6500,subsidized:3500,unsubsidized:2000,workstudy:2500,annualGap:8000},
+  2:{label:'Managing',income:275,grant:3000,subsidized:3500,unsubsidized:2000,workstudy:2000,annualGap:5500},
+  3:{label:'Comfortable',income:375,grant:1000,subsidized:3500,unsubsidized:2000,workstudy:0,annualGap:3500}
+};
+const CAREER_SALARIES={high:65000,passion:42000,trade:55000,work:38000,'':45000};
+const QE=[
+  {ok:'Correct — on subsidized loans, the federal government pays the interest while you\'re enrolled at least half-time. On unsubsidized, interest accrues immediately.',bad:'The key difference is who pays the interest during school. Subsidized: the government pays it. Unsubsidized: it accrues and capitalizes into your principal. Same rate, different cost.'},
+  {ok:'Correct — $27,000 at 6.5% over 10 years is approximately $305/month. Total paid: $36,600. Total interest: $9,600.',bad:'Use this formula: $27,000 at 6.5% APR over 10 years. The standard monthly payment is approximately $305. This is a significant budget item — roughly 10% of take-home pay on a $45K starting salary.'},
+  {ok:'Correct — a federal student loan financing education with strong earning potential is the classic definition of good debt: it creates future income that exceeds its cost.',bad:'Good debt finances an asset or investment that generates returns — like education. Payday loans, credit card balances, and consumer purchases don\'t generate returns. They just cost money.'}
+];
+let char={studentName:'',charName:'',tier:0,tierLabel:'',savings:0,careerPath:'',missedPayment:false};
+let state={};
+let quizScore=0,currentQ=0,currentRound=0,log=[],selTier=0;
+const ppFlags={career:null,missed:null};
+const $=id=>document.getElementById(id);
+function show(id){const e=$(id);if(e)e.style.display='block';}
+function hide(id){const e=$(id);if(e)e.style.display='none';}
+function fmt(n){return '$'+Math.round(n).toLocaleString();}
+function clamp(n,a,b){return Math.max(a,Math.min(b,n));}
+
+function monthlyPayment(principal,annualRate,years){
+  if(principal<=0)return 0;
+  const r=annualRate/12,n=years*12;
+  return principal*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+}
+
+function initState(){
+  if(!char.tier)char.tier=1;
+  if(!char.charName)char.charName='Alex';
+  const t=TIERS[char.tier]||TIERS[1];
+  state={
+    savings:char.savings||t.income*2,
+    income:t.income,
+    score:100,fh:55,
+    missedPayment:char.missedPayment,
+    careerPath:char.careerPath,
+    fafsaTiming:'',
+    subsidizedLoan:0,
+    unsubsidizedLoan:0,
+    privateLoan:0,
+    capitalizedInterest:0,
+    paydayLoan:0,
+    paydayLoanCost:0,
+    workedForGap:false,
+    repaymentPlan:'standard',
+    payingInterestDuringSchool:false,
+    grantReceived:0,
+    totalLoan:0,
+    monthlyPmt:0,
+    startingSalary:CAREER_SALARIES[char.careerPath]||45000
+  };
+  log=[];
+}
+
+function totalLoans(){
+  return state.subsidizedLoan+state.unsubsidizedLoan+state.privateLoan+state.capitalizedInterest+state.paydayLoan;
+}
+
+function updateDash(){
+  $('d-savings').textContent=fmt(state.savings);
+  $('d-fh').textContent=state.fh+'/100';
+  const pct=clamp(state.fh,0,100);
+  const bar=$('d-fh-bar');
+  bar.style.width=pct+'%';
+  bar.style.background=pct>=60?'var(--green)':pct>=35?'#C49A1A':'var(--red)';
+  const tl=totalLoans();
+  $('d-loans').textContent=fmt(tl);
+  $('d-loans').style.color=tl>30000?'var(--red)':tl>15000?'#C49A1A':'inherit';
+  const pmt=tl>0?Math.round(monthlyPayment(tl,0.065,10)):0;
+  $('d-pmt').textContent=pmt>0?fmt(pmt)+'/mo':'No loans yet';
+  $('s-name').textContent=char.charName;
+}
+function updateSticky(t){$('s-round').textContent=t;$('sticky').className='on';}
+
+$('name-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-pp0').click();});
+$('inp-cname').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-pp1').click();});
+
+$('btn-pp0').onclick=function(){
+  const n=$('name-input').value.trim();if(!n){$('name-input').focus();return;}
+  char.studentName=n;hide('pp0');show('pp1');
+};
+[1,2,3].forEach(t=>{
+  $('t-btn-'+t).onclick=function(){
+    document.querySelectorAll('.tier-opt').forEach(el=>el.classList.remove('selected'));
+    this.classList.add('selected');selTier=t;checkReady();
+  };
+});
+document.querySelectorAll('.tgl').forEach(btn=>{
+  btn.onclick=function(){
+    const g=this.dataset.grp;
+    document.querySelectorAll('.tgl[data-grp="'+g+'"]').forEach(el=>el.classList.remove('on'));
+    this.classList.add('on');ppFlags[g]=this.dataset.val;checkReady();
+  };
+});
+function checkReady(){
+  const cn=$('inp-cname').value.trim();
+  const ok=selTier&&cn&&ppFlags.career!==null&&ppFlags.missed!==null;
+  const b=$('btn-pp1');b.disabled=!ok;if(ok)b.textContent='Continue →';
+}
+$('inp-cname').addEventListener('input',checkReady);
+
+$('btn-pp1').onclick=function(){
+  const cn=$('inp-cname').value.trim();if(!cn||!selTier)return;
+  char.charName=cn;char.tier=selTier;char.tierLabel=TIERS[selTier].label;
+  char.savings=parseInt($('inp-savings').value)||TIERS[selTier].income*2;
+  char.careerPath=ppFlags.career||'';
+  char.missedPayment=ppFlags.missed==='true';
+  buildConfirm();hide('pp1');show('pp2');
+};
+function buildConfirm(){
+  const t=TIERS[char.tier];
+  const sal=CAREER_SALARIES[char.careerPath]||45000;
+  const estDebt=t.annualGap*2;
+  const pmt=Math.round(monthlyPayment(estDebt,0.065,10));
+  const dti=Math.round(pmt/(sal/12)*100);
+  $('char-confirm-box').innerHTML=`<div class="char-box"><div class="cb-name">${char.charName}</div><div class="cb-tag">Lesson 6 Entry · Tier ${char.tier} — ${char.tierLabel}</div><div class="cb-grid"><div class="cb-stat"><div class="cb-label">Savings</div><div class="cb-val">${fmt(char.savings)}</div></div><div class="cb-stat"><div class="cb-label">Career Path</div><div class="cb-val">${char.careerPath||'Not set'}</div></div><div class="cb-stat"><div class="cb-label">Est. Starting Salary</div><div class="cb-val">${fmt(sal)}/yr</div></div><div class="cb-stat"><div class="cb-label">Est. Annual Aid Gap</div><div class="cb-val">${fmt(t.annualGap)}/yr</div></div></div></div>`;
+}
+$('btn-pp2').onclick=function(){hide('pp2');startReading();};
+
+function startReading(){
+  const t=TIERS[char.tier];
+  const sal=CAREER_SALARIES[char.careerPath]||45000;
+  const estDebt=t.annualGap*3;
+  const pmt=Math.round(monthlyPayment(estDebt,0.065,10));
+  const dti=Math.round(pmt/(sal/12)*100);
+  $('yn-title').textContent=char.charName+"'s Loan Snapshot";
+  $('yn-sub').textContent=fmt(t.subsidized);
+  $('yn-grant').textContent=fmt(t.grant);
+  $('yn-grad-debt').textContent=fmt(estDebt)+'*';
+  $('yn-monthly-pmt').textContent=fmt(pmt)+'/mo';
+  $('yn-salary').textContent=fmt(sal)+'/yr';
+  $('yn-dti').textContent=dti+'% of monthly income';
+  $('yn-dti').style.color=dti>20?'var(--red)':dti>15?'#C49A1A':'var(--green)';
+  show('phase-read');
+}
+
+document.querySelectorAll('.qopt').forEach(btn=>{
+  btn.onclick=function(){
+    const q=parseInt(this.dataset.q);if(q!==currentQ)return;
+    const opts=document.querySelectorAll('#qopts-'+q+' .qopt');
+    const fb=$('qfb-'+q);const correct=this.dataset.a==='true';
+    opts.forEach(o=>o.disabled=true);
+    this.className='qopt '+(correct?'correct':'incorrect');
+    fb.className='qfb show '+(correct?'ok':'bad');
+    if(correct){
+      quizScore++;
+      fb.innerHTML=`✓ ${QE[q].ok} <button class="btn btn-primary btn-sm" id="qnext-${q}" style="margin-top:.6rem;display:block">${q<2?'Next Question →':'See Results →'}</button>`;
+      $('qnext-'+q).onclick=()=>advQ(q);
+    } else {
+      fb.innerHTML=`✗ ${QE[q].bad} <button class="btn btn-secondary btn-sm" id="qretry-${q}" style="margin-top:.6rem;display:block">Try Again</button>`;
+      $('qretry-'+q).onclick=()=>retryQ(q);
+    }
+  };
+});
+function retryQ(q){document.querySelectorAll('#qopts-'+q+' .qopt').forEach(o=>{o.disabled=false;o.className='qopt';});$('qfb-'+q).className='qfb';}
+function advQ(q){
+  if(q<2){hide('qcard-'+q);currentQ=q+1;show('qcard-'+currentQ);}
+  else{hide('qcard-2');$('quiz-summary').textContent=`You got ${quizScore} out of 3. `+(quizScore===3?'Perfect. Now navigate it.':quizScore===2?'Solid — the sim fills in the rest.':'Use the simulation to see these concepts in action.');show('quiz-complete');}
+}
+$('btn-start-sim').onclick=function(){hide('phase-read');initState();startSim();};
+
+const ROUNDS=[
+  {month:'October · Senior Year of High School',title:'Filing the FAFSA',noGood:false,
+   situation:()=>`It's October 1st — the day the FAFSA opens. ${char.charName} knows college applications are due soon. Filing the FAFSA now vs. waiting has real financial consequences, especially for state aid programs with early deadlines.`,
+   context:'Aid is often first-come, first-served. Many state programs have deadlines as early as February. Filing October 1 maximizes eligibility. Filing in January still works for federal aid. Not filing at all means no federal grants, no subsidized loans, no work-study.',
+   extra:null,
+   options:[
+    {label:'File FAFSA on October 1 — the first day it opens',detail:'Maximum aid eligibility. State deadlines met. Best possible position.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{state.fafsaTiming='early';const t=TIERS[char.tier];state.grantReceived=t.grant;state.score+=12;state.fh+=8;log.push(`FAFSA: Filed October 1 — maximum aid eligibility, ${fmt(t.grant)} in grants expected`);return{type:'ok',title:'Best financial decision of the college process.',text:`${char.charName} filed on October 1. State and federal aid applications are in early, before any deadline. The expected grant package is ${fmt(TIERS[char.tier].grant)}/year — money that never has to be repaid. This one action can be worth tens of thousands of dollars over four years.`};}},
+    {label:'File in January — after applications are in',detail:'Still gets federal aid. May miss some state deadlines.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.fafsaTiming='late';const t=TIERS[char.tier];state.grantReceived=Math.round(t.grant*.7);state.score+=5;state.fh+=3;log.push(`FAFSA: Filed January — missed some state deadlines, ${fmt(state.grantReceived)} in grants (reduced)`);return{type:'warning',title:'Federal aid secured — some state money missed.',text:`Filing in January still qualifies for federal Pell Grants and federal loans. But several state aid programs with October–January deadlines may have run out of funds. Grant aid is approximately 30% lower than it would have been filing in October.`};}},
+    {label:"File in March — after everything else settles",detail:'Will likely miss state deadlines and some institutional aid.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.fafsaTiming='very_late';const t=TIERS[char.tier];state.grantReceived=Math.round(t.grant*.4);state.score-=3;state.fh-=3;log.push(`FAFSA: Filed March — significant aid loss, ${fmt(state.grantReceived)} in grants (heavily reduced)`);return{type:'danger',title:'Late filing cost real money.',text:`Filing in March means most state grant programs are already closed. Institutional aid at many schools is already allocated. Grant aid is down significantly. More of the college cost will be covered by loans instead of free money — and those loans carry interest.`};}},
+    {label:"Skip FAFSA — assume the family earns too much to qualify",detail:'No application means no eligibility — even for loans with better terms.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.fafsaTiming='skip';state.grantReceived=0;state.score-=15;state.fh-=10;log.push('FAFSA: Not filed — zero federal aid eligibility, all loans must be private');return{type:'danger',title:'The most expensive assumption in higher education.',text:`${char.charName} assumed they don't qualify — and didn't check. Families earning up to $80,000/year often receive meaningful aid. By not filing, ${char.charName} has no access to Pell Grants, subsidized loans, or federal work-study. Any borrowing will now require private loans at worse terms.`};}}
+   ]
+  },
+  {month:'March · Aid Award Letters',title:'Understanding the Aid Package',noGood:false,
+   situation:()=>{
+    const t=TIERS[char.tier];
+    const skip=state.fafsaTiming==='skip';
+    const late=state.fafsaTiming==='late'||state.fafsaTiming==='very_late';
+    const sub=skip?0:t.subsidized;
+    const unsub=skip?0:t.unsubsidized;
+    const grant=state.grantReceived;
+    const ws=skip||late?0:t.workstudy;
+    return `The financial aid offer arrived. Annual package for ${char.charName}: ${skip?'No federal aid available — FAFSA not filed. Only private loans offered.':'Grant: '+fmt(grant)+' · Work-Study: '+fmt(ws)+' · Subsidized Loan: '+fmt(sub)+' · Unsubsidized Loan: '+fmt(unsub)}. Which parts should be accepted?`;
+   },
+   context:'Grants and work-study are always better than loans. Among loans, subsidized beats unsubsidized. Private loans are last resort. The goal: minimize the borrowed amount, especially unsubsidized.',
+   extra:()=>{
+    const t=TIERS[char.tier];
+    const skip=state.fafsaTiming==='skip';
+    const late=state.fafsaTiming==='late'||state.fafsaTiming==='very_late';
+    const sub=skip?0:t.subsidized;
+    const unsub=skip?0:t.unsubsidized;
+    const grant=state.grantReceived;
+    const ws=skip||late?0:t.workstudy;
+    if(skip)return '<div class="ctxbox" style="background:var(--red-bg);border:1px solid #EEB8B8;color:var(--red)"><strong>No FAFSA on file.</strong> Only private loans available — higher rates, no income-driven repayment, no forgiveness options.</div>';
+    return `<div class="aid-pkg"><div class="aid-hdr">📋 Annual Aid Package — ${char.charName}</div><div class="aid-row"><span>Pell / Institutional Grant</span><span>${fmt(grant)} <span class="aid-type aid-free">FREE MONEY</span></span></div><div class="aid-row"><span>Federal Work-Study</span><span>${fmt(ws)} <span class="aid-type aid-work">EARNED</span></span></div><div class="aid-row"><span>Subsidized Loan (5.5%)</span><span>${fmt(sub)} <span class="aid-type aid-loan">LOAN</span></span></div><div class="aid-row"><span>Unsubsidized Loan (6.5%)</span><span>${fmt(unsub)} <span class="aid-type aid-usloan">LOAN+INTEREST</span></span></div><div class="aid-row"><span><strong>Total Package</strong></span><span><strong>${fmt(grant+ws+sub+unsub)}/yr</strong></span></div></div>`;
+   },
+   options:[
+    {label:'Accept grants + work-study + subsidized loans only — decline unsubsidized',detail:'Best financial structure. Live within what\'s affordable.',tag:'savvy',unavail:()=>state.fafsaTiming==='skip'?'No federal aid available — FAFSA not filed.':null,
+     apply:()=>{const t=TIERS[char.tier];state.subsidizedLoan+=t.subsidized;state.grantReceived=state.grantReceived||t.grant;state.score+=12;state.fh+=8;log.push(`Aid: Accepted sub loans only (+${fmt(t.subsidized)}/yr), declined unsubsidized`);return{type:'ok',title:'Optimal structure.',text:`${char.charName} accepted every dollar of free money and only the loans where the government pays interest during school. The unsubsidized loan was declined — that interest would have been capitalizing during four years of enrollment. This is the financially optimal choice.`};}},
+    {label:'Accept everything offered — including unsubsidized',detail:'Cover as much of school as possible. Worry about repayment later.',tag:'risky',unavail:()=>state.fafsaTiming==='skip'?'No federal aid available.':null,
+     apply:()=>{const t=TIERS[char.tier];state.subsidizedLoan+=t.subsidized;state.unsubsidizedLoan+=t.unsubsidized;state.grantReceived=state.grantReceived||t.grant;state.score-=3;state.fh-=2;log.push(`Aid: Accepted all including unsubsidized (+${fmt(t.subsidized+t.unsubsidized)}/yr loans)`);return{type:'warning',title:'More coverage — more interest accruing.',text:`All aid accepted. The unsubsidized loan will accrue interest during school. On ${fmt(t.unsubsidized)}/year over four years, that\'s approximately ${fmt(Math.round(t.unsubsidized*0.065*4))} in capitalized interest before repayment even starts.`};}},
+    {label:'Accept grants and work-study only — take no loans',detail:'Maximize free money. Cover any remaining gap another way.',tag:'disciplined',unavail:()=>state.fafsaTiming==='skip'?'No federal aid available.':null,
+     apply:()=>{const t=TIERS[char.tier];state.grantReceived=state.grantReceived||t.grant;state.workedForGap=true;state.score+=8;state.fh+=5;log.push('Aid: Accepted grants and work-study only — zero loans this year');return{type:'ok',title:'Zero-debt approach — requires gap coverage.',text:`${char.charName} took no loans. The remaining gap must be covered by working, family contributions, or additional scholarships. This is ambitious — and it means graduating with zero federal debt. The constraint is real: covering the gap requires significant effort.`};}},
+    {label:'Take private loans to cover everything',detail:'Private lender at "competitive rates." Sounds easy.',tag:'risky',unavail:()=>null,
+     apply:()=>{const t=TIERS[char.tier];const pvt=state.fafsaTiming==='skip'?t.annualGap:Math.round(t.annualGap*.4);state.privateLoan+=pvt;state.score-=12;state.fh-=8;log.push(`Aid: Took private loans ${fmt(pvt)}/yr — worse terms, no federal protections`);return{type:'danger',title:'Private loans are the wrong tool.',text:`Private loans lack income-driven repayment, loan forgiveness programs, and deferment protections. Variable rates can rise. Credit checks during college are tough. Federal loans should always be exhausted first. Private loans for amounts federal aid could cover is one of the most expensive financial mistakes a college student makes.`};}}
+   ]
+  },
+  {month:'August · Before Freshman Year',title:'Unsubsidized Interest — Pay or Capitalize?',noGood:true,
+   situation:()=>{
+    const unsub=state.unsubsidizedLoan||TIERS[char.tier].unsubsidized;
+    const monthlyInt=Math.round(unsub*0.065/12);
+    return `${char.charName} has unsubsidized loans accruing interest at 6.5% APR. Every month in school, interest adds approximately ${fmt(monthlyInt)} to the balance. Over four years, that's approximately ${fmt(monthlyInt*48)} in capitalized interest if nothing is paid. Both options have real costs.`;
+   },
+   context:'⚠️ No perfectly good option. Paying the interest monthly keeps the balance clean but reduces monthly cash. Letting it capitalize means a larger loan balance at graduation — paying interest on interest.',
+   extra:null,
+   options:[
+    {label:'Pay the interest monthly during school',detail:()=>{ const u=state.unsubsidizedLoan||TIERS[char.tier].unsubsidized; const mi=Math.round(u*0.065/12); return `${fmt(mi)}/month keeps principal from growing. Over 4 years: ${fmt(mi*48)} total, but principal stays at ${fmt(u)}.`; },tag:'disciplined',unavail:()=>null,
+     apply:()=>{
+      const u=state.unsubsidizedLoan||TIERS[char.tier].unsubsidized;
+      const monthly=Math.round(u*0.065/12);const total4yr=monthly*48;
+      state.savings-=Math.min(state.savings,total4yr*.25);
+      state.payingInterestDuringSchool=true;state.score+=10;state.fh+=7;
+      log.push(`Unsubsidized interest: Paying ${fmt(monthly)}/mo during school — principal protected`);
+      return{type:'ok',title:'The right financial move — real sacrifice.',text:`${char.charName} pays ${fmt(monthly)} every month during school. The principal never grows. At graduation, the loan balance is exactly what was borrowed. The monthly payments during school cost ${fmt(total4yr)} over four years — but save significantly more in long-run interest.`};
+     }},
+    {label:'Let the interest capitalize — pay it all after graduation',detail:'$0 during school. Higher balance at graduation.',tag:'risky',unavail:()=>null,
+     apply:()=>{
+      const u=state.unsubsidizedLoan||TIERS[char.tier].unsubsidized;
+      const capInterest=Math.round(u*0.065*4);
+      state.capitalizedInterest+=capInterest;state.score-=5;state.fh-=3;
+      log.push(`Unsubsidized interest: Let capitalize — ${fmt(capInterest)} added to principal at graduation`);
+      return{type:'warning',title:'No cost now — real cost later.',text:`${char.charName} pays nothing during school. But ${fmt(capInterest)} in interest is added to the loan principal at graduation. This amount now earns interest itself — paying interest on interest. The 10-year repayment bill just grew by approximately ${fmt(Math.round(monthlyPayment(capInterest,0.065,10)*120))}.`};
+     }},
+    {label:'Pay the interest at the end of each semester in a lump sum',detail:'Twice a year instead of monthly. Same mathematical outcome, different cash flow.',tag:'balanced',unavail:()=>null,
+     apply:()=>{
+      const u=state.unsubsidizedLoan||TIERS[char.tier].unsubsidized;
+      const semiAnn=Math.round(u*0.065/2);
+      state.payingInterestDuringSchool=true;state.score+=8;state.fh+=5;
+      log.push(`Unsubsidized interest: Paying semiannually (${fmt(semiAnn)}/semester) — principal stays flat`);
+      return{type:'ok',title:'Same result — slightly less frequent.',text:`Twice-yearly lump sum payments keep the principal from capitalizing. Mathematically equivalent to monthly — marginally less convenient but achieves the same outcome. The principal balance stays flat throughout school.`};
+     }},
+    {label:'Request a subsidized loan conversion — the interest shouldn\'t capitalize',detail:'Ask financial aid to reclassify or reduce unsubsidized portion.',tag:'savvy',unavail:()=>state.subsidizedLoan>=TIERS[char.tier].subsidized?'Already maximized subsidized loans.':null,
+     apply:()=>{
+      const t=TIERS[char.tier];
+      const shift=Math.min(state.unsubsidizedLoan||t.unsubsidized,t.subsidized-state.subsidizedLoan);
+      if(shift>0){state.subsidizedLoan+=shift;state.unsubsidizedLoan=Math.max(0,state.unsubsidizedLoan-shift);}
+      state.score+=10;state.fh+=6;
+      log.push('Unsubsidized interest: Requested and received loan type conversion — more subsidized');
+      return{type:'ok',title:'Always worth asking.',text:`The financial aid office converted a portion of unsubsidized to subsidized — meaning the government now pays that interest during school. Not every school allows this, and not every situation qualifies. But the ask takes 10 minutes and can save hundreds of dollars.`};
+     }}
+   ]
+  },
+  {month:'January · Sophomore Year',title:'Work vs. Borrow to Cover the Gap',noGood:false,
+   situation:()=>{const t=TIERS[char.tier]; const gap=Math.round(t.annualGap*.4); return `There's a ${fmt(gap)} funding gap for the spring semester. Grants and work-study were allocated in the fall package. The options: work additional hours, borrow more, or find another path.`;},
+   context:'Every dollar borrowed now costs approximately $1.33 repaid over 10 years (at 6.5% APR). Every dollar earned now costs time but not money. The trade-off is real in both directions.',
+   extra:null,
+   options:[
+    {label:'Work additional hours to cover the gap',detail:'Earn it. Don\'t borrow it. Time cost is real, interest cost is zero.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{const t=TIERS[char.tier];const gap=Math.round(t.annualGap*.4);state.savings+=Math.round(gap*.5);state.workedForGap=true;state.score+=10;state.fh+=7;log.push(`Gap: Worked to cover ${fmt(gap)} gap — no additional loans`);return{type:'ok',title:'Every dollar earned saves $1.33 in repayment.',text:`${char.charName} picked up extra shifts. The gap is covered without adding to the loan balance. Working during college has a real opportunity cost — time. But the financial cost of $0 beats the loan option at every interest rate.`};}},
+    {label:'Take additional unsubsidized loans',detail:()=>{const t=TIERS[char.tier];const gap=Math.round(t.annualGap*.4);const pmt=Math.round(monthlyPayment(gap,0.065,10));return `Borrow ${fmt(gap)}. After graduation: +${fmt(pmt)}/month to repayment for 10 years.`;},tag:'risky',unavail:()=>null,
+     apply:()=>{const t=TIERS[char.tier];const gap=Math.round(t.annualGap*.4);state.unsubsidizedLoan+=gap;state.score-=5;state.fh-=3;log.push(`Gap: Borrowed additional ${fmt(gap)} — unsubsidized, adds to repayment`);return{type:'warning',title:'Convenient now — expensive later.',text:`${fmt(gap)} added to unsubsidized loan balance. At graduation, total debt grows. Monthly repayment payment increases. The convenience of not working is real — but borrowing for living expenses that generate no return is bad debt by definition.`};}},
+    {label:'Apply for emergency scholarships and grants',detail:'Many schools and nonprofits offer in-semester emergency aid. Takes 1–2 hours to apply.',tag:'savvy',unavail:()=>null,
+     apply:()=>{const grant=Math.round(TIERS[char.tier].annualGap*.2);state.grantReceived+=grant;state.savings+=grant*.5;state.score+=8;state.fh+=5;log.push(`Gap: Applied for emergency grants — received ${fmt(grant)}`);return{type:'ok',title:'Free money that most students never apply for.',text:`${char.charName} found and applied for emergency grants — from the school, a community foundation, and a professional association. ${fmt(grant)} received. Time invested: about two hours. Return: free money that reduces loan dependency. Most students don\'t know these funds exist.`};}},
+    {label:'Ask family for help with the gap',detail:'Family contribution toward the semester gap.',tag:'social',unavail:()=>null,
+     apply:()=>{const gap=Math.round(TIERS[char.tier].annualGap*.4);state.savings+=Math.round(gap*.6);state.score+=6;state.fh+=4;log.push(`Gap: Family contributed toward ${fmt(gap)} gap`);return{type:'ok',title:'Family support — real and legitimate.',text:`Family covered part of the gap. This reduces loan dependency and the long-term interest burden. The question for the future: is this sustainable every semester, or is it a one-time bridge?`};}}
+   ]
+  },
+  {month:'Fall · Sophomore Year',title:'The Private Loan Temptation',noGood:false,
+   situation:()=>`A private lender targets ${char.charName} with an email: "Student loans from 4.9%* variable rate — better than federal!" The asterisk leads to: *rate may increase with market. Federal unsubsidized loans are 6.5% fixed. Is the private loan actually better?`,
+   context:'Variable rates start low and can rise significantly. Federal loans offer income-driven repayment, forgiveness programs, deferment, and fixed rates. Private loans offer none of these. "4.9%" can become 9%, 12%, or higher when interest rates rise.',
+   extra:null,
+   options:[
+    {label:'Stay with federal loans — fixed rates and protections matter',detail:'6.5% fixed. Guaranteed income-driven repayment. Forgiveness programs. No variable rate risk.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.score+=10;state.fh+=7;log.push('Private loan: Declined — kept federal loan structure and protections');return{type:'ok',title:'Understanding the fine print.',text:`${char.charName} recognized the asterisk problem: a 4.9% variable rate is a starting rate, not a guaranteed rate. Federal loans at 6.5% are fixed forever, with income protection if a job falls through. Private loans have none of that. The federal loan is the better deal.`};}},
+    {label:'Switch to the private loan — 4.9% sounds better',detail:'Lower start rate, no federal protections, variable.',tag:'risky',unavail:()=>null,
+     apply:()=>{const swAmt=Math.round((state.subsidizedLoan+state.unsubsidizedLoan)*.3);state.privateLoan+=swAmt;state.subsidizedLoan=Math.max(0,state.subsidizedLoan-Math.round(swAmt*.5));state.score-=10;state.fh-=7;log.push(`Private loan: Switched ${fmt(swAmt)} to variable-rate private — lost federal protections`);return{type:'danger',title:'The asterisk always means something.',text:`The private loan looks cheaper at 4.9%. But variable rates can rise with the federal funds rate. More importantly, private loans don\'t qualify for income-driven repayment — if ${char.charName} graduates into a low-paying job or faces unemployment, there\'s no safety valve. Federal loans have one.`};}},
+    {label:'Research both options before deciding',detail:'Compare terms, read the fine print, talk to the financial aid office.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.score+=7;state.fh+=5;log.push('Private loan: Researched both options — made informed choice to stay federal');return{type:'ok',title:'Due diligence on a major financial decision.',text:`${char.charName} spent an hour comparing the offers. Federal: 6.5% fixed, income protection, forgiveness eligible. Private: 4.9% variable, no protections. After reading the terms, the answer was clear. Most people sign financial documents they haven\'t read. This wasn\'t one of them.`};}},
+    {label:'Mix both — take private for some, federal for rest',detail:'Diversify the loan types. Balance variable and fixed.',tag:'risky',unavail:()=>null,
+     apply:()=>{const pvt=Math.round(TIERS[char.tier].unsubsidized*.5);state.privateLoan+=pvt;state.score-=4;state.fh-=3;log.push(`Private loan: Mixed — ${fmt(pvt)} in private loans added`);return{type:'warning',title:'Unnecessary complexity.',text:`Adding private loans to federal creates two separate servicers, two sets of terms, two different repayment systems. The federal rate is fixed and comes with protections. There is very rarely a reason to mix private into an otherwise federal loan structure.`};}}
+   ]
+  },
+  {month:'Summer · Between Sophomore and Junior Year',title:'The Payday Loan Trap',noGood:true,
+   situation:()=>`The summer job fell through. ${char.charName} is $450 short on a medical bill that can\'t wait. A payday loan storefront offers "$450 now, repay $517 in two weeks." A credit union emergency loan offers $450 at 18% APR over 6 months. Neither is comfortable. Both have real costs.`,
+   context:'⚠️ No good option. The payday loan has a 391% equivalent APR. The credit union loan costs real interest but at a manageable rate. Understanding the difference is the lesson.',
+   extra:()=>`<div class="payday-compare"><div class="pc-title">Real Cost Comparison on $450</div><div class="pc-row"><span>Payday loan fee</span><span style="color:var(--red)">$67 (for 2 weeks)</span></div><div class="pc-row"><span>Payday loan APR equivalent</span><span style="color:var(--red)">391% APR</span></div><div class="pc-row"><span>If rolled over twice (6 weeks)</span><span style="color:var(--red)">$201 in fees on $450</span></div><div class="pc-row"><span>Credit union loan — 6 months at 18%</span><span>Total interest: $24</span></div><div class="pc-row"><span>Monthly payment (credit union)</span><span>$78/month for 6 months</span></div><div class="pc-row"><span>Cost difference</span><span style="font-weight:700;color:var(--green)">Credit union saves $177+</span></div></div>`,
+   options:[
+    {label:'Use the credit union emergency loan',detail:'$450 at 18% APR over 6 months. $78/month. Total cost: $474.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.savings+=450;state.savings-=Math.round(450*1.05);state.score+=8;state.fh+=5;log.push('Emergency loan: Used credit union at 18% APR — avoided payday trap, $24 interest');return{type:'ok',title:'The right choice in a bad situation.',text:`${char.charName} took the credit union loan. $24 in total interest over 6 months — a fraction of the payday loan\'s cost. The payment of $78/month is manageable. This is what emergency lending should look like: a real loan at a real (though high) rate, with a clear repayment structure.`};}},
+    {label:'Take the payday loan — it\'s just two weeks',detail:'$517 repay. Probably fine. If not, roll over.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.paydayLoan+=517;state.paydayLoanCost+=67;state.score-=12;state.fh-=8;log.push('Payday loan: Took $450 payday loan at 391% APR equivalent — high risk of rollover');return{type:'danger',title:'$67 for two weeks — 391% APR.',text:`${char.charName} took the payday loan. In two weeks, $517 is due. 80% of payday borrowers cannot repay in two weeks and roll over the loan, adding another fee. If rolled over twice, the fees total over $200 on a $450 loan. The "quick fix" is how people end up in debt cycles that take years to escape.`};}},
+    {label:'Negotiate a payment plan directly with the medical provider',detail:'Most medical providers will defer or set up interest-free payment plans.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.score+=12;state.fh+=8;log.push('Emergency: Negotiated payment plan with medical provider — no loan needed');return{type:'ok',title:'The option most people never try.',text:`${char.charName} called the billing department and asked for a payment plan. Many hospitals and providers will accept $75–100/month with no interest, especially for amounts under $500. The medical bill is deferred without a loan at any interest rate. This is almost always available — and almost never offered proactively.`};}},
+    {label:'Dip into savings to cover it — don\'t borrow',detail:'If savings exist, use them. Emergency fund is for this.',tag:'disciplined',unavail:()=>state.savings<450?'Not enough in savings to cover this.':null,
+     apply:()=>{state.savings-=450;state.score+=8;state.fh+=6;log.push('Emergency: Paid $450 from savings — no loan needed');return{type:'ok',title:'This is what emergency savings are for.',text:`${char.charName} used savings to cover the bill. No loan, no interest, no fee. The savings balance is lower — but this is exactly the scenario the emergency fund protects against. After this, rebuilding that buffer becomes a priority.`};}}
+   ]
+  },
+  {month:'Spring · Junior Year',title:'The Repayment Reality Check',noGood:false,
+   situation:()=>{
+    const tl=totalLoans();
+    const pmt=Math.round(monthlyPayment(Math.max(tl,5000),0.065,10));
+    const sal=state.startingSalary||45000;
+    const monthSal=Math.round(sal/12);
+    const dti=Math.round(pmt/monthSal*100);
+    return `Junior year — one year before graduation. Total loans accumulated: ${fmt(tl)}. At the standard 10-year repayment rate of 6.5% APR, the monthly payment will be approximately ${fmt(pmt)}. Starting salary expectation: ${fmt(sal)}/year (${fmt(monthSal)}/month). That\'s a debt-to-income ratio of ${dti}% going to loans.`;
+   },
+   context:'A DTI under 15% for student loans is manageable. 15–20% is a stretch. Above 20% starts crowding out other financial goals. The calculation matters most before taking on more debt — not after.',
+   extra:()=>{
+    const tl=totalLoans();
+    const base=Math.max(tl,5000);
+    const std=Math.round(monthlyPayment(base,0.065,10));
+    const ext=Math.round(monthlyPayment(base,0.065,25));
+    const ibr=Math.round((state.startingSalary||45000)*.1/12);
+    return `<div class="repay-compare"><div class="rc-hdr">Repayment Plans on ${fmt(base)}</div><div class="rc-row"><span class="rc-plan">Standard (10 yr)</span><span>${fmt(std)}/mo</span><span>Total: ${fmt(std*120)}</span></div><div class="rc-row"><span class="rc-plan">Extended (25 yr)</span><span>${fmt(ext)}/mo</span><span>Total: ${fmt(ext*300)}</span></div><div class="rc-row"><span class="rc-plan">Income-Driven (~20 yr)</span><span>${fmt(ibr)}/mo*</span><span>Total: ${fmt(ibr*240)}</span></div></div><p style="font-size:.78rem;color:var(--muted);margin-top:.4rem">*IBR payment based on 10% of discretionary income at ${fmt(state.startingSalary||45000)}/yr salary</p>`;
+   },
+   options:[
+    {label:'Commit to the standard 10-year plan — highest payment, lowest total cost',detail:'Most money monthly. Least interest paid. Debt-free in 10 years.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{state.repaymentPlan='standard';state.score+=10;state.fh+=8;log.push('Repayment: Committed to standard 10-year plan — highest payments, lowest total cost');return{type:'ok',title:'The most financially efficient plan.',text:`${char.charName} commits to the standard plan. Higher monthly payments — but the total interest paid is the lowest of any option. Debt-free in 10 years. Every extra dollar paid toward principal in the first years has an outsized effect on total cost.`};}},
+    {label:'Plan for income-driven repayment from the start',detail:'Lower monthly payment. More interest over time. Fits tight early budgets.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.repaymentPlan='idr';state.score+=6;state.fh+=4;log.push('Repayment: Planning for income-driven repayment — lower payments, higher total cost');return{type:'ok',title:'Flexibility at a price.',text:`Income-driven repayment protects ${char.charName} if income is low early in the career. The monthly payment is lower — but the loan term is longer and total interest is higher. This is a legitimate choice for high-debt / lower-salary career paths. The key: revisit and switch to standard when income allows.`};}},
+    {label:'Research Public Service Loan Forgiveness (PSLF)',detail:'Work for government or nonprofit. After 10 years of payments, remaining balance forgiven.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.repaymentPlan='pslf';state.score+=8;state.fh+=6;log.push('Repayment: Researching PSLF — public service path to forgiveness');return{type:'ok',title:'A legitimate path — with real requirements.',text:`PSLF forgives remaining federal loan balance after 120 payments (10 years) while working for a qualifying government or nonprofit employer. ${char.charName} is in a career path that may qualify. The key requirements: federal direct loans, income-driven repayment, and full-time public service employment. This can save tens of thousands of dollars — if the career plan holds.`};}},
+    {label:'Try to reduce debt before graduation by paying down principal now',detail:'Every dollar toward principal now saves ~$1.40 in total repayment.',tag:'disciplined',unavail:()=>state.savings<500?'Not enough savings to make a meaningful payment.':null,
+     apply:()=>{const extra=Math.min(state.savings*.3,1000);state.savings-=extra;if(state.unsubsidizedLoan>0){state.unsubsidizedLoan-=extra;}else{state.subsidizedLoan=Math.max(0,state.subsidizedLoan-extra);}state.score+=10;state.fh+=7;log.push(`Repayment prep: Paid ${fmt(extra)} toward principal before graduation`);return{type:'ok',title:'Pre-graduation paydown.',text:`${char.charName} applied ${fmt(extra)} from savings toward loan principal before graduation. Every dollar reduces the balance that will start accruing full repayment interest. This approach has a higher ROI than most savings accounts at current rates.`};}}
+   ]
+  },
+  {month:'June · Month After Graduation',title:'First Loan Statement Arrives',noGood:false,
+   situation:()=>{
+    const tl=Math.max(totalLoans(),5000);
+    const pmt=Math.round(monthlyPayment(tl,0.065,10));
+    const sal=state.startingSalary||45000;
+    const netMonthly=Math.round(sal/12*.87);
+    const dti=Math.round(pmt/netMonthly*100);
+    state.monthlyPmt=pmt;
+    return `The first student loan bill just arrived. Payment due in 30 days: ${fmt(pmt)}. Take-home pay this month: approximately ${fmt(netMonthly)} (after taxes). That\'s ${dti}% of monthly take-home going to loans. What\'s the strategy from here?`;
+   },
+   context:'The grace period is over. This is the real number. A loan payment under 10% of take-home pay is comfortable. Under 15% is manageable. Above 20% starts crowding out other financial goals.',
+   extra:null,
+   options:[
+    {label:'Set up autopay immediately — get the 0.25% interest rate reduction',detail:'Most federal servicers reduce rate by 0.25% for autopay. Small savings, guaranteed on-time payments.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.score+=10;state.fh+=7;log.push('Repayment: Set up autopay — 0.25% rate reduction, never miss a payment');return{type:'ok',title:'The simplest optimization available.',text:`${char.charName} set up autopay. The 0.25% rate reduction saves hundreds of dollars over 10 years on a $27,000 balance. More importantly, autopay means payments are never missed — and on-time payment history is the single biggest factor in credit scoring.`};}},
+    {label:'Pay more than the minimum every month — accelerate repayment',detail:'Even $50 extra/month reduces total interest significantly.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{const extra=50;const saved=Math.round(extra*12*2);state.score+=10;state.fh+=8;log.push(`Repayment: Paying ${fmt(state.monthlyPmt+extra)}/mo — accelerating payoff`);return{type:'ok',title:'Extra payments compound into major savings.',text:`${char.charName} pays ${fmt(extra)} extra per month. Over time, this reduces the principal faster, which reduces interest charges, which shortens the loan term. An extra $50/month on a $27,000 loan at 6.5% saves approximately ${fmt(saved)} in interest and shortens repayment by 1–2 years.`};}},
+    {label:'Request a deferment — not ready to pay yet',detail:'Graduated but income not established. Federal deferment available for unemployment or economic hardship.',tag:'neutral',unavail:()=>null,
+     apply:()=>{state.score-=3;const addedInt=Math.round(totalLoans()*.065/12*6);state.unsubsidizedLoan+=addedInt;log.push(`Repayment: Requested deferment — ${fmt(addedInt)} in interest will capitalize`);return{type:'warning',title:'Legitimate — but interest keeps accruing on unsubsidized loans.',text:`Deferment is a legitimate option during genuine hardship. But unsubsidized loan interest continues to accrue during deferment — adding to the principal balance. On a $27,000 balance, six months of deferment adds approximately ${fmt(addedInt)} to what\'s owed. Use it when necessary; exit it when possible.`};}},
+    {label:'Enroll in income-driven repayment to lower the monthly burden',detail:'Lower monthly payment based on income. Longer term. More total interest.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.repaymentPlan='idr';state.score+=6;state.fh+=4;log.push('Repayment: Enrolled in income-driven repayment — lower monthly, longer term');return{type:'ok',title:'Right tool for a tight early budget.',text:`${char.charName} enrolled in income-driven repayment. The monthly payment is lower — breathing room in a tight first-job budget. The tradeoff: a longer loan term and more total interest paid. The smart move: start here, switch to standard repayment when income rises. Don\'t stay on IDR for 20 years unless PSLF or forgiveness is the actual plan.`};}}
+   ]
+  }
+];
+
+function startSim(){show('phase-sim');updateSticky('Round 1 of 8');updateDash();showRound(0);}
+
+function showRound(n){
+  currentRound=n;
+  const r=ROUNDS[n];
+  updateSticky('Round '+(n+1)+' of '+ROUNDS.length);
+  updateDash();
+  hide('consequence-card');show('round-card');
+  const ctx=typeof r.context==='function'?r.context():r.context;
+  const extraHTML=typeof r.extra==='function'?r.extra():r.extra||'';
+  let optsHTML='';
+  r.options.forEach((opt,i)=>{
+    const um=opt.unavail();
+    const dis=um?'disabled':'';
+    const detail=typeof opt.detail==='function'?opt.detail():opt.detail;
+    const dTxt=um?`<div class="odetail opt-det" style="color:#999;font-style:italic">${um}</div>`:`<div class="odetail opt-det">${detail}</div>`;
+    optsHTML+=`<button class="obtn opt" id="ob-${n}-${i}" ${dis}><div class="otag tag-${um?'unavailable':opt.tag}">${um?'UNAVAILABLE':opt.tag.toUpperCase()}</div><div class="olabel">${opt.label}</div>${dTxt}</button>`;
+  });
+  const ngBanner=r.noGood?'<div class="nogood"><strong>⚠️ No good option this round.</strong> Every path has a cost. Choose the one with the best long-term logic and explain why.</div>':'';
+  $('round-card').innerHTML=`<div class="rhdr"><div class="rbadge">${n+1}</div><div><div class="rmonth">${r.month}</div><div class="rtitle-el" id="rtitle">${r.title}</div></div></div>${ngBanner}<div class="situation">${r.situation()}</div>${extraHTML}<div class="ctxbox"><strong>Context:</strong> ${ctx}</div><div class="olist">${optsHTML}</div>`;
+  r.options.forEach((opt,i)=>{
+    const btn=$('ob-'+n+'-'+i);
+    if(btn&&!btn.disabled)btn.onclick=()=>pick(n,i);
+  });
+}
+
+function pick(rIdx,oIdx){
+  const r=ROUNDS[rIdx];
+  const result=r.options[oIdx].apply();
+  r.options.forEach((_,i)=>{const b=$('ob-'+rIdx+'-'+i);if(b){b.disabled=true;b.style.opacity=i===oIdx?'1':'0.35';}});
+  const cc=$('consequence-card');
+  $('con-banner').className='cbanner '+result.type;
+  $('con-title').textContent=result.title;
+  $('con-text').textContent=result.text;
+  cc.style.display='block';
+  genSave();show('save-panel');
+  const nb=$('next-btn');
+  const isLast=rIdx===ROUNDS.length-1;
+  nb.textContent=isLast?'See My Results →':'Continue →';
+  nb.onclick=isLast?showFinal:()=>showRound(rIdx+1);
+  try{cc.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
+}
+
+function genSave(){
+  $('save-out').value=buildSave();
+  const cb=$('save-copy-btn');cb.style.display='inline-block';
+  $('save-gen-btn').onclick=()=>{$('save-out').value=buildSave();cb.style.display='inline-block';};
+  cb.onclick=()=>{navigator.clipboard.writeText($('save-out').value).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('save-out').select();document.execCommand('copy');});};
+}
+
+function buildSave(){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const tl=totalLoans();
+  return['=== LESSON 6 PROGRESS SAVE ===',`Date: ${now}`,`Student: ${char.studentName}`,`Character: ${char.charName} | Tier ${char.tier} — ${char.tierLabel}`,`Round: ${currentRound+1} of ${ROUNDS.length}`,'--- STATUS ---',`Savings: ${fmt(state.savings)}`,`Total Loans: ${fmt(tl)}`,`Repayment Plan: ${state.repaymentPlan}`,`Score: ${state.score}`,'--- LOG ---',...log.map((l,i)=>`${i+1}. ${l}`)].join('\n');
+}
+
+function showFinal(){
+  hide('phase-sim');show('phase-final');
+  const fc=$('final-card');if(fc)fc.style.display='block';
+  const rc=$('round-card');if(rc)rc.innerHTML='';
+  document.querySelectorAll('.ref-cn').forEach(el=>el.textContent=char.charName);
+  const sc=clamp(state.score,0,100);
+  const tl=totalLoans();
+  const pmt=Math.round(monthlyPayment(Math.max(tl,1000),0.065,10));
+  const sal=state.startingSalary||45000;
+  const dti=Math.round(pmt/(sal/12)*100);
+  let tn,td,tc;
+  if(sc>=80){tn='Debt Literate';td='Strong loan decisions throughout. You understand FAFSA, subsidized vs. unsubsidized, and what repayment actually costs.';tc='#1B5E1B';}
+  else if(sc>=60){tn='Getting Smarter About Debt';td='Good instincts with some costly decisions. The concepts are landing — applying them consistently matters most now.';tc='#8B6914';}
+  else if(sc>=40){tn='Learning Expensive Lessons';td:'Some high-cost borrowing decisions. These are recoverable — but repayment will feel it.';tc='#C45A00';}
+  else{tn='Heavy Debt Load';td:'Significant borrowing decisions have created a challenging repayment picture. Understanding the numbers is the first step to a plan.';tc='#7A0000';}
+  const planLabel={standard:'Standard 10-yr',idr:'Income-Driven',pslf:'PSLF Path','':"Not set"};
+  fc.innerHTML=`<div class="fslabel">Final Score</div><div class="fsnum" id="final-score">${sc}</div><div class="fsname" style="color:${tc}">${tn}</div><div class="fsdesc">${td}</div><div class="fstats"><div class="fstat"><div class="fstat-label">Total Loans</div><div class="fstat-val">${fmt(tl)}</div></div><div class="fstat"><div class="fstat-label">Monthly Payment</div><div class="fstat-val">${fmt(pmt)}/mo</div></div><div class="fstat"><div class="fstat-label">Debt-to-Income</div><div class="fstat-val" style="color:${dti>20?'#FF9999':dti>15?'#FFD700':'#90EE90'}">${dti}%</div></div></div>`;
+  $('f-log').innerHTML=log.map((l,i)=>`<div class="logitem">${i+1}. ${l}</div>`).join('');
+  $('export-gen-btn').onclick=function(){
+    const txt=buildExport(tl,pmt,dti);
+    $('export-out').value=txt;
+    const cb=$('export-copy-btn');cb.style.display='inline-block';
+    try{
+      localStorage.setItem('fs_student_name',char.studentName);localStorage.setItem('fs_character_name',char.charName);
+      localStorage.setItem('fs_tier',char.tier);localStorage.setItem('fs_tier_label',char.tierLabel);
+      localStorage.setItem('fs_savings',state.savings);localStorage.setItem('fs_fh',state.fh);
+      localStorage.setItem('fs_missed_payment',state.missedPayment);
+      localStorage.setItem('fs_total_loans',tl);localStorage.setItem('fs_monthly_pmt',pmt);
+      localStorage.setItem('fs_repayment_plan',state.repaymentPlan);
+      localStorage.setItem('fs_payday_loan',state.paydayLoan>0);
+      localStorage.setItem('fs_passport',txt);localStorage.setItem('fs_lesson_06_complete','true');
+    }catch(e){}
+    cb.onclick=()=>{navigator.clipboard.writeText(txt).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('export-out').select();document.execCommand('copy');});};
+  };
+  try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
+}
+
+function buildExport(tl,pmt,dti){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const r1=$('ref1').value||'[No response]';const r2=$('ref2').value||'[No response]';const r3=$('ref3').value||'[No response]';
+  const planLabel={standard:'Standard 10-year',idr:'Income-Driven Repayment',pslf:'PSLF Path','':"Not set"};
+  return[
+    '╔══════════════════════════════════════════════╗','║   FINANCIAL FOUNDATIONS — CHARACTER PASSPORT  ║','╚══════════════════════════════════════════════╝',
+    '',`STUDENT: ${char.studentName}`,`DATE: ${now}`,'',
+    '--- CHARACTER ---',`Name: ${char.charName}`,`Tier: ${char.tier} — ${char.tierLabel}`,'',
+    '--- FINANCES ---',
+    `Weekly Gross: ${fmt(TIERS[char.tier]?TIERS[char.tier].income:175)}`,
+    `Current Savings: ${fmt(state.savings)}`,`Financial Health: ${state.fh}/100`,
+    `Missed Payment: ${state.missedPayment?'YES':'No'}`,
+    `Total Student Loans: ${fmt(tl)}`,`Monthly Loan Payment: ${fmt(pmt)}`,
+    `Debt-to-Income (loans): ${dti}%`,`Repayment Plan: ${planLabel[state.repaymentPlan]||'Standard'}`,
+    `Payday Loan Taken: ${state.paydayLoan>0?'YES — high-cost debt flag':'No'}`,
+    `FAFSA Filing: ${state.fafsaTiming||'not recorded'}`,'',
+    '--- LESSON 6 RESULTS ---',`Final Score: ${clamp(state.score,0,100)}/100`,'',
+    '--- DECISION LOG ---',...log.map((l,i)=>`${i+1}. ${l}`),'',
+    '--- REFLECTION ---',`Q1: ${r1}`,`Q2: ${r2}`,`Q3: ${r3}`,'',
+    '--- LESSON STATUS ---',
+    '✓ Lesson 1 — Budgeting & Cash Flow: COMPLETE','✓ Lesson 2 — Your First Paycheck: COMPLETE',
+    '✓ Lesson 3 — Careers & Earning Potential: COMPLETE','✓ Lesson 4 — Banking & Your Safety Net: COMPLETE',
+    '✓ Lesson 5 — Credit: Scores & Cards: COMPLETE','✓ Lesson 6 — Debt: Good, Bad & Student Loans: COMPLETE',
+    '  Lesson 7 — Inflation & Investing: Pending','  Lesson 8 — Insurance: Pending',
+    '  Lesson 9 — The True Cost of a Car: Pending','  Lesson 10 — Renting vs. Buying: Pending','',
+    '══════════════════════════════════════════════','Paste this block at the top of your Google Doc.','══════════════════════════════════════════════'
+  ].join('\n');
+}
+</script>
+</body>
+</html>

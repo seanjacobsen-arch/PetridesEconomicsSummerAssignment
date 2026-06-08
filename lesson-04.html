@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 4 — Banking & Your Safety Net | Financial Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#0b4ba0;--navy-dark:#1A2744;--red:#7A0000;--cream:#F5F2EC;--white:#fff;--muted:#555;--border:#D8D4CC;--green:#1B5E1B;--green-bg:#EFF7EF;--red-bg:#FDF0F0;--amber:#FFF3CD;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:#1A1A1A;line-height:1.6;font-size:16px;}
+#sticky{position:sticky;top:0;z-index:100;background:var(--navy-dark);color:white;padding:.65rem 1.25rem;display:none;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+#sticky.on{display:flex;}
+.s-brand{font-family:'Playfair Display',serif;font-size:.95rem;}.s-sub{font-size:.68rem;opacity:.6;margin-top:.1rem;}.s-right{font-size:.78rem;text-align:right;}
+.container{max-width:860px;margin:0 auto;padding:1.5rem 1.25rem;}
+.phase-hdr{background:linear-gradient(140deg,var(--navy-dark) 0%,var(--navy) 100%);color:white;padding:2.75rem 1.5rem 2.25rem;text-align:center;}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;opacity:.65;margin-bottom:.6rem;}
+.phase-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.1;margin-bottom:.55rem;}
+.phase-sub{font-size:1rem;opacity:.82;font-weight:300;}
+.psteps{display:flex;margin-bottom:2rem;border-bottom:2px solid var(--border);}
+.pstep{flex:1;text-align:center;padding:.45rem .2rem;font-size:.72rem;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;}
+.pstep.active{border-bottom-color:var(--navy);color:var(--navy);}.pstep.done{border-bottom-color:var(--green);color:var(--green);}
+.card{background:white;border-radius:8px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);padding:1.5rem;margin-bottom:1.25rem;}
+.card-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.6rem;}
+.card-sub{font-size:.87rem;color:var(--muted);margin-bottom:1rem;line-height:1.55;}
+.btn{display:inline-block;padding:.7rem 1.5rem;border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;border:none;min-height:44px;transition:opacity .15s,transform .1s;text-decoration:none;}
+.btn:hover{opacity:.88;transform:translateY(-1px);}.btn:active{transform:translateY(0);}
+.btn-primary{background:var(--navy);color:white;}.btn-secondary{background:white;color:var(--navy);border:2px solid var(--navy);}
+.btn-full{width:100%;text-align:center;display:block;}.btn-sm{padding:.45rem .9rem;font-size:.84rem;}
+.field-label{display:block;font-weight:600;font-size:.87rem;color:var(--navy-dark);margin-bottom:.4rem;}
+.field-input{width:100%;padding:.7rem .9rem;border:2px solid var(--border);border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:1rem;background:white;color:#1A1A1A;min-height:44px;}
+.field-input:focus{outline:none;border-color:var(--navy);}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.85rem;margin:1rem 0;}
+.tier-opt{border:2px solid var(--border);border-radius:8px;padding:1.1rem;cursor:pointer;transition:border-color .15s,background .15s;background:white;text-align:left;width:100%;}
+.tier-opt:hover{border-color:var(--navy);background:#f0f5ff;}.tier-opt.selected{border-color:var(--navy);background:#E8F0FB;}
+.ttag{font-size:.64rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:.25rem;}
+.tname{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:.25rem;}.tdetail{font-size:.78rem;color:var(--muted);line-height:1.45;}
+.t1{border-top:3px solid var(--red);}.t2{border-top:3px solid #C49A1A;}.t3{border-top:3px solid var(--green);}
+.t1 .ttag{color:var(--red);}.t2 .ttag{color:#8B6914;}.t3 .ttag{color:var(--green);}
+.tgl-row{display:flex;gap:.65rem;margin:.65rem 0;flex-wrap:wrap;}
+.tgl{border:2px solid var(--border);border-radius:6px;padding:.55rem 1rem;cursor:pointer;font-size:.88rem;font-weight:600;background:white;color:var(--muted);transition:all .15s;min-height:44px;}
+.tgl:hover{border-color:var(--navy);color:var(--navy);}.tgl.on{border-color:var(--navy);background:var(--navy);color:white;}
+.char-box{background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin:1rem 0;}
+.cb-name{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:.2rem;}
+.cb-tag{font-size:.7rem;opacity:.65;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;}
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;}
+.cb-stat{background:rgba(255,255,255,.08);border-radius:6px;padding:.65rem .85rem;}
+.cb-label{font-size:.62rem;opacity:.6;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem;}.cb-val{font-weight:700;font-size:.9rem;}
+.read-art{background:white;border-radius:10px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);overflow:hidden;margin-bottom:1.25rem;}
+.read-hdr{background:var(--navy);color:white;padding:1.5rem;}
+.read-tag{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7;margin-bottom:.4rem;}
+.read-ttl{font-family:'Playfair Display',serif;font-size:1.5rem;line-height:1.2;}
+.read-body{padding:1.5rem;}
+.read-body p{margin-bottom:1rem;font-size:.93rem;line-height:1.7;color:#2A2A2A;}
+.read-body h3{font-weight:700;font-size:1rem;color:var(--navy-dark);margin:1.4rem 0 .5rem;}
+.pq{background:var(--amber);border-left:4px solid #C49A1A;padding:1rem 1.25rem;margin:1.25rem 0;border-radius:0 6px 6px 0;font-style:italic;font-size:.95rem;color:#5A3C00;line-height:1.65;}
+.bank-table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.84rem;}
+.bank-table th{background:var(--navy-dark);color:white;padding:.6rem .85rem;text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;}
+.bank-table td{padding:.55rem .85rem;border-bottom:1px solid var(--border);vertical-align:top;}
+.bank-table tr:nth-child(even) td{background:#FAFAFA;}
+.bank-table tr:last-child td{border-bottom:none;}
+.good{color:var(--green);font-weight:700;}.bad{color:var(--red);font-weight:700;}
+.od-spiral{background:var(--red-bg);border:1px solid #EEB8B8;border-radius:8px;padding:1.25rem;margin:1.25rem 0;}
+.od-title{font-weight:700;color:var(--red);font-size:.9rem;margin-bottom:.85rem;}
+.od-step{display:flex;align-items:flex-start;gap:.75rem;margin-bottom:.6rem;font-size:.87rem;}
+.od-num{background:var(--red);color:white;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;margin-top:.1rem;}
+.od-txt{line-height:1.5;}
+.ef-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;margin:1.25rem 0;}
+.ef-card{border-radius:8px;padding:1.1rem;text-align:center;}
+.ef-card.t1{background:var(--red-bg);border:1px solid #EEB8B8;}
+.ef-card.t2{background:var(--amber);border:1px solid #E5CB6A;}
+.ef-card.t3{background:var(--green-bg);border:1px solid #A8D5A8;}
+.ef-tier{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:.3rem;}
+.ef-card.t1 .ef-tier{color:var(--red);}.ef-card.t2 .ef-tier{color:#7A5000;}.ef-card.t3 .ef-tier{color:var(--green);}
+.ef-amt{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--navy-dark);margin-bottom:.2rem;}
+.ef-desc{font-size:.75rem;color:var(--muted);line-height:1.4;}
+.yn-box{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.25rem;margin:1.25rem 0;}
+.yn-title{font-weight:700;color:var(--navy-dark);margin-bottom:.75rem;font-size:.95rem;}
+.yn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;}
+.yn-item{background:white;border-radius:6px;padding:.7rem;text-align:center;border:1px solid #BDD0F5;}
+.yn-val{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--navy);}
+.yn-label{font-size:.68rem;color:var(--muted);margin-top:.2rem;}
+.qcard{background:white;border-radius:10px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.qnum{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.4rem;font-weight:600;}
+.qq{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:1rem;line-height:1.45;}
+.qopts{display:flex;flex-direction:column;gap:.5rem;}
+.qopt{padding:.7rem 1rem;border:2px solid var(--border);border-radius:6px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:.9rem;background:white;transition:border-color .15s,background .15s;text-align:left;min-height:44px;line-height:1.4;width:100%;}
+.qopt:hover:not(:disabled){border-color:var(--navy);background:#f0f5ff;}
+.qopt.correct{border-color:var(--green)!important;background:var(--green-bg)!important;color:var(--green);font-weight:700;}
+.qopt.incorrect{border-color:var(--red)!important;background:var(--red-bg)!important;color:var(--red);}
+.qfb{margin-top:.75rem;padding:.75rem 1rem;border-radius:6px;font-size:.87rem;display:none;line-height:1.55;}
+.qfb.show{display:block;}.qfb.ok{background:var(--green-bg);color:var(--green);border:1px solid #A8D5A8;}.qfb.bad{background:var(--red-bg);color:var(--red);border:1px solid #EEB8B8;}
+#dashboard{background:white;border-radius:8px;border:1px solid var(--border);padding:1rem 1.25rem;margin-bottom:1.25rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.drow{display:flex;gap:1rem;flex-wrap:wrap;}
+.ditem{flex:1;min-width:110px;}
+.dlabel{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.3rem;font-weight:600;}
+.dval{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy-dark);}
+.dval.sm{font-family:'Source Sans 3',sans-serif;font-size:.88rem;}
+.btrack{background:#E5E5E5;border-radius:3px;height:6px;margin-top:.3rem;overflow:hidden;}
+.bfill{height:100%;border-radius:3px;transition:width .4s ease,background .4s;}
+.rhdr{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;}
+.rbadge{background:var(--navy);color:white;font-family:'Playfair Display',serif;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;flex-shrink:0;}
+.rmonth{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+.rtitle-el{font-weight:700;font-size:1.1rem;color:var(--navy-dark);}
+.situation{background:#F0F4F8;border-left:4px solid var(--navy);border-radius:0 6px 6px 0;padding:1rem 1.25rem;margin:1rem 0;font-size:.93rem;line-height:1.65;color:#2A2A2A;}
+.ctxbox{background:var(--amber);border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;line-height:1.55;color:#5A3C00;}
+.ctxbox strong{color:#3A2000;}
+.nogood{background:var(--red-bg);border:1px solid #EEB8B8;border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;color:var(--red);}
+.bank-pick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.85rem;margin:.85rem 0;}
+.bank-pick{border:2px solid var(--border);border-radius:8px;padding:1rem;background:white;}
+.bank-pick-name{font-weight:700;font-size:.95rem;color:var(--navy-dark);margin-bottom:.5rem;}
+.bank-pick-row{font-size:.8rem;color:var(--muted);padding:.18rem 0;display:flex;justify-content:space-between;}
+.bank-pick-row span:last-child{font-weight:600;color:#1A1A1A;}
+.olist{display:flex;flex-direction:column;gap:.65rem;margin:1rem 0;}
+.obtn{border:2px solid var(--border);border-radius:8px;padding:1rem 1.1rem;cursor:pointer;text-align:left;background:white;font-family:'Source Sans 3',sans-serif;transition:border-color .15s,background .15s,opacity .15s;min-height:44px;width:100%;}
+.obtn:not(:disabled):hover{border-color:var(--navy);background:#f0f5ff;}
+.obtn:disabled{opacity:.4;cursor:not-allowed;background:#f8f8f8;}
+.otag{display:inline-block;font-size:.62rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700;padding:.12rem .5rem;border-radius:8px;margin-bottom:.3rem;}
+.tag-balanced{background:#E8F0FB;color:var(--navy);}.tag-disciplined{background:var(--green-bg);color:var(--green);}.tag-risky{background:var(--red-bg);color:var(--red);}
+.tag-savvy{background:#E3F2F9;color:#1565A0;}.tag-social{background:#FCE8F3;color:#9A1B6A;}.tag-neutral{background:#F0F0F0;color:#555;}
+.tag-cautious{background:var(--green-bg);color:var(--green);}.tag-unavailable{background:#F0F0F0;color:#999;}
+.olabel{font-weight:700;font-size:.97rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.odetail{font-size:.82rem;color:var(--muted);line-height:1.45;}
+#consequence-card{display:none;margin-top:1rem;}
+.cbanner{padding:1.1rem 1.25rem;border-radius:8px;margin-bottom:1rem;}
+.cbanner.ok{background:var(--green-bg);border:1px solid #A8D5A8;}.cbanner.warning{background:var(--amber);border:1px solid #E5CB6A;}.cbanner.danger{background:var(--red-bg);border:1px solid #EEB8B8;}
+.ctitle{font-weight:700;font-size:1rem;margin-bottom:.35rem;}
+.cbanner.ok .ctitle{color:var(--green);}.cbanner.warning .ctitle{color:#7A5000;}.cbanner.danger .ctitle{color:var(--red);}
+.ctext{font-size:.88rem;line-height:1.6;}
+#save-panel{display:none;background:white;border:2px dashed var(--border);border-radius:8px;padding:1.25rem;margin:.75rem 0;}
+.stitle{font-weight:700;font-size:.95rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.ssub{font-size:.79rem;color:var(--muted);margin-bottom:.75rem;}
+#save-out{width:100%;height:80px;font-family:monospace;font-size:.76rem;border:1px solid var(--border);border-radius:4px;padding:.5rem;resize:none;color:#2A2A2A;background:#FAFAFA;}
+.sbtns{display:flex;gap:.6rem;margin-top:.6rem;flex-wrap:wrap;}
+.fsc{background:var(--navy-dark);color:white;border-radius:10px;padding:2rem;text-align:center;margin-bottom:1.25rem;}
+.fslabel{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;opacity:.65;margin-bottom:.5rem;}
+.fsnum{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:700;line-height:1;margin-bottom:.4rem;}
+.fsname{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;}
+.fsdesc{font-size:.87rem;opacity:.82;line-height:1.6;max-width:480px;margin:0 auto;}
+.fstats{margin-top:1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;}
+.fstat{background:rgba(255,255,255,.1);border-radius:6px;padding:.75rem;}
+.fstat-label{font-size:.62rem;opacity:.65;text-transform:uppercase;letter-spacing:.08em;}
+.fstat-val{font-weight:700;font-size:.95rem;margin-top:.2rem;}
+.ref-card{background:white;border-radius:8px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem;}
+.ref-q{font-weight:700;color:var(--navy-dark);margin-bottom:.65rem;font-size:.95rem;line-height:1.45;}
+.ref-ta{width:100%;border:2px solid var(--border);border-radius:6px;padding:.75rem;font-family:'Source Sans 3',sans-serif;font-size:.9rem;line-height:1.55;resize:vertical;min-height:80px;}
+.ref-ta:focus{outline:none;border-color:var(--navy);}
+.ref-item{margin-bottom:1.25rem;}.ref-item:last-child{margin-bottom:0;}
+.exp-sec{background:white;border-radius:10px;border:2px solid var(--navy);padding:1.75rem;margin-bottom:1.25rem;}
+.exp-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.3rem;}
+.exp-sub{font-size:.83rem;color:var(--muted);margin-bottom:1rem;line-height:1.5;}
+#export-out{width:100%;height:300px;font-family:monospace;font-size:.74rem;border:1px solid var(--border);border-radius:4px;padding:.75rem;resize:vertical;background:#FAFAFA;color:#2A2A2A;}
+.logitem{padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.84rem;color:#2A2A2A;line-height:1.5;}
+.logitem:last-child{border-bottom:none;}
+.nlcard{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.5rem;text-align:center;margin-bottom:2rem;}
+@media(max-width:580px){.tier-grid,.bank-pick-grid,.ef-grid,.fstats{grid-template-columns:1fr;}.cb-grid{grid-template-columns:1fr;}.yn-grid{grid-template-columns:1fr 1fr;}.psteps{font-size:.62rem;}.bank-table{font-size:.78rem;}}
+</style>
+</head>
+<body>
+<div id="sticky">
+  <div><div class="s-brand">Financial Foundations</div><div class="s-sub">Lesson 4 · Banking &amp; Your Safety Net</div></div>
+  <div class="s-right"><div id="s-name"></div><div id="s-round" style="opacity:.65;font-size:.72rem;margin-top:.1rem"></div></div>
+</div>
+
+<div id="phase-passport">
+  <div id="pp0">
+    <div class="phase-hdr">
+      <div class="eyebrow">Financial Foundations · Lesson 4 of 10</div>
+      <h1 class="phase-title">Banking &amp; Your Safety Net</h1>
+      <p class="phase-sub">Checking vs. savings, fees, overdraft traps, and the emergency fund that actually protects you.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep active">Your Name</div><div class="pstep">Character</div><div class="pstep">Confirm</div></div>
+      <div class="card" style="background:#E8F0FB;border-color:#BDD0F5">
+        <div class="card-title" style="color:var(--navy)">🪪 Bring Your Character Passport</div>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65">Get your Passport from your Google Doc. You'll need your character name, tier, current savings, and whether you have an emergency fund and missed payment from earlier lessons.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">What should your teacher call you?</div>
+        <label class="field-label" for="name-input">Your Name</label>
+        <input class="field-input" id="name-input" type="text" placeholder="First Last" autocomplete="name">
+        <div style="margin-top:1.25rem"><button class="btn btn-primary btn-full" id="btn-pp0">Continue →</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pp1" style="display:none">
+    <div class="phase-hdr">
+      <div class="eyebrow">Lesson 4 · Step 2 of 3</div>
+      <h1 class="phase-title">Enter Your Character Info</h1>
+      <p class="phase-sub">Copy these values from your Passport.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep active">Character</div><div class="pstep">Confirm</div></div>
+      <div class="card">
+        <label class="field-label" for="inp-cname">Character Name</label>
+        <input class="field-input" id="inp-cname" type="text" placeholder="e.g. Jordan Rivera" autocomplete="off" style="margin-bottom:1rem">
+        <div class="card-title" style="margin-top:.5rem">Economic Tier</div>
+        <div class="tier-grid">
+          <button class="tier-opt t1" id="t-btn-1"><div class="ttag">Tier 1</div><div class="tname">Tight</div><div class="tdetail">$175/week gross</div></button>
+          <button class="tier-opt t2" id="t-btn-2"><div class="ttag">Tier 2</div><div class="tname">Managing</div><div class="tdetail">$275/week gross</div></button>
+          <button class="tier-opt t3" id="t-btn-3"><div class="ttag">Tier 3</div><div class="tname">Comfortable</div><div class="tdetail">$375/week gross</div></button>
+        </div>
+        <label class="field-label" for="inp-savings" style="margin-top:.75rem">Current Savings (from Passport)</label>
+        <input class="field-input" id="inp-savings" type="number" placeholder="e.g. 720" min="0" max="9999" style="margin-bottom:1rem">
+        <div style="margin-bottom:.75rem">
+          <div class="field-label">Emergency fund established in earlier lessons?</div>
+          <div class="tgl-row">
+            <button class="tgl" data-grp="ef" data-val="false">No emergency fund</button>
+            <button class="tgl" data-grp="ef" data-val="true">Yes — emergency fund set</button>
+          </div>
+        </div>
+        <div>
+          <div class="field-label">Missed payment on record?</div>
+          <div class="tgl-row">
+            <button class="tgl" data-grp="missed" data-val="false">No</button>
+            <button class="tgl" data-grp="missed" data-val="true">Yes — missed a payment</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-pp1" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <div id="pp2" style="display:none">
+    <div class="phase-hdr">
+      <div class="eyebrow">Lesson 4 · Step 3 of 3</div>
+      <h1 class="phase-title">Character Confirmed</h1>
+      <p class="phase-sub">Here's who you're bringing into Lesson 4.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep done">Character</div><div class="pstep active">Confirm</div></div>
+      <div id="char-confirm-box"></div>
+      <div class="card" style="background:#E8F0FB;border-color:#BDD0F5">
+        <div class="card-title" style="color:var(--navy)">What Lesson 4 covers</div>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65">A short read on checking vs. savings, bank fees, overdraft traps, and emergency funds — then 8 simulation rounds where your banking decisions cascade across the year. About 1 hour.</p>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-pp2">Start Reading →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-read" style="display:none">
+  <div class="phase-hdr">
+    <div class="eyebrow">Lesson 4 · Before You Simulate</div>
+    <h1 class="phase-title">Where Your Money Lives</h1>
+    <p class="phase-sub">The accounts, the fees, and the fund that protects everything else.</p>
+  </div>
+  <div class="container">
+    <div class="read-art">
+      <div class="read-hdr">
+        <div class="read-tag">Personal Finance · Banking &amp; Emergency Funds</div>
+        <div class="read-ttl">Your Money's Home: Banking Done Right</div>
+      </div>
+      <div class="read-body">
+        <p>Most people choose a bank the same way they choose a gas station — whichever one is closest. That decision costs them hundreds of dollars a year in fees and foregone interest. Banking is not all the same. The account you choose, the fee structure you accept, and whether you build a proper emergency fund determine how resilient you are when something goes wrong.</p>
+
+        <h3>Checking vs. Savings: What Each Is For</h3>
+        <p>A <strong>checking account</strong> is your transaction account — money moves in and out constantly. Paycheck lands here, bills are paid from here, debit card runs through here. It's designed for flow. A <strong>savings account</strong> is where money sits deliberately. You put money in, you don't touch it. It earns a little interest. The two accounts serve opposite purposes and should be treated differently.</p>
+        <p>The mistake people make: keeping all their money in one checking account. When everything is accessible, everything gets spent. A savings account creates friction — and friction protects savings.</p>
+
+        <h3>The Fee Trap: What Banks Actually Charge</h3>
+        <p>Here's how three types of bank accounts compare on the things that matter most:</p>
+        <table class="bank-table">
+          <tr><th>Feature</th><th>Big National Bank</th><th>Credit Union</th><th>Online Bank</th></tr>
+          <tr><td>Monthly fee</td><td class="bad">$12–15 (waivable)</td><td class="good">$0</td><td class="good">$0</td></tr>
+          <tr><td>Minimum balance</td><td class="bad">$1,500+</td><td>$25 share</td><td class="good">$0</td></tr>
+          <tr><td>Savings APY</td><td class="bad">0.01%</td><td>0.5–2%</td><td class="good">4–5%</td></tr>
+          <tr><td>ATM network</td><td class="good">Large national</td><td>Limited</td><td>Reimburses fees</td></tr>
+          <tr><td>Overdraft fee</td><td class="bad">$35/transaction</td><td>$20–28</td><td class="good">Declined (no fee)</td></tr>
+          <tr><td>Physical branches</td><td class="good">Yes</td><td>Limited</td><td class="bad">No</td></tr>
+        </table>
+        <p>A $12/month fee sounds small. Over one year, that's $144. Over four years of college, $576 — money that could have been earning 4.5% APY in an online savings account instead.</p>
+
+        <h3>Overdraft: The $35 Fee on a $2 Purchase</h3>
+        <p>Overdraft protection sounds like a safety feature. It's actually a revenue stream. Here's how the spiral works:</p>
+        <div class="od-spiral">
+          <div class="od-title">The Overdraft Trap in Action</div>
+          <div class="od-step"><div class="od-num">1</div><div class="od-txt">Account balance: $32. You buy coffee for $4.50 — account goes to -$0.50 (negative $0.50).</div></div>
+          <div class="od-step"><div class="od-num">2</div><div class="od-txt">Bank "covers" the $0.50 shortfall and charges you a $35 overdraft fee. Balance: -$35.50.</div></div>
+          <div class="od-step"><div class="od-num">3</div><div class="od-txt">You don't realize — buy lunch ($8.75). Another $35 fee. Balance: -$79.25.</div></div>
+          <div class="od-step"><div class="od-num">4</div><div class="od-txt">Two $4.50 coffees = $79 in fees. The bank earned more from the overdraft than from three months of your monthly fee.</div></div>
+        </div>
+        <p><strong>The fix:</strong> Opt out of overdraft protection for debit purchases. Your card gets declined instead of covered. Embarrassing for 30 seconds — much cheaper than $35 a transaction.</p>
+
+        <h3>The Emergency Fund: Your Financial Immune System</h3>
+        <p>An emergency fund is 3–6 months of essential expenses, held in a savings account, never touched except for genuine emergencies. It's not a vacation fund. It's not a "treat yourself" fund. It's the layer between a bad month and a financial crisis.</p>
+        <div class="ef-grid">
+          <div class="ef-card t1">
+            <div class="ef-tier">Tier 1 — Tight</div>
+            <div class="ef-amt">$2,400</div>
+            <div class="ef-desc">3 months × ~$800/mo expenses. Enough to handle one lost job or one major repair without going into debt.</div>
+          </div>
+          <div class="ef-card t2">
+            <div class="ef-tier">Tier 2 — Managing</div>
+            <div class="ef-amt">$3,600</div>
+            <div class="ef-desc">3 months × ~$1,200/mo. Covers a gap in employment or a significant unexpected bill.</div>
+          </div>
+          <div class="ef-card t3">
+            <div class="ef-tier">Tier 3 — Comfortable</div>
+            <div class="ef-amt">$5,400</div>
+            <div class="ef-desc">3 months × ~$1,800/mo. More runway, more options when something goes wrong.</div>
+          </div>
+        </div>
+
+        <div class="pq">"The emergency fund doesn't make emergencies disappear. It makes them inconvenient instead of catastrophic."</div>
+
+        <h3>High-Yield Savings: Where Your Safety Net Should Live</h3>
+        <p>A traditional savings account at a big bank earns 0.01% APY. A high-yield savings account (HYSA) at an online bank earns 4–5% APY. On a $3,000 emergency fund over one year: traditional account earns $0.30. HYSA earns $135. Same money, same risk, $134.70 more per year — for doing nothing differently except where the account is opened.</p>
+        <p>HYSAs are FDIC-insured (same government protection as any bank account), free to open, and available from Ally, Marcus, SoFi, and others. The only tradeoff: no physical branch and transfers take 1–3 business days.</p>
+
+        <div class="yn-box" id="yn-box">
+          <div class="yn-title" id="yn-title">Your Character's Banking Snapshot</div>
+          <div class="yn-grid">
+            <div class="yn-item"><div class="yn-val" id="yn-savings">—</div><div class="yn-label">Current Savings</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-ef-target">—</div><div class="yn-label">EF Target (3 mo)</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-ef-gap">—</div><div class="yn-label">EF Gap</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-big-int">—</div><div class="yn-label">Big Bank APY (yr)</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-hysa-int">—</div><div class="yn-label">HYSA APY (yr)</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-fee-yr">—</div><div class="yn-label">Fee Cost (yr, if any)</div></div>
+          </div>
+        </div>
+        <p style="font-size:.82rem;color:var(--muted)">EF gap assumes you need 3 months of expenses fully saved before it counts as a real safety net. Interest calculations are annual on your current savings balance.</p>
+      </div>
+    </div>
+
+    <div style="background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin-bottom:1.25rem">
+      <div style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:.35rem">Check Your Understanding</div>
+      <div style="font-size:.85rem;opacity:.8">Three questions. All three correct to proceed.</div>
+    </div>
+
+    <div class="qcard" id="qcard-0">
+      <div class="qnum">Question 1 of 3</div>
+      <div class="qq">What is the primary purpose of a savings account vs. a checking account?</div>
+      <div class="qopts" id="qopts-0">
+        <button class="qopt" data-q="0" data-a="false">Savings for large purchases; checking for small ones</button>
+        <button class="qopt" data-q="0" data-a="true">Checking for daily spending and transactions; savings for money you don't touch</button>
+        <button class="qopt" data-q="0" data-a="false">They are interchangeable — it doesn't matter which you use</button>
+        <button class="qopt" data-q="0" data-a="false">Checking earns more interest; savings is safer</button>
+      </div>
+      <div class="qfb" id="qfb-0"></div>
+    </div>
+
+    <div class="qcard" id="qcard-1" style="display:none">
+      <div class="qnum">Question 2 of 3</div>
+      <div class="qq">Your account has $32. You buy coffee for $4.50 with overdraft protection enrolled. Your bank charges $35 per overdraft transaction. What does the coffee actually cost you?</div>
+      <div class="qopts" id="qopts-1">
+        <button class="qopt" data-q="1" data-a="false">$4.50 — the price of the coffee</button>
+        <button class="qopt" data-q="1" data-a="false">$29.50 — the remaining balance</button>
+        <button class="qopt" data-q="1" data-a="true">$39.50 — $4.50 for the coffee plus $35 overdraft fee</button>
+        <button class="qopt" data-q="1" data-a="false">$35 — just the overdraft fee</button>
+      </div>
+      <div class="qfb" id="qfb-1"></div>
+    </div>
+
+    <div class="qcard" id="qcard-2" style="display:none">
+      <div class="qnum">Question 3 of 3</div>
+      <div class="qq">A high-yield savings account earns 4.5% APY vs. a traditional savings account at 0.01% APY. On a $3,000 emergency fund over one year, approximately how much more does the HYSA earn?</div>
+      <div class="qopts" id="qopts-2">
+        <button class="qopt" data-q="2" data-a="false">About $4.40 more</button>
+        <button class="qopt" data-q="2" data-a="false">About $0.44 more</button>
+        <button class="qopt" data-q="2" data-a="true">About $134 more ($135 vs. $0.30)</button>
+        <button class="qopt" data-q="2" data-a="false">About $450 more</button>
+      </div>
+      <div class="qfb" id="qfb-2"></div>
+    </div>
+
+    <div id="quiz-complete" style="display:none">
+      <div class="card" style="background:var(--green-bg);border:1px solid #A8D5A8;text-align:center">
+        <div style="font-size:1.8rem;margin-bottom:.5rem">✓</div>
+        <div style="font-weight:700;color:var(--green);font-size:1.05rem;margin-bottom:.35rem">Reading complete.</div>
+        <div style="font-size:.87rem;color:var(--muted)" id="quiz-summary"></div>
+      </div>
+      <button class="btn btn-primary btn-full btn-start" id="btn-start-sim" style="margin-top:.75rem">Start the Simulation →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-sim" style="display:none">
+  <div id="main" class="container" style="padding-top:1.25rem">
+    <div id="dashboard">
+      <div class="drow">
+        <div class="ditem"><div class="dlabel">Savings</div><div class="dval" id="d-savings">$—</div></div>
+        <div class="ditem"><div class="dlabel">Financial Health</div><div class="dval" id="d-fh">—</div><div class="btrack"><div class="bfill" id="d-fh-bar" style="width:50%"></div></div></div>
+        <div class="ditem"><div class="dlabel">Bank</div><div class="dval sm" id="d-bank">Not chosen</div></div>
+        <div class="ditem"><div class="dlabel">Emergency Fund</div><div class="dval sm" id="d-ef">—</div></div>
+      </div>
+    </div>
+    <div class="card" id="round-card"></div>
+    <div id="consequence-card">
+      <div id="cq-area"><div class="cbanner" id="con-banner"><div class="ctitle" id="con-title"></div><div class="ctext" id="con-text"></div></div></div>
+      <div id="save-panel">
+        <div class="stitle">💾 Save Your Progress</div>
+        <div class="ssub">Copy this into your Google Doc before closing the browser.</div>
+        <textarea id="save-out" readonly></textarea>
+        <div class="sbtns">
+          <button class="btn btn-secondary btn-sm" id="save-gen-btn">Refresh Snapshot</button>
+          <button class="btn btn-primary btn-sm" id="save-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="next-btn" style="margin-top:.75rem">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-final" style="display:none">
+  <div class="phase-hdr"><div class="eyebrow">Lesson 4 Complete</div><h1 class="phase-title">Banking Report Card</h1><p class="phase-sub">How your banking decisions played out — and what carries forward.</p></div>
+  <div class="container">
+    <div class="fsc" id="final-card"></div>
+    <div class="card"><div class="card-title">Decision Log</div><div id="f-log"></div></div>
+    <div class="ref-card">
+      <div class="card-title" style="margin-bottom:1rem">Reflection Questions</div>
+      <div class="ref-item rq"><div class="ref-q">1. What type of bank did <span class="ref-cn"></span> choose, and do you think it was the right call for their situation? What would you choose and why?</div><textarea class="ref-ta" id="ref1" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">2. Before this lesson, did you understand what overdraft protection actually costs? How does knowing the real price change how you'd use a debit card?</div><textarea class="ref-ta" id="ref2" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">3. What is <span class="ref-cn"></span>'s emergency fund target based on their tier? How many weeks of saving does it take to reach that number at their income level?</div><textarea class="ref-ta" id="ref3" placeholder="Write your answer here..."></textarea></div>
+    </div>
+    <div class="exp-sec">
+      <div class="exp-title">🪪 Updated Character Passport + Lesson 4 Export</div>
+      <div class="exp-sub">Copy everything below into your Google Doc under a "Lesson 4" heading. Update the Passport block at the top of your Doc. You'll need this for Lesson 5.</div>
+      <textarea id="export-out" readonly></textarea>
+      <div style="display:flex;gap:.75rem;margin-top:.85rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="export-gen-btn">Generate Passport &amp; Export</button>
+        <button class="btn btn-secondary" id="export-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+      </div>
+    </div>
+    <div class="nlcard">
+      <div style="font-weight:700;color:var(--navy-dark);margin-bottom:.35rem">Up Next: Lesson 5 — Credit: Scores &amp; Cards</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">What builds a score, what wrecks it, and how card interest traps people. The missed payment flag from Lesson 1 surfaces here. Bring your Passport.</div>
+      <a href="lesson-05.html" class="btn btn-primary btn-sm">Go to Lesson 5 →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const TIERS={
+  1:{label:'Tight',income:175,efTarget:2400,monthlyExp:800},
+  2:{label:'Managing',income:275,efTarget:3600,monthlyExp:1200},
+  3:{label:'Comfortable',income:375,efTarget:5400,monthlyExp:1800}
+};
+const BANKS={
+  big:{name:'Big National Bank',fee:12,odFee:35,savingsAPY:0.0001,atmNote:'Large network, $2.50 OON fee'},
+  credit:{name:'Credit Union',fee:0,odFee:25,savingsAPY:0.01,atmNote:'Limited network, some surcharges'},
+  online:{name:'Online Bank',fee:0,odFee:0,savingsAPY:0.045,atmNote:'No branches — reimburses ATM fees'}
+};
+const QE=[
+  {ok:'Correct — checking is for daily transactions; savings is for money you protect and grow.',bad:'Checking accounts handle daily spending and transactions. Savings accounts are where you park money you don\'t plan to touch — they earn interest and add friction against spending.'},
+  {ok:'Correct — the $4.50 coffee costs $39.50 once the $35 overdraft fee is added.',bad:'With overdraft protection, the bank covers the shortfall and charges $35. A $4.50 purchase becomes $39.50. That\'s why opting out of overdraft coverage is often the smarter move.'},
+  {ok:'Correct — 4.5% on $3,000 = $135; 0.01% on $3,000 = $0.30. Same FDIC protection, $134.70 more per year.',bad:'$3,000 × 4.5% APY = $135/year. $3,000 × 0.01% APY = $0.30/year. The HYSA earns about $134 more — for the same money, same government insurance, just a different account.'}
+];
+let char={studentName:'',charName:'',tier:0,tierLabel:'',savings:0,hasEF:false,missedPayment:false};
+let state={};
+let quizScore=0,currentQ=0,currentRound=0,log=[],selTier=0;
+const ppFlags={ef:null,missed:null};
+const $=id=>document.getElementById(id);
+function show(id){const e=$(id);if(e)e.style.display='block';}
+function hide(id){const e=$(id);if(e)e.style.display='none';}
+function fmt(n){return '$'+Math.round(n).toLocaleString();}
+function clamp(n,a,b){return Math.max(a,Math.min(b,n));}
+
+function initState(){
+  if(!char.tier)char.tier=1;
+  if(!char.charName)char.charName='Alex';
+  const t=TIERS[char.tier]||TIERS[1];
+  state={
+    savings:char.savings||t.income*2,
+    income:t.income,
+    score:100,fh:55,
+    missedPayment:char.missedPayment,
+    hasEF:char.hasEF,
+    emergencyFund:char.hasEF?Math.round(t.efTarget*.5):0,
+    efTarget:t.efTarget,
+    bankChoice:'',
+    odEnrolled:false,
+    hasDirectDeposit:false,
+    hasHYSA:false,
+    feesPaid:0,
+    odFeesPaid:0,
+    atmFeesPaid:0,
+    interestEarned:0,
+    switchedBank:false
+  };
+  log=[];
+}
+
+function updateDash(){
+  $('d-savings').textContent=fmt(state.savings);
+  $('d-fh').textContent=state.fh+'/100';
+  const pct=clamp(state.fh,0,100);
+  const bar=$('d-fh-bar');
+  bar.style.width=pct+'%';
+  bar.style.background=pct>=60?'var(--green)':pct>=35?'#C49A1A':'var(--red)';
+  const bankNames={big:'Big National Bank',credit:'Credit Union',online:'Online Bank','':"Not chosen"};
+  $('d-bank').textContent=bankNames[state.bankChoice]||'Not chosen';
+  const efPct=state.efTarget>0?Math.round(state.emergencyFund/state.efTarget*100):0;
+  $('d-ef').textContent=fmt(state.emergencyFund)+' ('+efPct+'%)';
+  $('s-name').textContent=char.charName;
+}
+function updateSticky(t){$('s-round').textContent=t;$('sticky').className='on';}
+
+$('name-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-pp0').click();});
+$('inp-cname').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-pp1').click();});
+
+$('btn-pp0').onclick=function(){
+  const n=$('name-input').value.trim();if(!n){$('name-input').focus();return;}
+  char.studentName=n;hide('pp0');show('pp1');
+};
+[1,2,3].forEach(t=>{
+  $('t-btn-'+t).onclick=function(){
+    document.querySelectorAll('.tier-opt').forEach(el=>el.classList.remove('selected'));
+    this.classList.add('selected');selTier=t;checkReady();
+  };
+});
+document.querySelectorAll('.tgl').forEach(btn=>{
+  btn.onclick=function(){
+    const grp=this.dataset.grp;
+    document.querySelectorAll('.tgl[data-grp="'+grp+'"]').forEach(el=>el.classList.remove('on'));
+    this.classList.add('on');ppFlags[grp]=this.dataset.val;checkReady();
+  };
+});
+function checkReady(){
+  const cn=$('inp-cname').value.trim();
+  const ok=selTier&&cn&&ppFlags.ef!==null&&ppFlags.missed!==null;
+  const b=$('btn-pp1');b.disabled=!ok;if(ok)b.textContent='Continue →';
+}
+$('inp-cname').addEventListener('input',checkReady);
+
+$('btn-pp1').onclick=function(){
+  const cn=$('inp-cname').value.trim();if(!cn||!selTier)return;
+  char.charName=cn;char.tier=selTier;char.tierLabel=TIERS[selTier].label;
+  char.savings=parseInt($('inp-savings').value)||TIERS[selTier].income*2;
+  char.hasEF=ppFlags.ef==='true';
+  char.missedPayment=ppFlags.missed==='true';
+  buildConfirm();hide('pp1');show('pp2');
+};
+function buildConfirm(){
+  const t=TIERS[char.tier];
+  $('char-confirm-box').innerHTML=`<div class="char-box"><div class="cb-name">${char.charName}</div><div class="cb-tag">Lesson 4 Entry · Tier ${char.tier} — ${char.tierLabel}</div><div class="cb-grid"><div class="cb-stat"><div class="cb-label">Weekly Income</div><div class="cb-val">${fmt(t.income)}/week</div></div><div class="cb-stat"><div class="cb-label">Savings</div><div class="cb-val">${fmt(char.savings)}</div></div><div class="cb-stat"><div class="cb-label">EF Target</div><div class="cb-val">${fmt(t.efTarget)}</div></div><div class="cb-stat"><div class="cb-label">Flags</div><div class="cb-val">${char.missedPayment?'⚠ Missed payment':char.hasEF?'✓ EF established':'No flags'}</div></div></div></div>`;
+}
+$('btn-pp2').onclick=function(){hide('pp2');startReading();};
+
+function startReading(){
+  const t=TIERS[char.tier];
+  $('yn-title').textContent=char.charName+"'s Banking Snapshot";
+  $('yn-savings').textContent=fmt(char.savings);
+  $('yn-ef-target').textContent=fmt(t.efTarget);
+  const gap=Math.max(0,t.efTarget-(char.hasEF?t.efTarget*.5:0));
+  $('yn-ef-gap').textContent=char.hasEF?'~'+fmt(gap)+' more':'Full '+fmt(t.efTarget);
+  $('yn-big-int').textContent='$'+Math.round(char.savings*.0001).toFixed(2);
+  $('yn-hysa-int').textContent=fmt(char.savings*.045);
+  $('yn-fee-yr').textContent='$144/yr (big bank)';
+  show('phase-read');
+}
+
+document.querySelectorAll('.qopt').forEach(btn=>{
+  btn.onclick=function(){
+    const q=parseInt(this.dataset.q);if(q!==currentQ)return;
+    const opts=document.querySelectorAll('#qopts-'+q+' .qopt');
+    const fb=$('qfb-'+q);const correct=this.dataset.a==='true';
+    opts.forEach(o=>o.disabled=true);
+    this.className='qopt '+(correct?'correct':'incorrect');
+    fb.className='qfb show '+(correct?'ok':'bad');
+    if(correct){
+      quizScore++;
+      fb.innerHTML=`✓ ${QE[q].ok} <button class="btn btn-primary btn-sm" id="qnext-${q}" style="margin-top:.6rem;display:block">${q<2?'Next Question →':'See Results →'}</button>`;
+      $('qnext-'+q).onclick=()=>advQ(q);
+    } else {
+      fb.innerHTML=`✗ ${QE[q].bad} <button class="btn btn-secondary btn-sm" id="qretry-${q}" style="margin-top:.6rem;display:block">Try Again</button>`;
+      $('qretry-'+q).onclick=()=>retryQ(q);
+    }
+  };
+});
+function retryQ(q){document.querySelectorAll('#qopts-'+q+' .qopt').forEach(o=>{o.disabled=false;o.className='qopt';});$('qfb-'+q).className='qfb';}
+function advQ(q){
+  if(q<2){hide('qcard-'+q);currentQ=q+1;show('qcard-'+currentQ);}
+  else{hide('qcard-2');$('quiz-summary').textContent=`You got ${quizScore} out of 3. `+(quizScore===3?'Perfect — now apply it.':quizScore===2?'Solid. The simulation will reinforce the rest.':'Use the simulation to see these in action.');show('quiz-complete');}
+}
+$('btn-start-sim').onclick=function(){hide('phase-read');initState();startSim();};
+
+function bankPickHTML(){
+  return `<div class="bank-pick-grid">
+    <div class="bank-pick">
+      <div class="bank-pick-name">🏦 Big National Bank</div>
+      <div class="bank-pick-row"><span>Monthly fee</span><span style="color:var(--red)">$12 (waivable w/ DD)</span></div>
+      <div class="bank-pick-row"><span>Savings APY</span><span style="color:var(--red)">0.01%</span></div>
+      <div class="bank-pick-row"><span>Overdraft fee</span><span style="color:var(--red)">$35/transaction</span></div>
+      <div class="bank-pick-row"><span>ATM network</span><span>Large national</span></div>
+    </div>
+    <div class="bank-pick">
+      <div class="bank-pick-name">🤝 Credit Union</div>
+      <div class="bank-pick-row"><span>Monthly fee</span><span style="color:var(--green)">$0</span></div>
+      <div class="bank-pick-row"><span>Savings APY</span><span>~0.5–2%</span></div>
+      <div class="bank-pick-row"><span>Overdraft fee</span><span>$25/transaction</span></div>
+      <div class="bank-pick-row"><span>ATM network</span><span>Limited</span></div>
+    </div>
+    <div class="bank-pick">
+      <div class="bank-pick-name">💻 Online Bank</div>
+      <div class="bank-pick-row"><span>Monthly fee</span><span style="color:var(--green)">$0</span></div>
+      <div class="bank-pick-row"><span>Savings APY</span><span style="color:var(--green)">4–5%</span></div>
+      <div class="bank-pick-row"><span>Overdraft fee</span><span style="color:var(--green)">$0 (declined)</span></div>
+      <div class="bank-pick-row"><span>ATM fees</span><span style="color:var(--green)">Reimbursed</span></div>
+    </div>
+  </div>`;
+}
+
+const ROUNDS=[
+  {month:'September · Week 1',title:'Choose Your Bank',noGood:false,
+   situation:()=>`${char.charName} needs their own bank account — independent of their parents. First paycheck of the year is ready to be deposited. Three real options with meaningfully different fee structures, savings rates, and convenience.`,
+   context:'This decision cascades into every future round. The bank you choose determines your fee exposure, overdraft risk, savings growth, and ATM access for the year ahead.',
+   extra:()=>bankPickHTML(),
+   options:[
+    {label:'Big National Bank — convenience first',detail:'Everywhere. ATMs on every block. $12/month fee (waivable with direct deposit or $1,500 balance).',tag:'risky',unavail:()=>null,
+     apply:()=>{state.bankChoice='big';state.score-=3;log.push('Bank: Chose Big National Bank — $12/mo fee risk, low savings APY');return{type:'warning',title:'Convenient — but costly defaults.',text:`${char.charName} picked the recognizable name. The ATM network is genuinely useful. But the $12/month fee starts immediately unless they maintain $1,500 or set up direct deposit — and the 0.01% savings APY means money sitting there earns essentially nothing.`};}},
+    {label:'Credit Union — community bank alternative',detail:'$0 fees, member-owned, lower overdraft fees, moderate savings rates.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.bankChoice='credit';state.score+=5;state.fh+=3;log.push('Bank: Chose Credit Union — no fees, lower OD charges');return{type:'ok',title:'Smart community choice.',text:`No monthly fee. Overdraft fees are lower ($25 vs. $35). Savings APY is modest but better than the big bank. The tradeoff is ATM network coverage — but for most day-to-day use, this works well.`};}},
+    {label:'Online Bank — maximum financial efficiency',detail:'$0 fees, 4–5% APY on savings, ATM fees reimbursed. No physical branches.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.bankChoice='online';state.hasHYSA=true;const interest=Math.round(state.savings*.045);state.interestEarned+=interest;state.savings+=interest;state.score+=12;state.fh+=8;log.push('Bank: Chose Online Bank — 4.5% APY, zero fees, ATM reimbursed');return{type:'ok',title:'Best financial structure — requires discipline.',text:`No fees. No overdraft charges (card declines instead). 4–5% APY means savings are actually growing. ${char.charName} earns ${fmt(Math.round(state.savings*.045))} in interest over the year — versus pennies at a big bank. The only real tradeoff: no walk-in branch for complex transactions.`};}},
+    {label:'Just use a prepaid card — skip banks entirely',detail:'Load cash onto a prepaid Visa/Mastercard. No account needed.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.bankChoice='big';state.score-=12;state.fh-=8;log.push('Bank: Chose prepaid card — no real bank account, fees without benefits');return{type:'danger',title:'No real account means no financial foundation.',text:`Prepaid cards charge reload fees, monthly fees, and transaction fees — often more than a bank account. No interest earned. No credit building. No direct deposit. This isn't a smart workaround — it's an expensive non-solution. ${char.charName} needs a real bank account.`};}}
+   ]
+  },
+  {month:'September · Week 3',title:'The Overdraft Decision',noGood:false,
+   situation:()=>{
+    if(state.bankChoice==='online'){
+      return `${char.charName}'s debit card was declined at the register — the account was $12 short on a $54 grocery run. The online bank doesn't offer overdraft coverage; the transaction simply didn't go through. There was a line. It was awkward.`;
+    }
+    const fee=BANKS[state.bankChoice]?.odFee||35;
+    return `${char.charName}'s debit card covered a $54 grocery run — but the account only had $42. The ${BANKS[state.bankChoice]?.name||'bank'} covered the $12 shortfall and charged a ${fmt(fee)} overdraft fee. The $54 groceries cost ${fmt(54+fee)}.`;
+   },
+   context:()=>{
+    if(state.bankChoice==='online')return 'Online banks typically decline transactions rather than charge overdraft fees — the embarrassment is real but the cost is zero. The question is: what does this reveal about the balance tracking habit?';
+    return 'Overdraft protection sounds like a safety net. It is one — for the bank. A single overdraft turns a $54 grocery run into an $89 expense. Opting out means your card gets declined. Embarrassing for 60 seconds. Much cheaper.';
+   },
+   extra:null,
+   options:[
+    {label:'Opt OUT of overdraft — let the card decline instead',detail:'Transactions blocked when balance is insufficient. No $35 fee. Occasional embarrassment.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.odEnrolled=false;state.score+=10;state.fh+=6;if(state.bankChoice!=='online'){log.push('Overdraft: Opted out — card will decline, no OD fees');}else{log.push('Overdraft: Online bank already blocks — no action needed, tracked habit issue');}return{type:'ok',title:'Right call.',text:`${char.charName} opted out of overdraft protection. The card will be declined if there are insufficient funds — which is mildly inconvenient but costs $0. The embarrassment is 60 seconds. The fee would have been $35. This is almost always the better choice.`};}},
+    {label:'Stay enrolled in overdraft protection — the safety net matters',detail:'Bank covers shortfalls. $35 fee per transaction.',tag:'risky',unavail:()=>state.bankChoice==='online'?'Online bank automatically declines — no enrollment option.':null,
+     apply:()=>{state.odEnrolled=true;state.odFeesPaid+=35;state.savings-=35;state.score-=8;state.fh-=5;log.push('Overdraft: Stayed enrolled — $35 fee paid, risk of future fees');return{type:'danger',title:'Convenience at a steep price.',text:`${char.charName} kept overdraft protection. The $35 fee is paid. If this happens three more times this semester, that\'s $105 in bank fees on shortfalls that should have been caught by better balance tracking. Opting out removes the temptation and the cost.`};}},
+    {label:'Link savings to checking as overdraft backup',detail:'Free or low-cost at most banks. Transfers from savings cover shortfalls.',tag:'balanced',unavail:()=>state.bankChoice==='online'?'Online bank auto-declines — no linking needed.':null,
+     apply:()=>{state.odEnrolled=false;state.score+=7;state.fh+=4;log.push('Overdraft: Linked savings as backup — smart low-cost protection');return{type:'ok',title:'Smart middle path.',text:`Savings-linked overdraft costs $5–10 per transfer (or nothing at many credit unions) instead of $35 per transaction. It protects against accidental overdrafts without the punishing fee structure. ${char.charName} keeps the safety without the trap.`};}},
+    {label:'Set up daily balance alerts instead',detail:'Text/email when balance drops below $50. Awareness as protection.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.odEnrolled=false;state.score+=5;state.fh+=3;log.push('Overdraft: Set balance alerts — proactive monitoring approach');return{type:'ok',title:'Prevention beats recovery.',text:`Balance alerts cost nothing and catch the problem before it happens. ${char.charName} will get a text when the account dips below $50 — enough warning to transfer funds or hold off on purchases. Simple and free.`};}}
+   ]
+  },
+  {month:'October · Month End',title:'The Monthly Statement',noGood:false,
+   situation:()=>{
+    if(state.bankChoice==='big'&&!state.hasDirectDeposit){
+      return `First full month complete. The bank statement shows a $12 monthly maintenance fee — charged automatically for not meeting the minimum balance or direct deposit requirement. The fee is sitting there in the transaction list.`;
+    }
+    if(state.bankChoice==='big'&&state.hasDirectDeposit){
+      return `First full month complete. No monthly fee charged — direct deposit waived it. But the savings account shows $0.03 in interest earned. On ${fmt(state.savings)} in savings, the bank earned more from lending out that money than it paid back.`;
+    }
+    if(state.bankChoice==='credit'){
+      return `First full month. No monthly fee. The credit union statement shows ${fmt(Math.round(state.savings*.01/12))} in interest earned on savings. Small — but real. And $0 in account maintenance fees.`;
+    }
+    return `First full month with the online bank. No fees. The savings account shows ${fmt(Math.round(state.savings*.045/12))} in interest earned this month. That\'s ${fmt(Math.round(state.savings*.045))} annualized — on the same money that would have earned pennies at a big bank.`;
+   },
+   context:'Monthly statements reveal the true cost of banking choices. Most people never read them. The ones who do catch fees, errors, and missed opportunities early.',
+   extra:null,
+   options:[
+    {label:'Read the statement line by line and audit every charge',detail:'Takes 10 minutes. Catches fees, errors, and unauthorized transactions.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.score+=8;state.fh+=5;log.push('Statement: Read line by line — caught all fees and charges');return{type:'ok',title:'This habit is worth hundreds per year.',text:`${char.charName} read the full statement. Every charge is accounted for. Any error found can be disputed within 60 days. Any fee found is a reason to adjust banking behavior. Ten minutes a month protects against fraud, errors, and fee creep.`};}},
+    {label:'Call the bank to dispute the $12 fee (if charged)',detail:'Banks often waive the first fee for new customers who ask.',tag:'balanced',unavail:()=>state.bankChoice!=='big'||state.hasDirectDeposit?'No fee was charged this month.':null,
+     apply:()=>{if(state.bankChoice==='big'&&!state.hasDirectDeposit){state.savings+=12;state.feesPaid-=12;state.score+=6;log.push('Statement: Called bank, disputed $12 fee — waived as first-time courtesy');}return{type:'ok',title:'One call. $12 back.',text:`${char.charName} called, explained it was their first month, and asked for a fee waiver. The bank agreed — most will do this once. The $12 is back. But this approach only works once, and the underlying fee structure hasn\'t changed. A longer-term solution is still needed.`};}},
+    {label:'Set up direct deposit to waive the fee going forward',detail:'If using a big bank, direct deposit typically waives the monthly fee.',tag:'disciplined',unavail:()=>state.bankChoice!=='big'?'No monthly fee to waive with your current bank.':null,
+     apply:()=>{state.hasDirectDeposit=true;state.savings+=12;state.feesPaid-=12;state.score+=8;state.fh+=5;log.push('Statement: Set up direct deposit — monthly fee waived going forward');return{type:'ok',title:'Fee permanently waived.',text:`Direct deposit set up. The $12/month fee is gone. ${char.charName} saves $144/year just by changing how their paycheck is delivered. The low savings APY is still a limitation — but at least the fee drain is stopped.`};}},
+    {label:'Glance at the total and move on',detail:'Note the balance. Don\'t read the details.',tag:'risky',unavail:()=>null,
+     apply:()=>{if(state.bankChoice==='big'&&!state.hasDirectDeposit){state.feesPaid+=12;state.savings-=12;state.score-=5;}log.push('Statement: Glanced at total only — fee/errors not audited');return{type:'warning',title:'Unread statements accumulate.',text:`${char.charName} didn\'t read the detail. Any fee that was charged stayed charged. Any error went undetected. Banks count on customers not reading statements — that\'s how fee revenue compounds. Ten minutes a month is a cheap investment against this.`};}}
+   ]
+  },
+  {month:'November · Week 1',title:'Direct Deposit Setup',noGood:false,
+   situation:()=>`${char.charName}'s employer asks for banking information to set up direct deposit. Paycheck currently arrives as a paper check — requires a trip to the bank to deposit, sometimes with a hold on funds. Direct deposit means money lands in the account the same day it\'s processed.`,
+   context:'Direct deposit is free, faster, and often unlocks banking benefits. There is almost no reason not to set it up — unless you need cash or want to keep your employer from knowing your bank.',
+   extra:null,
+   options:[
+    {label:'Set up direct deposit immediately',detail:'Faster access to funds, waives fees at some banks, no deposit trips.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.hasDirectDeposit=true;state.score+=8;state.fh+=5;if(state.bankChoice==='big'){state.feesPaid=0;log.push('Direct deposit: Set up — waives big bank monthly fee, faster funds');}else{log.push('Direct deposit: Set up — faster paycheck access');}return{type:'ok',title:'Smart and simple.',text:`Direct deposit is set up. Paycheck arrives on payday morning instead of requiring a trip to deposit a check. At the big bank, this also waives the $12/month fee. There is no real downside to direct deposit for an employee.`};}},
+    {label:'Split direct deposit between checking and savings',detail:'Automate the savings portion. Pay yourself before you can spend it.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{state.hasDirectDeposit=true;const autoSave=Math.round(state.income*.2*4);state.savings+=autoSave;state.emergencyFund+=Math.round(autoSave*.5);state.score+=12;state.fh+=8;log.push(`Direct deposit: Split — auto-saved ${fmt(autoSave)} this month to savings`);return{type:'ok',title:'Automated savings built in.',text:`${char.charName} set up split direct deposit: 80% to checking, 20% directly to savings. The savings happen before the money is visible in the spending account. This is "pay yourself first" as a system, not a plan — it works even when willpower doesn\'t.`};}},
+    {label:'Keep the paper check — more control',detail:'Cash the check yourself. Handle allocations manually.',tag:'neutral',unavail:()=>null,
+     apply:()=>{state.score-=2;log.push('Direct deposit: Declined — keeping paper check');return{type:'warning',title:'Manual systems fail more often.',text:`Paper checks work. But depositing them requires a trip to the bank, processing holds can delay access to funds, and there\'s no automatic split between accounts. The "control" of a paper check is largely illusory — direct deposit with a split is more controlled, not less.`};}},
+    {label:'Use a different account for direct deposit',detail:'Keep primary account separate. Employer gets one account, personal use is another.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.hasDirectDeposit=true;state.score+=4;log.push('Direct deposit: Set up in secondary account — separate flow');return{type:'ok',title:'Workable — but adds complexity.',text:`Using a separate account for direct deposit is a legitimate strategy — some people use it to keep work income separate until it\'s allocated. It works, but only with discipline to actually move money where it needs to go.`};}}
+   ]
+  },
+  {month:'December · Month End',title:'The High-Yield Savings Discovery',noGood:false,
+   situation:()=>`A classmate mentions their savings account earns 4.5% APY — and they\'re surprised ${char.charName}'s doesn\'t. ${char.charName} checks: their current savings account (${BANKS[state.bankChoice]?.name||'current bank'}) earns ${state.bankChoice==='online'?'4.5%':state.bankChoice==='credit'?'~1%':'0.01%'} APY. On ${fmt(state.savings)} in savings, the annual interest difference between 0.01% and 4.5% is ${fmt(Math.round(state.savings*.045)-Math.round(state.savings*.0001))}.`,
+   context:'High-yield savings accounts are FDIC-insured, free to open, and available to anyone. The only cost of switching is 15 minutes of paperwork and 1–3 days for transfers. The benefit compounds every year.',
+   extra:null,
+   options:[
+    {label:'Open a HYSA and move savings there immediately',detail:'4–5% APY. FDIC-insured. Free. Takes 15 minutes.',tag:'savvy',unavail:()=>state.bankChoice==='online'?'Already in an online bank with HYSA rates — nothing to change.':null,
+     apply:()=>{state.hasHYSA=true;const newInterest=Math.round(state.savings*.045);const oldInterest=state.bankChoice==='credit'?Math.round(state.savings*.01):Math.round(state.savings*.0001);const gain=newInterest-oldInterest;state.savings+=newInterest;state.interestEarned+=newInterest;state.score+=12;state.fh+=8;log.push(`HYSA: Opened and moved savings — earned ${fmt(newInterest)} interest this year`);return{type:'ok',title:'Money is now working.',text:`${char.charName} opened a high-yield savings account and moved the savings balance. The same FDIC protection. Zero fees. ${fmt(newInterest)} earned in interest this year vs. what the old account paid. This is one of the highest-ROI financial moves available — 15 minutes of paperwork, recurring annual benefit.`};}},
+    {label:'Research first, open next month',detail:'Look into options before committing. Ally, Marcus, SoFi, etc.',tag:'balanced',unavail:()=>state.bankChoice==='online'?'Already at HYSA rates.':null,
+     apply:()=>{state.score+=4;log.push('HYSA: Researched options — opening deferred to next month');return{type:'warning',title:'Research is good. Delay costs real money.',text:`Every month without the HYSA is interest not earned. Research is legitimate — but for a standard FDIC-insured savings account, the decision is low-risk. ${char.charName} lost one month of higher interest waiting. Open the account, then refine.`};}},
+    {label:'Leave savings where it is — switching feels complicated',detail:'Same bank for everything. Simpler.',tag:'risky',unavail:()=>state.bankChoice==='online'?'Already at HYSA rates.':null,
+     apply:()=>{state.score-=5;const missed=Math.round(state.savings*.045)-Math.round(state.savings*.0001);log.push(`HYSA: Did not switch — missed ${fmt(missed)} in annual interest`);return{type:'danger',title:'Inertia is expensive.',text:`The perceived complexity of switching is the only barrier — and it takes 15 minutes. ${char.charName} left ${fmt(Math.round(state.savings*.045))} on the table this year by staying in a 0.01% account. That amount grows every year the switch doesn\'t happen.`};}},
+    {label:'Ask a parent if it\'s safe before opening',detail:'Verify FDIC insurance and legitimacy before moving money.',tag:'social',unavail:()=>state.bankChoice==='online'?'Already at HYSA rates.':null,
+     apply:()=>{state.hasHYSA=true;const newInterest=Math.round(state.savings*.045);state.savings+=newInterest;state.interestEarned+=newInterest;state.score+=8;state.fh+=5;log.push(`HYSA: Opened after verifying with parent — earning ${fmt(newInterest)}/yr`);return{type:'ok',title:'Good instinct. Good outcome.',text:`Checking with a trusted adult before moving savings is smart, not hesitant. The parent confirmed: FDIC-insured, major institutions, legitimate. ${char.charName} opened the account. Money is now working.`};}}
+   ]
+  },
+  {month:'January · New Year',title:'The ATM Fee Trap',noGood:true,
+   situation:()=>`${char.charName} is out late with friends and needs $40 in cash. The nearest ATM is out-of-network. The screen shows: ATM fee $3.50 + ${BANKS[state.bankChoice==='online'?'online':state.bankChoice]?.name||'bank'} out-of-network fee ${state.bankChoice==='online'?'(reimbursed)':'$2.50'} = ${state.bankChoice==='online'?'$3.50 (reimbursed at month end)':'$6.00 in fees to access your own $40'}.`,
+   context:'⚠️ No good option. Either pay the fee or solve it another way — each path has a cost. ATM fees are one of the most avoidable recurring expenses in personal finance.',
+   extra:null,
+   options:[
+    {label:'Use the ATM — pay the fee',detail:()=>state.bankChoice==='online'?'Pay $3.50 (reimbursed at month end — effective cost $0).':'Pay $6 in fees. Get the $40. Move on.',tag:'neutral',unavail:()=>null,
+     apply:()=>{
+      if(state.bankChoice==='online'){log.push('ATM: Used out-of-network ATM — $3.50 fee reimbursed at month end');return{type:'ok',title:'Reimbursed — but understand why.',text:`Online banks typically reimburse ATM fees monthly. The $3.50 comes back at month end. This is one of the structural advantages of online banking — ATM access without the fee anxiety.`};}
+      state.atmFeesPaid+=6;state.savings-=6;state.score-=3;
+      log.push('ATM: Paid $6 in OON fees to access $40 — 15% fee rate');
+      return{type:'warning',title:'$6 to access $40 — a 15% access fee.',text:`The fee is paid. The cash is in hand. But a $6 fee on a $40 withdrawal is a 15% surcharge on your own money. Do this monthly and it\'s $72/year. The fix: plan for cash needs, use cash-back at stores, or choose a bank that reimburses fees.`};
+     }},
+    {label:'Get cash-back at a nearby store instead',detail:'Buy a $1 item, get $40 cash back. Most grocery stores offer this free.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.score+=8;state.fh+=3;log.push('ATM: Got cash-back at store — $0 fee, bought $1 item');return{type:'ok',title:'No fee. Small workaround.',text:`Cash-back at a grocery store or pharmacy is free at most retailers. ${char.charName} bought a small item and got the $40 in cash at the register. The workaround cost $1 and took 5 minutes. ATM: $6. Store cash-back: $1. This habit saves money whenever cash is needed.`};}},
+    {label:'Skip the cash — pay with your card instead',detail:'Avoid the ATM entirely. Use debit or digital payment.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.score+=5;log.push('ATM: Skipped ATM entirely — paid with card');return{type:'ok',title:'Cleanest solution.',text:`No fee. No cash. No ATM. Most transactions can be done by card, and digital wallets are accepted almost everywhere. ${char.charName} keeps $6 that would have evaporated. The only real scenario where this doesn\'t work: cash-only businesses.`};}},
+    {label:'Use this as motivation to switch banks',detail:'The ATM fee is the final straw. Research better options.',tag:'disciplined',unavail:()=>state.bankChoice==='online'?'Already with an online bank — already reimbursed.':null,
+     apply:()=>{state.atmFeesPaid+=6;state.savings-=6;state.switchedBank=true;state.bankChoice='online';state.hasHYSA=true;state.score+=6;state.fh+=5;log.push('ATM: Fee paid, but switched to online bank — future fees reimbursed');return{type:'ok',title:'Short-term cost. Long-term win.',text:`${char.charName} paid the $6 — and used it as the catalyst to switch banks. Online bank opened. Future ATM fees: reimbursed. Future savings APY: 4–5%. Monthly fees: $0. One annoying $6 fee triggered a decision worth hundreds of dollars per year.`};}}
+   ]
+  },
+  {month:'March · Spring Semester',title:'Emergency Fund — Build or Borrow?',noGood:false,
+   situation:()=>{
+    const target=TIERS[char.tier]?.efTarget||2400;
+    const curr=state.emergencyFund;
+    const gap=Math.max(0,target-curr);
+    const social=char.tier===1?150:char.tier===2?200:300;
+    return `A spring break trip opportunity: ${fmt(social)} for the group trip. ${char.charName}'s emergency fund is at ${fmt(curr)} — ${curr>=target?'fully funded.':'still '+fmt(gap)+' short of the '+fmt(target)+' target.'} Taking the money from savings would set back the emergency fund timeline.`;
+   },
+   context:'This is the moment the emergency fund concept gets tested. Social pressure vs. financial security. Both matter. The question is whether the fund is treated as untouchable or as flexible savings.',
+   extra:null,
+   options:[
+    {label:'Hold the line — emergency fund comes first',detail:'Skip the trip. Keep building the fund.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{state.score+=12;state.fh+=8;if(state.emergencyFund<state.efTarget){state.emergencyFund+=Math.round(TIERS[char.tier].income*.15);}log.push('EF: Held the line — did not raid emergency fund for social event');return{type:'ok',title:'The fund stays intact.',text:`${char.charName} said no to the trip and yes to the fund. The emergency fund is not a vacation fund. This is the distinction that matters — the rule only works if it\'s enforced. Social cost: real. Financial security payoff: compounds every month going forward.`};}},
+    {label:'Go on the trip — but use earned income, not savings',detail:'Work extra shifts to cover the trip cost. Fund stays untouched.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.score+=8;state.fh+=5;log.push('EF: Funded trip through extra work — savings protected');return{type:'ok',title:'Creative and disciplined.',text:`${char.charName} picked up extra shifts to cover the trip instead of raiding savings. More work, same fund balance, same social outcome. This is the right instinct: protect the fund by earning more, not by borrowing from it.`};}},
+    {label:'Raid savings for the trip — rebuild after',detail:'Take the money. The fund can wait another month or two.',tag:'risky',unavail:()=>null,
+     apply:()=>{const cost=char.tier===1?150:char.tier===2?200:300;state.savings-=cost;state.emergencyFund=Math.max(0,state.emergencyFund-cost);state.score-=8;state.fh-=5;log.push(`EF: Raided savings for trip — set back EF by ${fmt(cost)}`);return{type:'danger',title:'Short-term fun, longer-term exposure.',text:`${char.charName} went on the trip. The emergency fund is now ${fmt(cost)} shorter. Rebuilding takes time, and during that time, any real emergency would arrive without a cushion. The fund is not a savings account to dip into — treating it that way defeats its purpose.`};}},
+    {label:'Decline without explanation — protect privacy around finances',detail:'Say you\'re busy. No need to explain the budget decision.',tag:'social',unavail:()=>null,
+     apply:()=>{state.score+=6;state.fh+=4;log.push('EF: Declined trip privately — financial reasoning kept private');return{type:'ok',title:'Valid choice. Financial decisions are private.',text:`${char.charName} declined without detailing why. Sharing your budget reasoning with a friend group is a personal choice — not an obligation. "Can\'t make it this time" is a complete sentence. The fund is intact.`};}}
+   ]
+  },
+  {month:'May · End of Year',title:'Emergency Fund: Setting the Target',noGood:false,
+   situation:()=>{
+    const t=TIERS[char.tier]||TIERS[1];
+    const weeksToTarget=Math.ceil((t.efTarget-state.emergencyFund)/Math.max(state.income*.15,1));
+    return `End of freshman year. ${char.charName} takes stock: emergency fund is at ${fmt(state.emergencyFund)} against a ${fmt(t.efTarget)} target. At the current savings rate, reaching the target would take roughly ${weeksToTarget} weeks. Summer is coming — the highest-earning season. How do they approach the final push to a fully-funded safety net?`;
+   },
+   context:'A fully-funded emergency fund changes your relationship with risk. With one, a job loss or emergency is an inconvenience. Without one, it\'s a debt spiral. The target is worth hitting.',
+   extra:null,
+   options:[
+    {label:'Make the EF the #1 savings priority this summer',detail:'All discretionary savings go to the fund first. Trip hits the target before anything else.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{const add=Math.round(TIERS[char.tier].income*.25*12);state.savings+=add;state.emergencyFund=Math.min(state.efTarget,state.emergencyFund+add);const hitTarget=state.emergencyFund>=state.efTarget;state.hasEF=hitTarget||state.hasEF;state.score+=12;state.fh+=10;log.push(`EF: Made top priority — added ${fmt(add)}, fund now at ${fmt(state.emergencyFund)}`);return{type:'ok',title:hitTarget?'Emergency fund fully funded.':'Strong summer progress.',text:hitTarget?`${char.charName} hit the target. The full ${fmt(state.efTarget)} emergency fund is in place. This changes everything — any emergency from here can be handled without going into debt. Sophomore year starts on solid ground.`:`Good progress — the fund grew by ${fmt(add)} this summer. It\'s not at target yet, but the trajectory is right. Keeping it the priority into sophomore year gets there.`};}},
+    {label:'Split savings between EF and other goals',detail:'Half to emergency fund, half to other savings priorities.',tag:'balanced',unavail:()=>null,
+     apply:()=>{const add=Math.round(TIERS[char.tier].income*.12*12);state.savings+=add*2;state.emergencyFund=Math.min(state.efTarget,state.emergencyFund+add);state.score+=7;state.fh+=5;log.push(`EF: Balanced approach — split savings between EF and goals`);return{type:'ok',title:'Balanced — slower but sustainable.',text:`${char.charName} split the summer savings between the emergency fund and other priorities. The EF is growing. It\'ll take longer to reach the target, but progress continues. As long as other goals don\'t crowd out the EF entirely, this works.`};}},
+    {label:'Move the EF to a high-yield savings account first',detail:'If not already there — HYSA earns more and keeps it separate.',tag:'savvy',unavail:()=>state.hasHYSA?'Already in a HYSA.':null,
+     apply:()=>{state.hasHYSA=true;const interest=Math.round(state.emergencyFund*.045);state.savings+=interest;state.interestEarned+=interest;state.score+=10;state.fh+=8;log.push(`EF: Moved to HYSA — now earning ${fmt(interest)}/yr in interest on the fund`);return{type:'ok',title:'The emergency fund is now earning.',text:`${char.charName} moved the emergency fund to a high-yield savings account. It\'s still protected. It\'s still separate. And now it earns ${fmt(interest)} a year just by existing. The fund is working while it waits.`};}},
+    {label:'Keep the fund where it is and reassess next year',detail:'It\'s good enough for now. Revisit when finances are more stable.',tag:'neutral',unavail:()=>null,
+     apply:()=>{state.score+=2;log.push('EF: Kept as-is — reassess next year');return{type:'warning',title:'Stable — but the gap is real.',text:`${char.charName} isn\'t making the emergency fund worse. But the gap between current balance and target represents exposure to a debt spiral if anything significant goes wrong. Every month without the full fund is a month running without a net.`};}}
+   ]
+  }
+];
+
+function startSim(){show('phase-sim');updateSticky('Round 1 of 8');updateDash();showRound(0);}
+
+function showRound(n){
+  currentRound=n;
+  const r=ROUNDS[n];
+  updateSticky('Round '+(n+1)+' of '+ROUNDS.length);
+  updateDash();
+  hide('consequence-card');show('round-card');
+  const ctx=typeof r.context==='function'?r.context():r.context;
+  const extraHTML=typeof r.extra==='function'?r.extra():r.extra||'';
+  let optsHTML='';
+  r.options.forEach((opt,i)=>{
+    const um=opt.unavail();
+    const dis=um?'disabled':'';
+    const detail=typeof opt.detail==='function'?opt.detail():opt.detail;
+    const dTxt=um?`<div class="odetail opt-det" style="color:#999;font-style:italic">${um}</div>`:`<div class="odetail opt-det">${detail}</div>`;
+    optsHTML+=`<button class="obtn opt" id="ob-${n}-${i}" ${dis}><div class="otag tag-${um?'unavailable':opt.tag}">${um?'UNAVAILABLE':opt.tag.toUpperCase()}</div><div class="olabel">${opt.label}</div>${dTxt}</button>`;
+  });
+  const ngBanner=r.noGood?'<div class="nogood"><strong>⚠️ No good option this round.</strong> All choices have a cost. Pick the one with the best long-term logic.</div>':'';
+  $('round-card').innerHTML=`<div class="rhdr"><div class="rbadge">${n+1}</div><div><div class="rmonth">${r.month}</div><div class="rtitle-el" id="rtitle">${r.title}</div></div></div>${ngBanner}<div class="situation">${r.situation()}</div>${extraHTML}<div class="ctxbox"><strong>Context:</strong> ${ctx}</div><div class="olist">${optsHTML}</div>`;
+  r.options.forEach((opt,i)=>{
+    const btn=$('ob-'+n+'-'+i);
+    if(btn&&!btn.disabled)btn.onclick=()=>pick(n,i);
+  });
+}
+
+function pick(rIdx,oIdx){
+  const r=ROUNDS[rIdx];
+  const result=r.options[oIdx].apply();
+  r.options.forEach((_,i)=>{
+    const b=$('ob-'+rIdx+'-'+i);
+    if(b){b.disabled=true;b.style.opacity=i===oIdx?'1':'0.35';}
+  });
+  const cc=$('consequence-card');
+  $('con-banner').className='cbanner '+result.type;
+  $('con-title').textContent=result.title;
+  $('con-text').textContent=result.text;
+  cc.style.display='block';
+  genSave();show('save-panel');
+  const nb=$('next-btn');
+  const isLast=rIdx===ROUNDS.length-1;
+  nb.textContent=isLast?'See My Results →':'Continue →';
+  nb.onclick=isLast?showFinal:()=>showRound(rIdx+1);
+  try{cc.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
+}
+
+function genSave(){
+  $('save-out').value=buildSave();
+  const cb=$('save-copy-btn');cb.style.display='inline-block';
+  $('save-gen-btn').onclick=()=>{$('save-out').value=buildSave();cb.style.display='inline-block';};
+  cb.onclick=()=>{navigator.clipboard.writeText($('save-out').value).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('save-out').select();document.execCommand('copy');});};
+}
+
+function buildSave(){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  return['=== LESSON 4 PROGRESS SAVE ===',`Date: ${now}`,`Student: ${char.studentName}`,`Character: ${char.charName} | Tier ${char.tier} — ${char.tierLabel}`,`Round: ${currentRound+1} of ${ROUNDS.length}`,'--- STATUS ---',`Savings: ${fmt(state.savings)}`,`Bank: ${state.bankChoice||'not chosen'}`,`EF: ${fmt(state.emergencyFund)} of ${fmt(state.efTarget)}`,`Score: ${state.score}`,'--- LOG ---',...log.map((l,i)=>`${i+1}. ${l}`)].join('\n');
+}
+
+function showFinal(){
+  hide('phase-sim');show('phase-final');
+  const fc=$('final-card');if(fc)fc.style.display='block';
+  const rc=$('round-card');if(rc)rc.innerHTML='';
+  document.querySelectorAll('.ref-cn').forEach(el=>el.textContent=char.charName);
+  const sc=clamp(state.score,0,100);
+  let tn,td,tc;
+  if(sc>=80){tn='Banking Literate';td='Strong decisions all year. You understand fees, overdraft traps, the HYSA advantage, and why the emergency fund is non-negotiable.';tc='#1B5E1B';}
+  else if(sc>=60){tn='Getting the Structure Right';td='Good instincts in most areas. A few costly decisions — especially around fees and the emergency fund — that add up over time.';tc='#8B6914';}
+  else if(sc>=40){tn='Paying to Learn';td='Bank fees, overdraft charges, or missed interest cost real money this year. These are fixable — but only if the patterns change.';tc='#C45A00';}
+  else{tn='Reset Required';td:'Multiple costly banking decisions compounded. Understanding where the leaks are is the first step to fixing them.';tc='#7A0000';}
+  const bankNames={big:'Big National Bank',credit:'Credit Union',online:'Online Bank','':"Not set"};
+  const efPct=state.efTarget>0?Math.round(state.emergencyFund/state.efTarget*100):0;
+  fc.innerHTML=`<div class="fslabel">Final Score</div><div class="fsnum" id="final-score">${sc}</div><div class="fsname" style="color:${tc}">${tn}</div><div class="fsdesc">${td}</div><div class="fstats"><div class="fstat"><div class="fstat-label">Final Savings</div><div class="fstat-val">${fmt(state.savings)}</div></div><div class="fstat"><div class="fstat-label">Bank Chosen</div><div class="fstat-val" style="font-size:.8rem;font-family:'Source Sans 3',sans-serif">${bankNames[state.bankChoice]||'—'}</div></div><div class="fstat"><div class="fstat-label">EF Progress</div><div class="fstat-val">${fmt(state.emergencyFund)} (${efPct}%)</div></div></div>`;
+  $('f-log').innerHTML=log.map((l,i)=>`<div class="logitem">${i+1}. ${l}</div>`).join('');
+  $('export-gen-btn').onclick=function(){
+    const txt=buildExport();
+    $('export-out').value=txt;
+    const cb=$('export-copy-btn');cb.style.display='inline-block';
+    try{
+      localStorage.setItem('fs_student_name',char.studentName);
+      localStorage.setItem('fs_character_name',char.charName);
+      localStorage.setItem('fs_tier',char.tier);
+      localStorage.setItem('fs_tier_label',char.tierLabel);
+      localStorage.setItem('fs_savings',state.savings);
+      localStorage.setItem('fs_fh',state.fh);
+      localStorage.setItem('fs_missed_payment',state.missedPayment);
+      localStorage.setItem('fs_has_ef',state.hasEF||state.emergencyFund>=state.efTarget);
+      localStorage.setItem('fs_bank_choice',state.bankChoice);
+      localStorage.setItem('fs_has_hysa',state.hasHYSA);
+      localStorage.setItem('fs_ef_amount',state.emergencyFund);
+      localStorage.setItem('fs_passport',txt);
+      localStorage.setItem('fs_lesson_04_complete','true');
+    }catch(e){}
+    cb.onclick=()=>{navigator.clipboard.writeText(txt).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('export-out').select();document.execCommand('copy');});};
+  };
+  try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
+}
+
+function buildExport(){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const r1=$('ref1').value||'[No response]';
+  const r2=$('ref2').value||'[No response]';
+  const r3=$('ref3').value||'[No response]';
+  const bankNames={big:'Big National Bank',credit:'Credit Union',online:'Online Bank','':"Not set"};
+  const efFull=state.emergencyFund>=state.efTarget||state.hasEF;
+  return[
+    '╔══════════════════════════════════════════════╗',
+    '║   FINANCIAL FOUNDATIONS — CHARACTER PASSPORT  ║',
+    '╚══════════════════════════════════════════════╝',
+    '',`STUDENT: ${char.studentName}`,`DATE: ${now}`,'',
+    '--- CHARACTER ---',`Name: ${char.charName}`,`Tier: ${char.tier} — ${char.tierLabel}`,'',
+    '--- FINANCES ---',
+    `Weekly Gross: ${fmt(TIERS[char.tier]?TIERS[char.tier].income:175)}`,
+    `Current Savings: ${fmt(state.savings)}`,
+    `Financial Health: ${state.fh}/100`,
+    `Emergency Fund: ${fmt(state.emergencyFund)} of ${fmt(state.efTarget)} target (${efFull?'FULLY FUNDED':'In Progress'})`,
+    `Bank: ${bankNames[state.bankChoice]||'—'}`,
+    `High-Yield Savings: ${state.hasHYSA?'YES — earning 4-5% APY':'No'}`,
+    `Direct Deposit: ${state.hasDirectDeposit?'YES':'No'}`,
+    `Missed Payment: ${state.missedPayment?'YES — affects Lesson 5':'No'}`,
+    `Interest Earned This Year: ${fmt(state.interestEarned)}`,
+    `OD Fees Paid: ${state.odFeesPaid>0?fmt(state.odFeesPaid):'$0'}`,
+    `ATM Fees Paid: ${state.atmFeesPaid>0?fmt(state.atmFeesPaid):'$0'}`,'',
+    '--- LESSON 4 RESULTS ---',`Final Score: ${clamp(state.score,0,100)}/100`,'',
+    '--- DECISION LOG ---',...log.map((l,i)=>`${i+1}. ${l}`),'',
+    '--- REFLECTION ---',`Q1: ${r1}`,`Q2: ${r2}`,`Q3: ${r3}`,'',
+    '--- LESSON STATUS ---',
+    '✓ Lesson 1 — Budgeting & Cash Flow: COMPLETE',
+    '✓ Lesson 2 — Your First Paycheck: COMPLETE',
+    '✓ Lesson 3 — Careers & Earning Potential: COMPLETE',
+    '✓ Lesson 4 — Banking & Your Safety Net: COMPLETE',
+    '  Lesson 5 — Credit: Scores & Cards: Pending',
+    '  Lesson 6 — Debt: Good, Bad & Student Loans: Pending',
+    '  Lesson 7 — Inflation & Investing: Pending',
+    '  Lesson 8 — Insurance: Pending',
+    '  Lesson 9 — The True Cost of a Car: Pending',
+    '  Lesson 10 — Renting vs. Buying: Pending','',
+    '══════════════════════════════════════════════',
+    'Paste this block at the top of your Google Doc.',
+    '══════════════════════════════════════════════'
+  ].join('\n');
+}
+</script>
+</body>
+</html>

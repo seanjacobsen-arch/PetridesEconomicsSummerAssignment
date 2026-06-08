@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1 — Budgeting & Cash Flow | Financial Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#0b4ba0;--navy-dark:#1A2744;--red:#7A0000;--cream:#F5F2EC;--white:#fff;--muted:#555;--border:#D8D4CC;--green:#1B5E1B;--green-bg:#EFF7EF;--red-bg:#FDF0F0;--amber:#FFF3CD;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:#1A1A1A;line-height:1.6;font-size:16px;}
+#sticky{position:sticky;top:0;z-index:100;background:var(--navy-dark);color:white;padding:.65rem 1.25rem;display:none;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+#sticky.on{display:flex;}
+.s-brand{font-family:'Playfair Display',serif;font-size:.95rem;}.s-sub{font-size:.68rem;opacity:.6;margin-top:.1rem;}.s-right{font-size:.78rem;text-align:right;}
+.container{max-width:860px;margin:0 auto;padding:1.5rem 1.25rem;}
+.phase-hdr{background:linear-gradient(140deg,var(--navy-dark) 0%,var(--navy) 100%);color:white;padding:2.75rem 1.5rem 2.25rem;text-align:center;}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;opacity:.65;margin-bottom:.6rem;}
+.phase-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.1;margin-bottom:.55rem;}
+.phase-sub{font-size:1rem;opacity:.82;font-weight:300;}
+.psteps{display:flex;margin-bottom:2rem;border-bottom:2px solid var(--border);}
+.pstep{flex:1;text-align:center;padding:.45rem .2rem;font-size:.72rem;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;}
+.pstep.active{border-bottom-color:var(--navy);color:var(--navy);}.pstep.done{border-bottom-color:var(--green);color:var(--green);}
+.card{background:white;border-radius:8px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);padding:1.5rem;margin-bottom:1.25rem;}
+.card-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.6rem;}
+.card-sub{font-size:.87rem;color:var(--muted);margin-bottom:1rem;line-height:1.55;}
+.btn{display:inline-block;padding:.7rem 1.5rem;border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;border:none;min-height:44px;transition:opacity .15s,transform .1s;text-decoration:none;}
+.btn:hover{opacity:.88;transform:translateY(-1px);}.btn:active{transform:translateY(0);}
+.btn-primary{background:var(--navy);color:white;}.btn-secondary{background:white;color:var(--navy);border:2px solid var(--navy);}
+.btn-full{width:100%;text-align:center;display:block;}.btn-sm{padding:.45rem .9rem;font-size:.84rem;}
+.field-label{display:block;font-weight:600;font-size:.87rem;color:var(--navy-dark);margin-bottom:.4rem;}
+.field-input{width:100%;padding:.7rem .9rem;border:2px solid var(--border);border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:1rem;background:white;color:#1A1A1A;min-height:44px;}
+.field-input:focus{outline:none;border-color:var(--navy);}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.85rem;margin:1rem 0;}
+.tier-opt{border:2px solid var(--border);border-radius:8px;padding:1.25rem;cursor:pointer;transition:border-color .15s,background .15s;background:white;text-align:left;width:100%;}
+.tier-opt:hover{border-color:var(--navy);background:#f0f5ff;}.tier-opt.selected{border-color:var(--navy);background:#E8F0FB;}
+.ttag{font-size:.64rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:.3rem;}
+.tname{font-weight:700;font-size:1.05rem;color:var(--navy-dark);margin-bottom:.35rem;}.tdetail{font-size:.8rem;color:var(--muted);line-height:1.5;}
+.t1{border-top:3px solid var(--red);}.t2{border-top:3px solid #C49A1A;}.t3{border-top:3px solid var(--green);}
+.t1 .ttag{color:var(--red);}.t2 .ttag{color:#8B6914;}.t3 .ttag{color:var(--green);}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:.65rem;margin:.75rem 0;}
+.copt{border:2px solid var(--border);border-radius:7px;padding:.9rem .85rem;cursor:pointer;transition:border-color .15s,background .15s;background:white;text-align:left;width:100%;min-height:44px;}
+.copt:hover{border-color:var(--navy);background:#f0f5ff;}.copt.selected{border-color:var(--navy);background:#E8F0FB;}
+.cname{font-weight:700;font-size:.9rem;color:var(--navy-dark);margin-bottom:.15rem;}.cdesc{font-size:.76rem;color:var(--muted);line-height:1.4;}
+.char-box{background:var(--navy-dark);color:white;border-radius:10px;padding:1.75rem;margin:1rem 0;}
+.cb-name{font-family:'Playfair Display',serif;font-size:1.7rem;margin-bottom:.25rem;}
+.cb-tag{font-size:.72rem;opacity:.65;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.1rem;}
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;}
+.cb-stat{background:rgba(255,255,255,.08);border-radius:6px;padding:.7rem .9rem;}
+.cb-label{font-size:.65rem;opacity:.6;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem;}.cb-val{font-weight:700;font-size:.95rem;}
+.read-art{background:white;border-radius:10px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);overflow:hidden;margin-bottom:1.25rem;}
+.read-hdr{background:var(--navy);color:white;padding:1.5rem;}
+.read-tag{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7;margin-bottom:.4rem;}
+.read-ttl{font-family:'Playfair Display',serif;font-size:1.5rem;line-height:1.2;}
+.read-body{padding:1.5rem;}
+.read-body p{margin-bottom:1rem;font-size:.93rem;line-height:1.7;color:#2A2A2A;}
+.read-body h3{font-weight:700;font-size:1rem;color:var(--navy-dark);margin:1.4rem 0 .5rem;}
+.pq{background:var(--amber);border-left:4px solid #C49A1A;padding:1rem 1.25rem;margin:1.25rem 0;border-radius:0 6px 6px 0;font-style:italic;font-size:.95rem;color:#5A3C00;line-height:1.65;}
+.pie-section{display:flex;align-items:center;gap:2rem;margin:1.25rem 0;flex-wrap:wrap;justify-content:center;}
+.pie-chart{width:160px;height:160px;border-radius:50%;background:conic-gradient(var(--navy) 0% 50%,#C49A1A 50% 80%,var(--green) 80% 100%);flex-shrink:0;box-shadow:0 3px 12px rgba(0,0,0,.12);}
+.pie-legend{display:flex;flex-direction:column;gap:.7rem;}
+.li{display:flex;align-items:flex-start;gap:.6rem;font-size:.88rem;}
+.ld{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:.2rem;}
+.ll{font-weight:700;color:#1A1A1A;}.ls{font-size:.78rem;color:var(--muted);margin-top:.1rem;}
+.yn-box{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.25rem;margin:1.25rem 0;}
+.yn-title{font-weight:700;color:var(--navy-dark);margin-bottom:.75rem;font-size:.95rem;}
+.yn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;}
+.yn-item{background:white;border-radius:6px;padding:.7rem;text-align:center;border:1px solid #BDD0F5;}
+.yn-val{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy);}
+.yn-label{font-size:.68rem;color:var(--muted);margin-top:.2rem;}
+.qcard{background:white;border-radius:10px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.qnum{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.4rem;font-weight:600;}
+.qq{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:1rem;line-height:1.45;}
+.qopts{display:flex;flex-direction:column;gap:.5rem;}
+.qopt{padding:.7rem 1rem;border:2px solid var(--border);border-radius:6px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:.9rem;background:white;transition:border-color .15s,background .15s;text-align:left;min-height:44px;line-height:1.4;width:100%;}
+.qopt:hover:not(:disabled){border-color:var(--navy);background:#f0f5ff;}
+.qopt.correct{border-color:var(--green)!important;background:var(--green-bg)!important;color:var(--green);font-weight:700;}
+.qopt.incorrect{border-color:var(--red)!important;background:var(--red-bg)!important;color:var(--red);}
+.qfb{margin-top:.75rem;padding:.75rem 1rem;border-radius:6px;font-size:.87rem;display:none;line-height:1.55;}
+.qfb.show{display:block;}.qfb.ok{background:var(--green-bg);color:var(--green);border:1px solid #A8D5A8;}.qfb.bad{background:var(--red-bg);color:var(--red);border:1px solid #EEB8B8;}
+#dashboard{background:white;border-radius:8px;border:1px solid var(--border);padding:1rem 1.25rem;margin-bottom:1.25rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.drow{display:flex;gap:1rem;flex-wrap:wrap;}
+.ditem{flex:1;min-width:110px;}
+.dlabel{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.3rem;font-weight:600;}
+.dval{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy-dark);}
+.dval.sm{font-family:'Source Sans 3',sans-serif;font-size:.9rem;}
+.btrack{background:#E5E5E5;border-radius:3px;height:6px;margin-top:.3rem;overflow:hidden;}
+.bfill{height:100%;border-radius:3px;transition:width .4s ease,background .4s;}
+.rhdr{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;}
+.rbadge{background:var(--navy);color:white;font-family:'Playfair Display',serif;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;flex-shrink:0;}
+.rmonth{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+.rtitle{font-weight:700;font-size:1.1rem;color:var(--navy-dark);}
+.situation{background:#F0F4F8;border-left:4px solid var(--navy);border-radius:0 6px 6px 0;padding:1rem 1.25rem;margin:1rem 0;font-size:.93rem;line-height:1.65;color:#2A2A2A;}
+.ctxbox{background:var(--amber);border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;line-height:1.55;color:#5A3C00;}
+.ctxbox strong{color:#3A2000;}
+.nogood{background:var(--red-bg);border:1px solid #EEB8B8;border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;color:var(--red);}
+.olist{display:flex;flex-direction:column;gap:.65rem;margin:1rem 0;}
+.obtn{border:2px solid var(--border);border-radius:8px;padding:1rem 1.1rem;cursor:pointer;text-align:left;background:white;font-family:'Source Sans 3',sans-serif;transition:border-color .15s,background .15s,opacity .15s;min-height:44px;width:100%;}
+.obtn:not(:disabled):hover{border-color:var(--navy);background:#f0f5ff;}
+.obtn:disabled{opacity:.4;cursor:not-allowed;background:#f8f8f8;}
+.otag{display:inline-block;font-size:.62rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700;padding:.12rem .5rem;border-radius:8px;margin-bottom:.3rem;}
+.tag-balanced{background:#E8F0FB;color:var(--navy);}.tag-disciplined{background:var(--green-bg);color:var(--green);}.tag-risky{background:var(--red-bg);color:var(--red);}
+.tag-creative{background:#F3E8FC;color:#6A1B9A;}.tag-flexible{background:var(--amber);color:#7A5000;}.tag-savvy{background:#E3F2F9;color:#1565A0;}
+.tag-social{background:#FCE8F3;color:#9A1B6A;}.tag-austere{background:#F0F0F0;color:#555;}.tag-cautious{background:var(--green-bg);color:var(--green);}.tag-unavailable{background:#F0F0F0;color:#999;}
+.olabel{font-weight:700;font-size:.97rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.odetail{font-size:.82rem;color:var(--muted);line-height:1.45;}
+#consequence-card{display:none;margin-top:1rem;}
+.cbanner{padding:1.1rem 1.25rem;border-radius:8px;margin-bottom:1rem;}
+.cbanner.ok{background:var(--green-bg);border:1px solid #A8D5A8;}.cbanner.warning{background:var(--amber);border:1px solid #E5CB6A;}.cbanner.danger{background:var(--red-bg);border:1px solid #EEB8B8;}
+.ctitle{font-weight:700;font-size:1rem;margin-bottom:.35rem;}
+.cbanner.ok .ctitle{color:var(--green);}.cbanner.warning .ctitle{color:#7A5000;}.cbanner.danger .ctitle{color:var(--red);}
+.ctext{font-size:.88rem;line-height:1.6;}
+#save-panel{display:none;background:white;border:2px dashed var(--border);border-radius:8px;padding:1.25rem;margin:.75rem 0;}
+.stitle{font-weight:700;font-size:.95rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.ssub{font-size:.79rem;color:var(--muted);margin-bottom:.75rem;}
+#save-out{width:100%;height:80px;font-family:monospace;font-size:.76rem;border:1px solid var(--border);border-radius:4px;padding:.5rem;resize:none;color:#2A2A2A;background:#FAFAFA;}
+.sbtns{display:flex;gap:.6rem;margin-top:.6rem;flex-wrap:wrap;}
+.fsc{background:var(--navy-dark);color:white;border-radius:10px;padding:2rem;text-align:center;margin-bottom:1.25rem;}
+.fslabel{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;opacity:.65;margin-bottom:.5rem;}
+.fsnum{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:700;line-height:1;margin-bottom:.4rem;}
+.fsname{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;}
+.fsdesc{font-size:.87rem;opacity:.82;line-height:1.6;max-width:480px;margin:0 auto;}
+.fstats{margin-top:1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;}
+.fstat{background:rgba(255,255,255,.1);border-radius:6px;padding:.75rem;}
+.fstat-label{font-size:.62rem;opacity:.65;text-transform:uppercase;letter-spacing:.08em;}
+.fstat-val{font-weight:700;font-size:1.1rem;margin-top:.2rem;}
+.ref-card{background:white;border-radius:8px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem;}
+.ref-q{font-weight:700;color:var(--navy-dark);margin-bottom:.65rem;font-size:.95rem;line-height:1.45;}
+.ref-ta{width:100%;border:2px solid var(--border);border-radius:6px;padding:.75rem;font-family:'Source Sans 3',sans-serif;font-size:.9rem;line-height:1.55;resize:vertical;min-height:80px;}
+.ref-ta:focus{outline:none;border-color:var(--navy);}
+.ref-item{margin-bottom:1.25rem;}.ref-item:last-child{margin-bottom:0;}
+.exp-sec{background:white;border-radius:10px;border:2px solid var(--navy);padding:1.75rem;margin-bottom:1.25rem;}
+.exp-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.3rem;}
+.exp-sub{font-size:.83rem;color:var(--muted);margin-bottom:1rem;line-height:1.5;}
+#export-out{width:100%;height:300px;font-family:monospace;font-size:.74rem;border:1px solid var(--border);border-radius:4px;padding:.75rem;resize:vertical;background:#FAFAFA;color:#2A2A2A;}
+.logitem{padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.84rem;color:#2A2A2A;line-height:1.5;}
+.logitem:last-child{border-bottom:none;}
+.nlcard{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.5rem;text-align:center;margin-bottom:2rem;}
+@media(max-width:580px){.tier-grid,.fstats{grid-template-columns:1fr;}.cgrid{grid-template-columns:1fr 1fr;}.cb-grid{grid-template-columns:1fr;}.yn-grid{grid-template-columns:1fr 1fr;}.pie-section{flex-direction:column;align-items:flex-start;}.psteps{font-size:.62rem;}}
+</style>
+</head>
+<body>
+<div id="sticky">
+  <div><div class="s-brand">Financial Foundations</div><div class="s-sub">Lesson 1 · Budgeting &amp; Cash Flow</div></div>
+  <div class="s-right"><div id="s-name"></div><div id="s-round" style="opacity:.65;font-size:.72rem;margin-top:.1rem"></div></div>
+</div>
+
+<div id="phase-char">
+  <div id="cs0">
+    <div class="phase-hdr"><div class="eyebrow">Financial Foundations · Lesson 1 of 10</div><h1 class="phase-title">Budgeting &amp; Cash Flow</h1><p class="phase-sub">Ten lessons. One character. The money skills that matter before college.</p></div>
+    <div class="container">
+      <div class="psteps"><div class="pstep active">Your Name</div><div class="pstep">Character</div><div class="pstep">Situation</div><div class="pstep">Details</div><div class="pstep">Confirm</div></div>
+      <div class="card">
+        <div class="card-title">What should your teacher call you?</div>
+        <div class="card-sub">This appears on your exports and Google Doc. Use your real first and last name.</div>
+        <label class="field-label" for="name-input">Your Name</label>
+        <input class="field-input" id="name-input" type="text" placeholder="First Last" autocomplete="name">
+        <div style="margin-top:1.25rem"><button class="btn btn-primary btn-full" id="btn-cs0">Continue →</button></div>
+      </div>
+      <div class="card" style="background:#E8F0FB;border-color:#BDD0F5">
+        <div class="card-title" style="color:var(--navy)">What this assignment is</div>
+        <p style="font-size:.88rem;color:var(--muted);line-height:1.65">You'll create a character — a 17-year-old rising senior — and follow them through financial decisions across 10 lessons this summer. Each lesson takes about an hour. Save your progress to a Google Doc after each session and bring it back next time.</p>
+      </div>
+    </div>
+  </div>
+  <div id="cs1" style="display:none">
+    <div class="phase-hdr"><div class="eyebrow">Lesson 1 · Step 2 of 5</div><h1 class="phase-title">Name Your Character</h1><p class="phase-sub">This person carries your decisions through all 10 lessons.</p></div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep active">Character</div><div class="pstep">Situation</div><div class="pstep">Details</div><div class="pstep">Confirm</div></div>
+      <div class="card">
+        <div class="card-title">What's your character's name?</div>
+        <div class="card-sub">Give them a first and last name. They're 17, a rising senior, about to start their first real summer job.</div>
+        <label class="field-label" for="inp-cname">Character's Name</label>
+        <input class="field-input" id="inp-cname" type="text" placeholder="e.g. Jordan Rivera" autocomplete="off">
+        <div style="margin-top:1.25rem"><button class="btn btn-primary btn-full" id="btn-cs1">Continue →</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="cs2" style="display:none">
+    <div class="phase-hdr"><div class="eyebrow">Lesson 1 · Step 3 of 5</div><h1 class="phase-title">Choose Their Situation</h1><p class="phase-sub">This controls starting money, pressure, and how hard some choices get.</p></div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep done">Character</div><div class="pstep active">Situation</div><div class="pstep">Details</div><div class="pstep">Confirm</div></div>
+      <div class="card">
+        <div class="card-title">What's <span id="cname-t2">their</span> economic starting point?</div>
+        <div class="card-sub">Pick what feels real — or what you're most curious to explore. All three tiers face genuine tradeoffs.</div>
+        <div class="tier-grid">
+          <button class="tier-opt t1" id="t-btn-1"><div class="ttag">Tier 1</div><div class="tname">Tight</div><div class="tdetail">One working parent or guardian. $175/week summer job. $300 in savings. No family cushion. Every decision matters.</div></button>
+          <button class="tier-opt t2" id="t-btn-2"><div class="ttag">Tier 2</div><div class="tname">Managing</div><div class="tdetail">Two-income household. $275/week. $800 in savings. Occasional family help — nothing guaranteed.</div></button>
+          <button class="tier-opt t3" id="t-btn-3"><div class="ttag">Tier 3</div><div class="tname">Comfortable</div><div class="tdetail">Stable household. $375/week. $1,500 in savings. Some parental support. Still hits hard in Lessons 5–10.</div></button>
+        </div>
+        <div style="margin-top:1.25rem"><button class="btn btn-primary btn-full" id="btn-cs2" disabled>Select a situation to continue</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="cs3" style="display:none">
+    <div class="phase-hdr"><div class="eyebrow">Lesson 1 · Step 4 of 5</div><h1 class="phase-title">Fill In the Details</h1><p class="phase-sub">These shape the story without changing the math.</p></div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep done">Character</div><div class="pstep done">Situation</div><div class="pstep active">Details</div><div class="pstep">Confirm</div></div>
+      <div class="card">
+        <div class="card-title">Summer Job</div><div class="card-sub">What does <span class="cni">your character</span> do for work?</div>
+        <div class="cgrid" id="job-grid">
+          <button class="copt" data-g="job" data-v="Grocery store cashier"><div class="cname">🛒 Grocery Store</div><div class="cdesc">Cashier at a local supermarket</div></button>
+          <button class="copt" data-g="job" data-v="Lifeguard"><div class="cname">🏊 Lifeguard</div><div class="cdesc">Community pool or beach</div></button>
+          <button class="copt" data-g="job" data-v="Food delivery rider"><div class="cname">🚴 Food Delivery</div><div class="cdesc">DoorDash / Uber Eats on a bike</div></button>
+          <button class="copt" data-g="job" data-v="Retail worker"><div class="cname">🛍️ Retail</div><div class="cdesc">Mall or neighborhood store</div></button>
+          <button class="copt" data-g="job" data-v="Day camp counselor"><div class="cname">⛺ Camp Counselor</div><div class="cdesc">Day camp for younger kids</div></button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Home Situation</div><div class="card-sub">Who does <span class="cni">your character</span> live with?</div>
+        <div class="cgrid" id="home-grid">
+          <button class="copt" data-g="home" data-v="Lives with one parent"><div class="cname">🏠 One Parent</div><div class="cdesc">Single-parent household</div></button>
+          <button class="copt" data-g="home" data-v="Lives with two parents/guardians"><div class="cname">🏡 Two Parents</div><div class="cdesc">Two-parent or guardian household</div></button>
+          <button class="copt" data-g="home" data-v="Lives with a grandparent"><div class="cname">👴 Grandparent</div><div class="cdesc">Extended family household</div></button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Neighborhood</div><div class="card-sub">Where do they live?</div>
+        <div class="cgrid" id="nbhd-grid">
+          <button class="copt" data-g="nbhd" data-v="a dense urban neighborhood"><div class="cname">🏙️ Urban</div><div class="cdesc">Dense city, public transit close</div></button>
+          <button class="copt" data-g="nbhd" data-v="a suburban neighborhood"><div class="cname">🌳 Suburban</div><div class="cdesc">Quieter area, car or bus needed</div></button>
+          <button class="copt" data-g="nbhd" data-v="a mixed-income neighborhood"><div class="cname">🌆 Mixed</div><div class="cdesc">Mix of income levels, walkable</div></button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-cs3" disabled>Continue →</button>
+    </div>
+  </div>
+  <div id="cs4" style="display:none">
+    <div class="phase-hdr"><div class="eyebrow">Lesson 1 · Step 5 of 5</div><h1 class="phase-title">Meet Your Character</h1><p class="phase-sub">This is who you'll be following all summer.</p></div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep done">Character</div><div class="pstep done">Situation</div><div class="pstep done">Details</div><div class="pstep active">Confirm</div></div>
+      <div id="char-summary-box"></div>
+      <div class="card" style="background:#E8F0FB;border-color:#BDD0F5"><div class="card-title" style="color:var(--navy)">What's next</div><p style="font-size:.87rem;color:var(--muted);line-height:1.65">You'll read a short explainer on budgeting — about 8 minutes — and answer 3 quick questions. Then: 8 rounds of financial decisions across the summer, each with consequences that ripple forward.</p></div>
+      <button class="btn btn-primary btn-full" id="btn-cs4">Start Reading →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-read" style="display:none">
+  <div class="phase-hdr"><div class="eyebrow">Lesson 1 · Before You Simulate</div><h1 class="phase-title">The One Rule That Changes Everything</h1><p class="phase-sub">An 8-minute read. Then you apply it.</p></div>
+  <div class="container">
+    <div class="read-art">
+      <div class="read-hdr"><div class="read-tag">Personal Finance · Foundational Concepts</div><div class="read-ttl">Why Most People Are Broke — And What You Can Do About It</div></div>
+      <div class="read-body">
+        <p>Most people who struggle with money aren't bad at math. They're bad at <em>planning</em>. They earn, they spend, they wonder where it went. The problem isn't income — it's the absence of a system.</p>
+        <h3>Money In vs. Money Out: The Only Thing That Actually Matters</h3>
+        <p><strong>Cash flow</strong> is the relationship between money coming in (income) and money going out (expenses). If more goes out than comes in, you're moving toward debt. If more comes in than goes out, you're building toward security. Simple idea — hard to maintain without a plan.</p>
+        <p>The reason most people fail at budgeting isn't lack of willpower. It's that they try to track every single dollar and give up. What works is a <em>framework</em>: rules for how your money gets divided before you spend it.</p>
+        <div class="pq">"A budget isn't about restriction. It's about deciding in advance where your money goes — instead of wondering where it went."</div>
+        <h3>The 50/30/20 Rule</h3>
+        <p>Popularized by Senator Elizabeth Warren in her book <em>All Your Worth</em>, the 50/30/20 rule divides take-home pay into three buckets. It's not a law — it's a starting point. Choosing any system and sticking to it beats having none.</p>
+        <div class="pie-section">
+          <div class="pie-chart"></div>
+          <div class="pie-legend">
+            <div class="li"><div class="ld" style="background:var(--navy)"></div><div><div class="ll">50% — Needs</div><div class="ls">Housing, food, transportation, phone, utilities. Non-negotiables.</div></div></div>
+            <div class="li"><div class="ld" style="background:#C49A1A"></div><div><div class="ll">30% — Wants</div><div class="ls">Eating out, entertainment, clothes, fun. Real life, not just survival.</div></div></div>
+            <div class="li"><div class="ld" style="background:var(--green)"></div><div><div class="ll">20% — Savings</div><div class="ls">Emergency fund, future goals, debt paydown. Pay yourself first.</div></div></div>
+          </div>
+        </div>
+        <h3>Needs vs. Wants: The Line That Trips People Up</h3>
+        <p>A <strong>need</strong> is something required to function: housing, food, basic transportation, a phone plan. A <strong>want</strong> is anything beyond that. A phone is a need. The newest iPhone is a want. Groceries are a need. Restaurant delivery four times a week is a want.</p>
+        <p>Misclassify too many wants as needs and you're lying to your budget — and your budget will lie back when something goes wrong.</p>
+        <h3>Pay Yourself First</h3>
+        <p>The most powerful habit in personal finance isn't tracking every dollar — it's moving money to savings <em>before</em> you have a chance to spend it. When savings is the last thing you do, there's never anything left. When it's the first — automatic, non-negotiable — you adjust to what remains.</p>
+        <p>This matters even more when you're making $175 a week than $175,000 a year. The habit built at 17 is the one you have at 37.</p>
+        <div class="yn-box" id="yn-box">
+          <div class="yn-title" id="yn-title">Your Character's Numbers</div>
+          <div class="yn-grid">
+            <div class="yn-item"><div class="yn-val" id="yn-weekly">—</div><div class="yn-label">Weekly Income</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-needs">—</div><div class="yn-label">50% → Needs</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-wants">—</div><div class="yn-label">30% → Wants</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-save">—</div><div class="yn-label">20% → Savings</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-start">—</div><div class="yn-label">Starting Savings</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-pot">—</div><div class="yn-label">Possible This Summer</div></div>
+          </div>
+        </div>
+        <p style="font-size:.85rem;color:var(--muted)">Notice: the percentages are the same across all tiers. The rule doesn't change based on income. What changes is how much margin you have when something unexpected happens.</p>
+      </div>
+    </div>
+    <div style="background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin-bottom:1.25rem">
+      <div style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:.35rem">Check Your Understanding</div>
+      <div style="font-size:.85rem;opacity:.8">Three questions based on the reading. These help you get more out of the simulation.</div>
+    </div>
+    <div class="qcard" id="qcard-0">
+      <div class="qnum">Question 1 of 3</div>
+      <div class="qq">According to the 50/30/20 rule, what percentage of take-home pay should go to savings?</div>
+      <div class="qopts" id="qopts-0">
+        <button class="qopt" data-q="0" data-a="false">10% — a little every paycheck</button>
+        <button class="qopt" data-q="0" data-a="true">20% — the "20" in 50/30/20</button>
+        <button class="qopt" data-q="0" data-a="false">30% — same as the wants bucket</button>
+        <button class="qopt" data-q="0" data-a="false">50% — half of everything</button>
+      </div>
+      <div class="qfb" id="qfb-0"></div>
+    </div>
+    <div class="qcard" id="qcard-1" style="display:none">
+      <div class="qnum">Question 2 of 3</div>
+      <div class="qq">Which of these is best classified as a NEED rather than a want?</div>
+      <div class="qopts" id="qopts-1">
+        <button class="qopt" data-q="1" data-a="false">A Netflix subscription</button>
+        <button class="qopt" data-q="1" data-a="true">A monthly phone plan</button>
+        <button class="qopt" data-q="1" data-a="false">New sneakers for school</button>
+        <button class="qopt" data-q="1" data-a="false">Dinner out with friends</button>
+      </div>
+      <div class="qfb" id="qfb-1"></div>
+    </div>
+    <div class="qcard" id="qcard-2" style="display:none">
+      <div class="qnum">Question 3 of 3</div>
+      <div class="qq">What does "pay yourself first" mean in personal finance?</div>
+      <div class="qopts" id="qopts-2">
+        <button class="qopt" data-q="2" data-a="false">Spend on yourself before paying bills</button>
+        <button class="qopt" data-q="2" data-a="false">Save whatever is left after spending</button>
+        <button class="qopt" data-q="2" data-a="true">Move money to savings before spending on anything else</button>
+        <button class="qopt" data-q="2" data-a="false">Pay off all debt before saving anything</button>
+      </div>
+      <div class="qfb" id="qfb-2"></div>
+    </div>
+    <div id="quiz-complete" style="display:none">
+      <div class="card" style="background:var(--green-bg);border:1px solid #A8D5A8;text-align:center">
+        <div style="font-size:1.8rem;margin-bottom:.5rem">✓</div>
+        <div style="font-weight:700;color:var(--green);font-size:1.05rem;margin-bottom:.35rem">Reading complete.</div>
+        <div style="font-size:.87rem;color:var(--muted)" id="quiz-summary"></div>
+      </div>
+      <button class="btn btn-primary btn-full btn-start" id="btn-start-sim" style="margin-top:.75rem">Start the Simulation →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-sim" style="display:none">
+  <div id="main" class="container" style="padding-top:1.25rem">
+    <div id="dashboard">
+      <div class="drow">
+        <div class="ditem"><div class="dlabel">Savings</div><div class="dval" id="d-savings">$—</div></div>
+        <div class="ditem"><div class="dlabel">Financial Health</div><div class="dval" id="d-fh">—</div><div class="btrack"><div class="bfill" id="d-fh-bar" style="width:50%"></div></div></div>
+        <div class="ditem"><div class="dlabel">Budget Plan</div><div class="dval sm" id="d-budget">—</div></div>
+        <div class="ditem"><div class="dlabel">Missed Payment</div><div class="dval sm" id="d-missed">None</div></div>
+      </div>
+    </div>
+    <div class="card" id="round-card"></div>
+    <div id="consequence-card">
+      <div id="cq-area"><div class="cbanner" id="con-banner"><div class="ctitle" id="con-title"></div><div class="ctext" id="con-text"></div></div></div>
+      <div id="save-panel">
+        <div class="stitle">💾 Save Your Progress</div>
+        <div class="ssub">Copy this into your Google Doc. If you close the browser without saving, you may lose your place.</div>
+        <textarea id="save-out" readonly></textarea>
+        <div class="sbtns">
+          <button class="btn btn-secondary btn-sm" id="save-gen-btn">Refresh Snapshot</button>
+          <button class="btn btn-primary btn-sm" id="save-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="next-btn" style="margin-top:.75rem">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-final" style="display:none">
+  <div class="phase-hdr"><div class="eyebrow">Lesson 1 Complete</div><h1 class="phase-title">End of Summer Report</h1><p class="phase-sub">Here's how the summer went — and what carries forward.</p></div>
+  <div class="container">
+    <div class="fsc" id="final-card"></div>
+    <div class="card"><div class="card-title">Decision Log</div><div id="f-log"></div></div>
+    <div class="ref-card">
+      <div class="card-title" style="margin-bottom:1rem">Reflection Questions</div>
+      <div class="ref-item rq"><div class="ref-q">1. Which decision do you think had the biggest long-term impact on <span class="ref-cn"></span>'s financial picture? Why?</div><textarea class="ref-ta" id="ref1" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">2. Where was the line between "needs" and "wants" hardest to draw? Give a specific example from the simulation.</div><textarea class="ref-ta" id="ref2" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">3. Based on your score, what's one thing you'd do differently if you ran this summer again?</div><textarea class="ref-ta" id="ref3" placeholder="Write your answer here..."></textarea></div>
+    </div>
+    <div class="exp-sec">
+      <div class="exp-title">🪪 Character Passport + Lesson 1 Export</div>
+      <div class="exp-sub">Copy everything below into your Google Doc. This is your Lesson 1 record and the Passport you'll paste into every future lesson. Generate it after filling in your reflection answers above.</div>
+      <textarea id="export-out" readonly></textarea>
+      <div style="display:flex;gap:.75rem;margin-top:.85rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="export-gen-btn">Generate Passport &amp; Export</button>
+        <button class="btn btn-secondary" id="export-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+      </div>
+    </div>
+    <div class="nlcard">
+      <div style="font-weight:700;color:var(--navy-dark);margin-bottom:.35rem">Up Next: Lesson 2 — Your First Paycheck</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">First payday of senior year. Gross vs. net — why the numbers never match what you expected. Bring your Passport.</div>
+      <a href="lesson-02.html" class="btn btn-primary btn-sm">Go to Lesson 2 →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const TIERS={1:{label:'Tight',income:175,savings:300,family:false},2:{label:'Managing',income:275,savings:800,family:'limited'},3:{label:'Comfortable',income:375,savings:1500,family:true}};
+const QE=[
+  {ok:'Correct — the 20 in 50/30/20 is the savings bucket.',bad:'The breakdown is 50% needs / 30% wants / 20% savings.'},
+  {ok:'Correct — a phone plan is a need. It\'s required for communication and accessing basic services.',bad:'A phone plan is a need. Netflix, new sneakers, and restaurant meals are wants.'},
+  {ok:'Correct — pay yourself first means savings happens before any discretionary spending.',bad:'"Pay yourself first" means moving money to savings immediately when paid — before you can spend it.'}
+];
+let char={studentName:'',charName:'',tier:0,tierLabel:'',job:'',home:'',nbhd:''};
+let state={};
+let initSavings=0,quizScore=0,currentQ=0,currentRound=0,log=[],selTier=0;
+const flavors={job:'',home:'',nbhd:''};
+const $=id=>document.getElementById(id);
+function show(id){const e=$(id);if(e)e.style.display='block';}
+function hide(id){const e=$(id);if(e)e.style.display='none';}
+function fmt(n){return '$'+Math.round(n).toLocaleString();}
+function clamp(n,a,b){return Math.max(a,Math.min(b,n));}
+
+function initState(){
+  if(!char.tier)char.tier=1;
+  if(!char.charName)char.charName="Alex";
+  const t=TIERS[char.tier]||TIERS[1];
+  state={savings:t.savings,income:t.income,score:100,fh:50,social:50,debt:0,hasPlan:true,budgetLabel:'50/30/20',needsPct:50,wantsPct:30,savePct:20,missedPayment:false,hasEF:false,tookExtra:false,familyHelped:false,usedFamily:false};
+  initSavings=t.savings; log=[];
+}
+
+function updateDash(){
+  $('d-savings').textContent=fmt(state.savings);
+  $('d-fh').textContent=state.fh+'/100';
+  const pct=clamp(state.fh,0,100);
+  const bar=$('d-fh-bar');
+  bar.style.width=pct+'%';
+  bar.style.background=pct>=60?'var(--green)':pct>=35?'#C49A1A':'var(--red)';
+  $('d-budget').textContent=state.hasPlan?state.budgetLabel:'No Budget';
+  $('d-missed').textContent=state.missedPayment?'⚠️ Yes':'None';
+  $('d-missed').style.color=state.missedPayment?'var(--red)':'var(--green)';
+  $('s-name').textContent=char.charName;
+}
+
+function updateSticky(t){$('s-round').textContent=t;$('sticky').className='on';}
+
+// Character Creation
+$('name-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-cs0').click();});
+$('inp-cname').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-cs1').click();});
+$('btn-cs0').onclick=function(){const n=$('name-input').value.trim();if(!n){$('name-input').focus();return;}char.studentName=n;hide('cs0');show('cs1');};
+$('btn-cs1').onclick=function(){const n=$('inp-cname').value.trim();if(!n){$('inp-cname').focus();return;}char.charName=n;$('cname-t2').textContent=n+"'s";document.querySelectorAll('.cni').forEach(el=>el.textContent=n+"'s");hide('cs1');show('cs2');};
+[1,2,3].forEach(t=>{$('t-btn-'+t).onclick=function(){document.querySelectorAll('.tier-opt').forEach(el=>el.classList.remove('selected'));this.classList.add('selected');selTier=t;const b=$('btn-cs2');b.disabled=false;b.textContent='Continue →';};});
+$('btn-cs2').onclick=function(){if(!selTier)return;char.tier=selTier;char.tierLabel=TIERS[selTier].label;hide('cs2');show('cs3');};
+document.querySelectorAll('.copt').forEach(el=>{el.onclick=function(){const g=this.dataset.g;document.querySelectorAll(`.copt[data-g="${g}"]`).forEach(x=>x.classList.remove('selected'));this.classList.add('selected');flavors[g]=this.dataset.v;const ok=flavors.job&&flavors.home&&flavors.nbhd;const b=$('btn-cs3');b.disabled=!ok;if(ok)b.textContent='Continue →';};});
+$('btn-cs3').onclick=function(){char.job=flavors.job;char.home=flavors.home;char.nbhd=flavors.nbhd;buildSummary();hide('cs3');show('cs4');};
+function buildSummary(){
+  const t=TIERS[char.tier];
+  $('char-summary-box').innerHTML=`<div class="char-box"><div class="cb-name">${char.charName}</div><div class="cb-tag">17 · Rising Senior · ${char.tierLabel} Tier</div><div class="cb-grid"><div class="cb-stat"><div class="cb-label">Weekly Income</div><div class="cb-val">${fmt(t.income)}/week</div></div><div class="cb-stat"><div class="cb-label">Starting Savings</div><div class="cb-val">${fmt(t.savings)}</div></div><div class="cb-stat"><div class="cb-label">Summer Job</div><div class="cb-val">${char.job}</div></div><div class="cb-stat"><div class="cb-label">Home</div><div class="cb-val">${char.home}</div></div><div class="cb-stat"><div class="cb-label">Neighborhood</div><div class="cb-val">${char.nbhd}</div></div><div class="cb-stat"><div class="cb-label">Family Help</div><div class="cb-val">${t.family===false?'Not available':t.family==='limited'?'Limited / once':'Available (some)'}</div></div></div></div>`;
+}
+$('btn-cs4').onclick=function(){hide('cs4');startReading();};
+
+// Reading + Quiz
+function startReading(){
+  const t=TIERS[char.tier];
+  $('yn-title').textContent=char.charName+"'s Numbers — 50/30/20";
+  $('yn-weekly').textContent=fmt(t.income);$('yn-needs').textContent=fmt(t.income*.5);
+  $('yn-wants').textContent=fmt(t.income*.3);$('yn-save').textContent=fmt(t.income*.2);
+  $('yn-start').textContent=fmt(t.savings);$('yn-pot').textContent=fmt(t.income*.2*12+t.savings);
+  show('phase-read');
+}
+document.querySelectorAll('.qopt').forEach(btn=>{
+  btn.onclick=function(){
+    const q=parseInt(this.dataset.q);if(q!==currentQ)return;
+    const opts=document.querySelectorAll('#qopts-'+q+' .qopt');
+    const fb=$('qfb-'+q);const correct=this.dataset.a==='true';
+    opts.forEach(o=>o.disabled=true);
+    this.className='qopt '+(correct?'correct':'incorrect');
+    fb.className='qfb show '+(correct?'ok':'bad');
+    if(correct){
+      quizScore++;
+      fb.innerHTML=`✓ ${QE[q].ok} <button class="btn btn-primary btn-sm" id="qnext-${q}" style="margin-top:.6rem;display:block">${q<2?'Next Question →':'See Results →'}</button>`;
+      $('qnext-'+q).onclick=()=>advQ(q);
+    } else {
+      fb.innerHTML=`✗ ${QE[q].bad} <button class="btn btn-secondary btn-sm" id="qretry-${q}" style="margin-top:.6rem;display:block">Try Again</button>`;
+      $('qretry-'+q).onclick=()=>retryQ(q);
+    }
+  };
+});
+function retryQ(q){document.querySelectorAll('#qopts-'+q+' .qopt').forEach(o=>{o.disabled=false;o.className='qopt';});$('qfb-'+q).className='qfb';}
+function advQ(q){
+  if(q<2){hide('qcard-'+q);currentQ=q+1;show('qcard-'+currentQ);}
+  else{hide('qcard-2');$('quiz-summary').textContent=`You got ${quizScore} out of 3. `+(quizScore===3?'Perfect — you\'re ready.':quizScore===2?'Solid. The simulation will reinforce the rest.':'Use the simulation as a learning tool.');show('quiz-complete');}
+}
+$('btn-start-sim').onclick=function(){hide('phase-read');initState();startSim();};
+
+// Rounds
+const ROUNDS=[
+  {month:'June · Week 1',title:'Make Your Budget',noGood:false,
+   situation:()=>`${char.charName}'s first paycheck just cleared — ${fmt(state.income*2)} for two weeks as a ${char.job.toLowerCase()}. Before spending a cent, it's time to decide: how does this money get divided going forward?`,
+   context:'The 50/30/20 rule: 50% to needs, 30% to wants, 20% to savings. Choosing any plan beats having none.',
+   options:[
+    {label:'Follow the 50/30/20 rule',detail:'50% needs · 30% wants · 20% savings. Balanced and proven.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.needsPct=50;state.wantsPct=30;state.savePct=20;state.budgetLabel='50/30/20';state.hasPlan=true;const s=Math.round(state.income*2*.2);state.savings+=s;state.score+=5;state.fh+=5;log.push(`Budget: 50/30/20 — saved ${fmt(s)} from first paycheck`);return{type:'ok',title:'Solid start.',text:`${fmt(s)} goes straight to savings from the first paycheck. The structure is there — now comes sticking to it when friends have other plans.`};}},
+    {label:'Save harder — 60/20/20',detail:'60% needs · 20% wants · 20% savings. Same savings rate, less room for fun.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{state.needsPct=60;state.wantsPct=20;state.savePct=20;state.budgetLabel='60/20/20 Disciplined';state.hasPlan=true;const s=Math.round(state.income*2*.2);state.savings+=s;state.score+=7;state.fh+=8;state.social-=5;log.push(`Budget: 60/20/20 — saved ${fmt(s)}, tight wants budget`);return{type:'ok',title:'Disciplined choice.',text:`Same savings as 50/30/20 — but only 20% for wants. This summer will require saying no to a lot. That's going to be tested.`};}},
+    {label:'More room for fun — 40/40/20',detail:'40% needs · 40% wants · 20% savings. Easier to enjoy the summer.',tag:'flexible',unavail:()=>null,
+     apply:()=>{state.needsPct=40;state.wantsPct=40;state.savePct=20;state.budgetLabel='40/40/20 Flexible';state.hasPlan=true;const s=Math.round(state.income*2*.2);state.savings+=s;state.score+=3;state.fh+=2;log.push(`Budget: 40/40/20 — same savings, large wants budget`);return{type:'warning',title:'Room to breathe — but watch the wants.',text:`Same savings rate. But 40% on wants is aggressive. When something unexpected comes up, that buffer goes fast.`};}},
+    {label:'No formal budget — just try to be careful',detail:'No percentage plan. Spend on needs, avoid waste.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.needsPct=0;state.wantsPct=0;state.savePct=0;state.budgetLabel='No Budget';state.hasPlan=false;state.score-=5;state.fh-=5;log.push('Budget: No plan chosen');return{type:'danger',title:'"I\'ll just be careful." That\'s how most people end up broke.',text:`Without a framework, every spending decision gets made from scratch. That's exhausting and it doesn't work. Later rounds will feel much harder.`};}}
+  ]},
+  {month:'June · Week 3',title:'The Weekend Invite',noGood:false,
+   situation:()=>`The friend group is hitting an amusement park this Saturday. Tickets $55. Add transportation and food — realistically $80 for the day. First big social event of the summer.${!state.hasPlan?' Without a budget plan, there\'s no clear rule for whether this fits.':''}`,
+   context:'Social spending is one of the hardest categories to control. Saying no has real costs. The question is whether the cost fits the plan.',
+   options:[
+    {label:'Go — and budget carefully',detail:'Plan to spend $55. Pack food, skip extras.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.savings-=55;state.social+=10;state.score+=(state.hasPlan?3:0);log.push('Social: Amusement park, budgeted (-$55)');return{type:'ok',title:'Good time, within reason.',text:`$55 spent. ${char.charName} went, had fun, didn't overspend. This is exactly what the wants budget is for.`};}},
+    {label:"Go all out — it's summer",detail:'Full day: tickets, food, merch. About $90.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.savings-=90;state.social+=15;state.score-=8;state.fh-=5;log.push('Social: Amusement park, all out (-$90)');return{type:'danger',title:'Great day. Expensive lesson.',text:`$90 gone. This kind of day every few weekends adds up to hundreds by August.`};}},
+    {label:'Suggest a cheaper alternative',detail:'Free beach or park hangout. Same group, fraction of the cost.',tag:'creative',unavail:()=>null,
+     apply:()=>{state.savings-=20;state.social+=8;state.score+=5;state.fh+=3;log.push('Social: Cheaper alternative (-$20)');return{type:'ok',title:'Clever and social.',text:`${char.charName} kept the group together for $20. Snacks and transit. Most people were fine with it.`};}},
+    {label:'Skip it entirely',detail:'Stay home. Save the money.',tag:'austere',unavail:()=>null,
+     apply:()=>{state.social-=12;state.score+=2;log.push('Social: Skipped amusement park');return{type:'warning',title:'Financially fine. Socially costly.',text:`${char.charName} kept the money — but the wants budget exists so moments like this are possible.`};}}
+  ]},
+  {month:'July · Week 1',title:'Needs vs. Wants: No Easy Answer',noGood:true,
+   situation:()=>`Monthly phone bill due: $45. Bus pass expired, new one costs $65. That's $110 in genuine needs. The wants budget is spent. Covering both means dipping into savings.`,
+   context:'⚠️ No good option. Both are real needs. This is what financial pressure looks like — not "should I buy sneakers," but "which necessary thing do I delay?"',
+   options:[
+    {label:'Pay both from savings',detail:'Cover phone bill and bus pass in full.',tag:'cautious',
+     unavail:()=>state.savings<110?'Not enough savings to cover both.':null,
+     apply:()=>{state.savings-=110;state.score+=5;state.fh+=3;log.push('Needs conflict: Phone + bus pass from savings (-$110)');return{type:'ok',title:'Right call — but it cost something.',text:`$110 out of savings. Both bills covered, job stable. This is what savings are for — not crises, but the ordinary cost of real life.`};}},
+    {label:'Pay phone, delay bus pass one week',detail:'Cover the bill now. Manage transit for a week.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.savings-=45;state.score-=5;state.fh-=3;log.push('Needs conflict: Phone paid, bus delayed (-$45)');return{type:'warning',title:'Managed — barely.',text:`Phone covered. Commute was rough for a week. This works once. It's not a strategy.`};}},
+    {label:'Pay bus pass, delay phone bill',detail:"Transportation first — you need to get to work.",tag:'risky',unavail:()=>null,
+     apply:()=>{state.savings-=65;state.missedPayment=true;state.score-=15;state.fh-=10;log.push('Needs conflict: Bus paid, MISSED phone bill ← missed payment flag');return{type:'danger',title:'Missed payment.',text:`A late payment leaves a mark. Late fees stack up. If this becomes a pattern, it damages credit — and that matters in Lesson 5.`};}},
+    {label:'Ask family for help with one bill',detail:()=>TIERS[char.tier]&&TIERS[char.tier].family?'One-time ask — cover one bill.':"Family doesn't have extra this month.",
+     tag:'social',
+     unavail:()=>{if(!TIERS[char.tier].family)return "Family doesn't have extra right now.";if(state.usedFamily)return 'Already used family help this summer.';return null;},
+     apply:()=>{const h=char.tier===3?65:45;state.familyHelped=true;state.usedFamily=true;state.savings-=(110-h);state.score-=3;state.fh+=2;log.push(`Needs conflict: Family covered ${fmt(h)}`);return{type:'warning',title:'Family came through — once.',text:`Family covered ${fmt(h)} of the shortfall. Both bills paid. But this isn't repeatable. The next surprise is on your own.`};}}
+  ]},
+  {month:'July · Week 3',title:'The Unexpected Bill',noGood:true,
+   situation:()=>`${char.charName}'s work uniform — left on the bus — is gone. Replacing it is required to keep the job: $90. Both paths cost something.`,
+   context:"⚠️ No good option. No uniform, no job. What matters is how the hit is absorbed.",
+   options:[
+    {label:'Pay it from savings — handle it now',detail:'Absorb the hit. Job stays. Savings take the cost.',tag:'cautious',
+     unavail:()=>state.savings<90?'Not enough savings to cover this.':null,
+     apply:()=>{state.savings-=90;state.score+=5;state.fh+=3;log.push('Emergency: $90 uniform from savings');return{type:'ok',title:'Handled.',text:`Savings dropped $90 — but the job is protected with no debt added. This is what emergency savings are built for.`};}},
+    {label:'Split it — half now, half next paycheck',detail:'$45 upfront, rest after next pay period.',tag:'balanced',
+     unavail:()=>state.savings<45?'Not enough even for half.':null,
+     apply:()=>{state.savings-=45;state.score+=2;state.fh+=1;log.push('Emergency: Split $90 uniform — $45 now');return{type:'ok',title:'Manageable.',text:`$45 now, $45 owed from the next check. Job is protected. Next paycheck is already partly spoken for.`};}},
+    {label:'Ask family for help',detail:()=>TIERS[char.tier]&&TIERS[char.tier].family&&!state.usedFamily?'One-time ask to cover the uniform.':"Family help not available.",
+     tag:'social',
+     unavail:()=>{if(!TIERS[char.tier].family)return "Family isn't in a position to help.";if(state.usedFamily)return 'Already asked family for help this summer.';return null;},
+     apply:()=>{state.familyHelped=true;state.usedFamily=true;state.score-=2;log.push('Emergency: Family covered $90 uniform');return{type:'ok',title:'Family stepped in.',text:`Job saved, savings intact. But the well is dry — this was the one-time ask. The next surprise is yours alone.`};}},
+    {label:'Borrow the money and pay it back',detail:"Ask a friend or use a payment app. Pay it back next week.",tag:'risky',unavail:()=>null,
+     apply:()=>{state.debt+=90;state.score-=12;state.fh-=8;log.push('Emergency: Borrowed $90 — debt created');return{type:'danger',title:'Job saved. Debt created.',text:`$90 of debt for a uniform. Borrowing for basic expenses is how debt cycles begin. If "pay back later" slips, interest or guilt complicates every decision after this.`};}}
+  ]},
+  {month:'July · Week 4',title:'Extra Shifts Offer',noGood:false,
+   situation:()=>{const e=Math.round(state.income/5*24);return`The manager offers ${char.charName} three extra shifts next month — about ${fmt(e)} in additional earnings. But that means three lost weekends during the last full month of summer.`;},
+   context:'More hours = more money. But time has value too. This is an opportunity cost decision — what do you give up by saying yes or no?',
+   options:[
+    {label:'Take all three shifts',detail:()=>`+${fmt(Math.round(state.income/5*24))} — three weekends gone.`,tag:'disciplined',unavail:()=>null,
+     apply:()=>{const e=Math.round(state.income/5*24);const sv=Math.round(e*(state.savePct/100||.2));state.savings+=sv;state.tookExtra=true;state.score+=5;state.social-=8;log.push(`Extra shifts: All 3 taken, +${fmt(sv)} to savings`);return{type:'ok',title:'More money, less summer.',text:`${char.charName} earned more and added ${fmt(sv)} to savings. Three lost weekends is real though — every friend event this month is a decline.`};}},
+    {label:'Take two shifts — compromise',detail:()=>`+${fmt(Math.round(state.income/5*16))} — two weekends gone, one free.`,tag:'flexible',unavail:()=>null,
+     apply:()=>{const e=Math.round(state.income/5*16);const sv=Math.round(e*(state.savePct/100||.2));state.savings+=sv;state.score+=4;state.social-=4;log.push(`Extra shifts: 2 taken, +${fmt(sv)} to savings`);return{type:'ok',title:'Smart split.',text:`More money than one shift, more summer than three. This is the kind of decision that makes life easier in September.`};}},
+    {label:'Take one extra shift',detail:()=>`+${fmt(Math.round(state.income/5*8))} — one weekend day gone.`,tag:'balanced',unavail:()=>null,
+     apply:()=>{const e=Math.round(state.income/5*8);const sv=Math.round(e*(state.savePct/100||.2));state.savings+=sv;state.score+=3;state.social-=2;log.push(`Extra shifts: 1 taken, +${fmt(sv)} to savings`);return{type:'ok',title:'Balanced call.',text:`A little more money, minimal social cost. Not a windfall — but a reasonable compromise.`};}},
+    {label:"Decline — you only have one summer",detail:'No extra earnings. More free time.',tag:'social',unavail:()=>null,
+     apply:()=>{state.social+=5;log.push('Extra shifts: Declined all');return{type:'warning',title:"No extra money — but no regret either.",text:`${char.charName} kept the weekends free. That's a real choice with real value. The savings balance stays flat this month.`};}}
+  ]},
+  {month:'August · Week 1',title:'Senior Year Shopping',noGood:false,
+   situation:()=>`Senior year starts in a month. ${char.charName} needs school supplies and a calculator. That's $120. But the friend group is also talking about senior pictures, class rings, new outfits for the first week.`,
+   context:"Senior year carries social pressure around spending. The real question: what's actually required, and what's driven by expectation?",
+   options:[
+    {label:"Buy only what's needed",detail:'Supplies, calculator, basics. $120.',tag:'cautious',unavail:()=>null,
+     apply:()=>{state.savings-=120;state.score+=8;state.fh+=5;log.push('Senior year: Needs only (-$120)');return{type:'ok',title:'Disciplined senior.',text:`${char.charName} came in with a list and stuck to it. $120 gone, savings intact, senior year starts without financial stress.`};}},
+    {label:'Needs plus one meaningful want',detail:'Everything needed + one deliberate splurge. About $200.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.savings-=200;state.score+=3;state.social+=5;log.push('Senior year: Needs + one want (-$200)');return{type:'ok',title:'Reasoned choice.',text:`$200 spent — but intentionally. One planned want isn't a budget failure. Senior year is short.`};}},
+    {label:'Full senior year treatment',detail:'New everything. Senior pictures. Class ring. First week outfits. $300+.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.savings-=300;state.score-=8;state.fh-=8;state.social+=12;log.push('Senior year: Full blitz (-$300+)');return{type:'danger',title:'Senior year is happening. Savings took a hit.',text:`$300 gone in August. The financial cushion is thinner than it should be going into college application season.`};}},
+    {label:'Research deals and buy smart',detail:'Student discounts, secondhand, comparison shopping. Target $80.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.savings-=80;state.score+=10;state.fh+=8;log.push('Senior year: Researched deals (-$80)');return{type:'ok',title:'Efficient and smart.',text:`$80 covered everything needed. Student discounts, secondhand marketplace, comparing prices. This habit matters more every year.`};}}
+  ]},
+  {month:'August · Week 3',title:"What to Do With What's Left",noGood:false,
+   situation:()=>`Last week of summer. ${char.charName} has worked since June. Current savings: ${fmt(state.savings)}. Senior year starts in 10 days. College apps open this fall. The question: what does this money do now?`,
+   context:'Savings sitting in a checking account earns nothing and is vulnerable to impulse spending. This decision matters.',
+   options:[
+    {label:"Keep it all as an emergency fund — don't touch it",detail:"Designate this as untouchable. The safety net for the year ahead.",tag:'cautious',unavail:()=>null,
+     apply:()=>{state.hasEF=true;state.score+=10;state.fh+=10;log.push(`End of summer: Emergency fund set (${fmt(state.savings)})`);return{type:'ok',title:'The smartest single move.',text:`${fmt(state.savings)} set aside as a protected emergency fund. When something breaks or requires unexpected money during senior year — this is already there. This is the foundation Lesson 4 builds on.`};}},
+    {label:'Move it somewhere that earns interest',detail:'Open or use a high-yield savings account. Let the money work.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.hasEF=true;state.score+=8;state.fh+=12;log.push(`End of summer: Moved savings to interest-bearing account (${fmt(state.savings)})`);return{type:'ok',title:'Working money.',text:`${fmt(state.savings)} in an account that earns something. Even 4–5% APY starts adding up over a school year. This bridges directly to Lesson 7.`};}},
+    {label:'Spend some on a summer reward',detail:'$200 on something meaningful before school starts.',tag:'flexible',
+     unavail:()=>state.savings<250?'Savings too low to spend and keep a meaningful buffer.':null,
+     apply:()=>{state.savings-=200;state.social+=10;log.push('End of summer: $200 reward spend');return{type:'warning',title:'Earned it — but weigh it.',text:`$200 spent on something real. Savings took a hit going into the school year. Is the remaining ${fmt(state.savings)} enough cushion? That's the real question.`};}},
+    {label:'Contribute some to your family',detail:'Use part of the savings to help with a household need.',
+     tag:'social',
+     unavail:()=>char.tier===3?"Family is stable — they'd rather you keep this as a buffer.":null,
+     apply:()=>{const c=char.tier===1?150:100;state.savings-=c;state.score+=5;state.social+=8;log.push(`End of summer: Contributed ${fmt(c)} to family`);return{type:'ok',title:'Real-world generosity.',text:`${fmt(c)} went to the household. A genuine contribution. The remaining buffer is thinner — but this was a meaningful choice.`};}}
+  ]},
+  {month:'August · Final Week',title:"The Honest Assessment",noGood:false,
+   situation:()=>`Summer's over. Senior year starts Monday. Before closing the chapter, ${char.charName} takes an honest look back. What's the one lesson this summer made clear?`,
+   context:'Reflection is part of financial literacy. The most financially literate people aren\'t those who never make mistakes — they\'re the ones who learn from them.',
+   options:[
+    {label:'"I should have set a specific savings goal from day one."',detail:'A number gives the budget direction — not just a limit.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.score+=5;state.fh+=3;log.push('Reflection: Should have set a specific savings target upfront');return{type:'ok',title:'Lesson learned.',text:`A budget without a goal is just a limit. A goal gives the limit meaning and changes how each decision feels. That's the upgrade for next summer.`};}},
+    {label:'"I should have tracked every purchase — including small ones."',detail:'Small purchases add up. Visibility changes behavior.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.score+=5;state.fh+=5;log.push('Reflection: Should have tracked all purchases including small ones');return{type:'ok',title:'The small stuff matters.',text:`Three $15 purchases a week is $180 a month. Invisible spending is the most common budget killer. Tracking — even roughly — closes that gap.`};}},
+    {label:'"I should have talked to someone — a parent, mentor, or advisor."',detail:"Financial literacy isn't meant to be figured out alone.",tag:'social',unavail:()=>null,
+     apply:()=>{state.score+=5;state.fh+=5;state.social+=5;log.push('Reflection: Should have sought guidance from a trusted adult');return{type:'ok',title:'Under-rated.',text:`Most financial mistakes happen in silence. The adults in students' lives often have hard-won experience they'd share if asked. Asking is a skill.`};}},
+    {label:'"I spent too much on social things — and I don\'t regret it."',detail:"Honesty about values is part of budgeting too.",tag:'flexible',unavail:()=>null,
+     apply:()=>{state.social+=10;log.push('Reflection: Social spending was high but deliberate');return{type:'warning',title:'Self-aware.',text:`A budget that makes you miserable isn't sustainable. If social spending was deliberate — not accidental — that's different from overspending carelessly. The key is knowing which one it was.`};}}
+  ]}
+];
+
+function startSim(){
+  show('phase-sim');
+  updateSticky('Round 1 of 8');
+  updateDash();
+  showRound(0);
+}
+
+function showRound(n){
+  currentRound=n;
+  const r=ROUNDS[n];
+  updateSticky(`Round ${n+1} of ${ROUNDS.length}`);
+  updateDash();
+  hide('consequence-card');
+  show('round-card');
+  let optsHTML='';
+  r.options.forEach((opt,i)=>{
+    const um=opt.unavail();
+    const dis=um?'disabled':'';
+    const detail=typeof opt.detail==='function'?opt.detail():opt.detail;
+    const detailTxt=um?`<div class="odetail opt-det" style="color:#999;font-style:italic">${um}</div>`:`<div class="odetail opt-det">${detail}</div>`;
+    optsHTML+=`<button class="obtn opt" id="ob-${n}-${i}" ${dis}><div class="otag tag-${um?'unavailable':opt.tag}">${um?'UNAVAILABLE':opt.tag.toUpperCase()}</div><div class="olabel">${opt.label}</div>${detailTxt}</button>`;
+  });
+  const ngBanner=r.noGood?'<div class="nogood"><strong>⚠️ No good option this round.</strong> Both choices cost you something. Choose what hurts least and why.</div>':'';
+  $('round-card').innerHTML=`<div class="rhdr"><div class="rbadge">${n+1}</div><div><div class="rmonth">${r.month}</div><div class="rtitle" id="rtitle">${r.title}</div></div></div>${ngBanner}<div class="situation">${r.situation()}</div><div class="ctxbox"><strong>Context:</strong> ${r.context}</div><div class="olist" id="ol-${n}">${optsHTML}</div>`;
+  r.options.forEach((opt,i)=>{
+    const btn=$('ob-'+n+'-'+i);
+    if(btn&&!btn.disabled){btn.onclick=()=>pick(n,i);}
+  });
+}
+
+function pick(rIdx,oIdx){
+  const r=ROUNDS[rIdx];
+  const result=r.options[oIdx].apply();
+  r.options.forEach((_,i)=>{
+    const b=$('ob-'+rIdx+'-'+i);
+    if(b){b.disabled=true;b.style.opacity=i===oIdx?'1':'0.35';}
+  });
+  const cc=$('consequence-card');
+  const banner=$('con-banner');
+  banner.className='cbanner '+result.type;
+  $('con-title').textContent=result.title;
+  $('con-text').textContent=result.text;
+  cc.style.display='block';
+  genSave();
+  show('save-panel');
+  const nb=$('next-btn');
+  const isLast=rIdx===ROUNDS.length-1;
+  nb.textContent=isLast?'See My Results →':'Continue →';
+  nb.onclick=isLast?showFinal:()=>showRound(rIdx+1);
+  try{cc.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
+}
+
+function genSave(){
+  const txt=buildSave();
+  $('save-out').value=txt;
+  const cb=$('save-copy-btn');
+  cb.style.display='inline-block';
+  $('save-gen-btn').onclick=()=>{$('save-out').value=buildSave();cb.style.display='inline-block';};
+  cb.onclick=()=>{navigator.clipboard.writeText($('save-out').value).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('save-out').select();document.execCommand('copy');});};
+}
+
+function buildSave(){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  return['=== FINANCIAL FOUNDATIONS — PROGRESS SAVE ===',`Date: ${now}`,`Student: ${char.studentName}`,`Character: ${char.charName} | Tier ${char.tier} — ${char.tierLabel}`,`Lesson: 1 — Budgeting & Cash Flow`,`Round: ${currentRound+1} of ${ROUNDS.length}`,'','--- CURRENT STATUS ---',`Savings: ${fmt(state.savings)}`,`Financial Health: ${state.fh}/100`,`Score: ${state.score}`,`Budget Plan: ${state.budgetLabel}`,`Missed Payment: ${state.missedPayment?'YES':'No'}`,`Emergency Fund: ${state.hasEF?'YES':'Not yet'}`,`Debt: ${fmt(state.debt)}`,'','--- DECISION LOG ---',...log.map((l,i)=>`${i+1}. ${l}`)].join('\n');
+}
+
+function showFinal(){
+  hide('phase-sim');show('phase-final');
+  const _fc=$("final-card");if(_fc)_fc.style.display="block";
+  const _rc=$("round-card");if(_rc)_rc.innerHTML="";
+  document.querySelectorAll('.ref-cn').forEach(el=>el.textContent=char.charName);
+  const sc=clamp(state.score,0,100);
+  let tn,td,tc;
+  if(sc>=80){tn='Financially Stable';td='Strong decisions throughout. You built a real foundation this summer.';tc='#1B5E1B';}
+  else if(sc>=60){tn='Getting There';td='Some good calls, some costly ones. The lessons are clear — now comes applying them.';tc='#8B6914';}
+  else if(sc>=40){tn='Under Pressure';td='This summer was harder than it needed to be. The concepts are there — the habits need work.';tc='#C45A00';}
+  else{tn='Reset & Rebuild';td="The budget didn't hold. That's not failure — it's data. Senior year is a new start.";tc='#7A0000';}
+  $('final-card').innerHTML=`<div class="fslabel">Final Score</div><div class="fsnum" id="final-score">${sc}</div><div class="fsname" style="color:${tc}">${tn}</div><div class="fsdesc">${td}</div><div class="fstats"><div class="fstat"><div class="fstat-label">Final Savings</div><div class="fstat-val">${fmt(state.savings)}</div></div><div class="fstat"><div class="fstat-label">Budget Used</div><div class="fstat-val" style="font-size:.85rem;font-family:'Source Sans 3',sans-serif">${state.budgetLabel}</div></div><div class="fstat"><div class="fstat-label">Emergency Fund</div><div class="fstat-val">${state.hasEF?'✓ Yes':'✗ No'}</div></div></div>`;
+  $('f-log').innerHTML=log.map((l,i)=>`<div class="logitem">${i+1}. ${l}</div>`).join('');
+  $('export-gen-btn').onclick=function(){
+    const txt=buildExport();
+    $('export-out').value=txt;
+    const cb=$('export-copy-btn');cb.style.display='inline-block';
+    try{localStorage.setItem('fs_student_name',char.studentName);localStorage.setItem('fs_character_name',char.charName);localStorage.setItem('fs_tier',char.tier);localStorage.setItem('fs_tier_label',char.tierLabel);localStorage.setItem('fs_weekly_income',state.income);localStorage.setItem('fs_savings',state.savings);localStorage.setItem('fs_budget_label',state.budgetLabel);localStorage.setItem('fs_has_ef',state.hasEF);localStorage.setItem('fs_fh',state.fh);localStorage.setItem('fs_missed_payment',state.missedPayment);localStorage.setItem('fs_passport',txt);localStorage.setItem('fs_lesson_01_complete','true');}catch(e){}
+    cb.onclick=()=>{navigator.clipboard.writeText(txt).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('export-out').select();document.execCommand('copy');});};
+  };
+  try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
+}
+
+function buildExport(){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const r1=$('ref1').value||'[No response]';
+  const r2=$('ref2').value||'[No response]';
+  const r3=$('ref3').value||'[No response]';
+  return['╔══════════════════════════════════════════════╗','║   FINANCIAL FOUNDATIONS — CHARACTER PASSPORT  ║','╚══════════════════════════════════════════════╝','',`STUDENT: ${char.studentName}`,`DATE: ${now}`,'','--- CHARACTER ---',`Name: ${char.charName}`,`Tier: ${char.tier} — ${char.tierLabel}`,`Job: ${char.job}`,`Home: ${char.home}`,`Neighborhood: ${char.nbhd}`,'','--- FINANCES (paste into each lesson) ---',`Weekly Income: ${fmt(state.income)}`,`Current Savings: ${fmt(state.savings)}`,`Starting Savings Was: ${fmt(initSavings)}`,`Budget Plan: ${state.budgetLabel}`,`Financial Health: ${state.fh}/100`,`Emergency Fund: ${state.hasEF?'YES':'NO'}`,`Missed Payment on Record: ${state.missedPayment?'YES — will affect Lesson 5':'No'}`,`Debt: ${fmt(state.debt)}`,`Family Help Used: ${state.usedFamily?'YES':'No'}`,'','--- LESSON 1 RESULTS ---',`Final Score: ${clamp(state.score,0,100)}/100`,`Quiz Score: ${quizScore}/3`,`Savings Change: ${state.savings-initSavings>=0?'+':''}${fmt(state.savings-initSavings)}`,'','--- DECISION LOG ---',...log.map((l,i)=>`${i+1}. ${l}`),'','--- REFLECTION ---',`Q1: ${r1}`,`Q2: ${r2}`,`Q3: ${r3}`,'','--- LESSON STATUS ---','✓ Lesson 1 — Budgeting & Cash Flow: COMPLETE','  Lesson 2 — Your First Paycheck: Pending','  Lesson 3 — Careers & Earning Potential: Pending','  Lesson 4 — Banking & Your Safety Net: Pending','  Lesson 5 — Credit: Scores & Cards: Pending','  Lesson 6 — Debt: Good, Bad & Student Loans: Pending','  Lesson 7 — Inflation & Investing: Pending','  Lesson 8 — Insurance: Pending','  Lesson 9 — The True Cost of a Car: Pending','  Lesson 10 — Renting vs. Buying: Pending','','══════════════════════════════════════════════','Paste this block at the top of your Google Doc.','Update it after each lesson.','══════════════════════════════════════════════'].join('\n');
+}
+</script>
+</body>
+</html>

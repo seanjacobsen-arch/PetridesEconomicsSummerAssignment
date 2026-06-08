@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 5 — Credit: Scores & Cards | Financial Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#0b4ba0;--navy-dark:#1A2744;--red:#7A0000;--cream:#F5F2EC;--white:#fff;--muted:#555;--border:#D8D4CC;--green:#1B5E1B;--green-bg:#EFF7EF;--red-bg:#FDF0F0;--amber:#FFF3CD;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:#1A1A1A;line-height:1.6;font-size:16px;}
+#sticky{position:sticky;top:0;z-index:100;background:var(--navy-dark);color:white;padding:.65rem 1.25rem;display:none;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+#sticky.on{display:flex;}
+.s-brand{font-family:'Playfair Display',serif;font-size:.95rem;}.s-sub{font-size:.68rem;opacity:.6;margin-top:.1rem;}.s-right{font-size:.78rem;text-align:right;}
+.container{max-width:860px;margin:0 auto;padding:1.5rem 1.25rem;}
+.phase-hdr{background:linear-gradient(140deg,var(--navy-dark) 0%,var(--navy) 100%);color:white;padding:2.75rem 1.5rem 2.25rem;text-align:center;}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;opacity:.65;margin-bottom:.6rem;}
+.phase-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.1;margin-bottom:.55rem;}
+.phase-sub{font-size:1rem;opacity:.82;font-weight:300;}
+.psteps{display:flex;margin-bottom:2rem;border-bottom:2px solid var(--border);}
+.pstep{flex:1;text-align:center;padding:.45rem .2rem;font-size:.72rem;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;}
+.pstep.active{border-bottom-color:var(--navy);color:var(--navy);}.pstep.done{border-bottom-color:var(--green);color:var(--green);}
+.card{background:white;border-radius:8px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);padding:1.5rem;margin-bottom:1.25rem;}
+.card-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.6rem;}
+.card-sub{font-size:.87rem;color:var(--muted);margin-bottom:1rem;line-height:1.55;}
+.btn{display:inline-block;padding:.7rem 1.5rem;border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;border:none;min-height:44px;transition:opacity .15s,transform .1s;text-decoration:none;}
+.btn:hover{opacity:.88;transform:translateY(-1px);}.btn:active{transform:translateY(0);}
+.btn-primary{background:var(--navy);color:white;}.btn-secondary{background:white;color:var(--navy);border:2px solid var(--navy);}
+.btn-full{width:100%;text-align:center;display:block;}.btn-sm{padding:.45rem .9rem;font-size:.84rem;}
+.field-label{display:block;font-weight:600;font-size:.87rem;color:var(--navy-dark);margin-bottom:.4rem;}
+.field-input{width:100%;padding:.7rem .9rem;border:2px solid var(--border);border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:1rem;background:white;color:#1A1A1A;min-height:44px;}
+.field-input:focus{outline:none;border-color:var(--navy);}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.85rem;margin:1rem 0;}
+.tier-opt{border:2px solid var(--border);border-radius:8px;padding:1.1rem;cursor:pointer;transition:border-color .15s,background .15s;background:white;text-align:left;width:100%;}
+.tier-opt:hover{border-color:var(--navy);background:#f0f5ff;}.tier-opt.selected{border-color:var(--navy);background:#E8F0FB;}
+.ttag{font-size:.64rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:.25rem;}
+.tname{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:.25rem;}.tdetail{font-size:.78rem;color:var(--muted);line-height:1.45;}
+.t1{border-top:3px solid var(--red);}.t2{border-top:3px solid #C49A1A;}.t3{border-top:3px solid var(--green);}
+.t1 .ttag{color:var(--red);}.t2 .ttag{color:#8B6914;}.t3 .ttag{color:var(--green);}
+.tgl-row{display:flex;gap:.65rem;margin:.65rem 0;flex-wrap:wrap;}
+.tgl{border:2px solid var(--border);border-radius:6px;padding:.55rem 1rem;cursor:pointer;font-size:.88rem;font-weight:600;background:white;color:var(--muted);transition:all .15s;min-height:44px;}
+.tgl:hover{border-color:var(--navy);color:var(--navy);}.tgl.on{border-color:var(--navy);background:var(--navy);color:white;}
+.char-box{background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin:1rem 0;}
+.cb-name{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:.2rem;}
+.cb-tag{font-size:.7rem;opacity:.65;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;}
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;}
+.cb-stat{background:rgba(255,255,255,.08);border-radius:6px;padding:.65rem .85rem;}
+.cb-label{font-size:.62rem;opacity:.6;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem;}.cb-val{font-weight:700;font-size:.9rem;}
+.read-art{background:white;border-radius:10px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);overflow:hidden;margin-bottom:1.25rem;}
+.read-hdr{background:var(--navy);color:white;padding:1.5rem;}
+.read-tag{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7;margin-bottom:.4rem;}
+.read-ttl{font-family:'Playfair Display',serif;font-size:1.5rem;line-height:1.2;}
+.read-body{padding:1.5rem;}
+.read-body p{margin-bottom:1rem;font-size:.93rem;line-height:1.7;color:#2A2A2A;}
+.read-body h3{font-weight:700;font-size:1rem;color:var(--navy-dark);margin:1.4rem 0 .5rem;}
+.pq{background:var(--amber);border-left:4px solid #C49A1A;padding:1rem 1.25rem;margin:1.25rem 0;border-radius:0 6px 6px 0;font-style:italic;font-size:.95rem;color:#5A3C00;line-height:1.65;}
+.score-range-wrap{margin:1.25rem 0;}
+.score-bar{display:flex;border-radius:6px;overflow:hidden;height:38px;}
+.score-seg{flex:1;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;color:white;text-align:center;line-height:1.2;padding:.2rem;}
+.seg-poor{background:#B00020;}.seg-fair{background:#E05000;}.seg-good{background:#C49A1A;}.seg-vgood{background:#1565A0;}.seg-exc{background:#1B5E1B;}
+.score-labels{display:flex;margin-top:.35rem;}
+.score-label{flex:1;text-align:center;font-size:.65rem;color:var(--muted);}
+.fico-section{display:flex;align-items:center;gap:2rem;margin:1.25rem 0;flex-wrap:wrap;justify-content:center;}
+.fico-donut{width:160px;height:160px;border-radius:50%;background:conic-gradient(var(--navy) 0% 35%,#C49A1A 35% 65%,#1565A0 65% 80%,#6A1B9A 80% 90%,var(--green) 90% 100%);flex-shrink:0;box-shadow:0 3px 12px rgba(0,0,0,.12);}
+.fico-legend{display:flex;flex-direction:column;gap:.6rem;}
+.fl-item{display:flex;align-items:center;gap:.6rem;font-size:.85rem;}
+.fl-dot{width:13px;height:13px;border-radius:50%;flex-shrink:0;}
+.fl-label{font-weight:700;color:#1A1A1A;}.fl-pct{font-size:.78rem;color:var(--muted);margin-left:auto;padding-left:.5rem;}
+.minpay-table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.84rem;}
+.minpay-table th{background:var(--navy-dark);color:white;padding:.6rem .85rem;text-align:left;font-size:.73rem;text-transform:uppercase;letter-spacing:.06em;}
+.minpay-table td{padding:.55rem .85rem;border-bottom:1px solid var(--border);}
+.minpay-table tr:nth-child(even) td{background:#FAFAFA;}
+.minpay-table tr:last-child td{border-bottom:none;}
+.danger-cell{color:var(--red);font-weight:700;}.ok-cell{color:var(--green);font-weight:700;}
+.yn-box{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.25rem;margin:1.25rem 0;}
+.yn-title{font-weight:700;color:var(--navy-dark);margin-bottom:.75rem;font-size:.95rem;}
+.yn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;}
+.yn-item{background:white;border-radius:6px;padding:.7rem;text-align:center;border:1px solid #BDD0F5;}
+.yn-val{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--navy);}
+.yn-label{font-size:.68rem;color:var(--muted);margin-top:.2rem;}
+.missed-flag{background:var(--red-bg);border:1px solid #EEB8B8;border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.85rem;color:var(--red);line-height:1.55;}
+.missed-flag strong{color:var(--red);}
+.qcard{background:white;border-radius:10px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.qnum{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.4rem;font-weight:600;}
+.qq{font-weight:700;font-size:1rem;color:var(--navy-dark);margin-bottom:1rem;line-height:1.45;}
+.qopts{display:flex;flex-direction:column;gap:.5rem;}
+.qopt{padding:.7rem 1rem;border:2px solid var(--border);border-radius:6px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:.9rem;background:white;transition:border-color .15s,background .15s;text-align:left;min-height:44px;line-height:1.4;width:100%;}
+.qopt:hover:not(:disabled){border-color:var(--navy);background:#f0f5ff;}
+.qopt.correct{border-color:var(--green)!important;background:var(--green-bg)!important;color:var(--green);font-weight:700;}
+.qopt.incorrect{border-color:var(--red)!important;background:var(--red-bg)!important;color:var(--red);}
+.qfb{margin-top:.75rem;padding:.75rem 1rem;border-radius:6px;font-size:.87rem;display:none;line-height:1.55;}
+.qfb.show{display:block;}.qfb.ok{background:var(--green-bg);color:var(--green);border:1px solid #A8D5A8;}.qfb.bad{background:var(--red-bg);color:var(--red);border:1px solid #EEB8B8;}
+#dashboard{background:white;border-radius:8px;border:1px solid var(--border);padding:1rem 1.25rem;margin-bottom:1.25rem;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.drow{display:flex;gap:1rem;flex-wrap:wrap;}
+.ditem{flex:1;min-width:110px;}
+.dlabel{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.3rem;font-weight:600;}
+.dval{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy-dark);}
+.dval.sm{font-family:'Source Sans 3',sans-serif;font-size:.88rem;}
+.btrack{background:#E5E5E5;border-radius:3px;height:6px;margin-top:.3rem;overflow:hidden;}
+.bfill{height:100%;border-radius:3px;transition:width .4s ease,background .4s;}
+.rhdr{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;}
+.rbadge{background:var(--navy);color:white;font-family:'Playfair Display',serif;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;flex-shrink:0;}
+.rmonth{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+.rtitle-el{font-weight:700;font-size:1.1rem;color:var(--navy-dark);}
+.situation{background:#F0F4F8;border-left:4px solid var(--navy);border-radius:0 6px 6px 0;padding:1rem 1.25rem;margin:1rem 0;font-size:.93rem;line-height:1.65;color:#2A2A2A;}
+.ctxbox{background:var(--amber);border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;line-height:1.55;color:#5A3C00;}
+.ctxbox strong{color:#3A2000;}
+.nogood{background:var(--red-bg);border:1px solid #EEB8B8;border-radius:6px;padding:.85rem 1.1rem;margin:.75rem 0;font-size:.83rem;color:var(--red);}
+.card-preview{background:linear-gradient(135deg,#1A2744 0%,#0b4ba0 100%);color:white;border-radius:10px;padding:1.25rem 1.5rem;margin:.85rem 0;font-family:'Source Sans 3',sans-serif;}
+.cp-type{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7;margin-bottom:.3rem;}
+.cp-limit{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:.2rem;}
+.cp-row{display:flex;justify-content:space-between;font-size:.8rem;opacity:.85;margin-top:.5rem;}
+.interest-box{background:var(--red-bg);border:1px solid #EEB8B8;border-radius:8px;padding:1.1rem;margin:.75rem 0;}
+.ib-title{font-weight:700;color:var(--red);font-size:.88rem;margin-bottom:.6rem;}
+.ib-row{display:flex;justify-content:space-between;font-size:.85rem;padding:.25rem 0;border-bottom:1px solid #F5D5D5;}
+.ib-row:last-child{border-bottom:none;font-weight:700;color:var(--red);margin-top:.3rem;padding-top:.4rem;border-top:2px solid #EEB8B8;}
+.olist{display:flex;flex-direction:column;gap:.65rem;margin:1rem 0;}
+.obtn{border:2px solid var(--border);border-radius:8px;padding:1rem 1.1rem;cursor:pointer;text-align:left;background:white;font-family:'Source Sans 3',sans-serif;transition:border-color .15s,background .15s,opacity .15s;min-height:44px;width:100%;}
+.obtn:not(:disabled):hover{border-color:var(--navy);background:#f0f5ff;}
+.obtn:disabled{opacity:.4;cursor:not-allowed;background:#f8f8f8;}
+.otag{display:inline-block;font-size:.62rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700;padding:.12rem .5rem;border-radius:8px;margin-bottom:.3rem;}
+.tag-balanced{background:#E8F0FB;color:var(--navy);}.tag-disciplined{background:var(--green-bg);color:var(--green);}.tag-risky{background:var(--red-bg);color:var(--red);}
+.tag-savvy{background:#E3F2F9;color:#1565A0;}.tag-social{background:#FCE8F3;color:#9A1B6A;}.tag-neutral{background:#F0F0F0;color:#555;}
+.tag-cautious{background:var(--green-bg);color:var(--green);}.tag-unavailable{background:#F0F0F0;color:#999;}
+.olabel{font-weight:700;font-size:.97rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.odetail{font-size:.82rem;color:var(--muted);line-height:1.45;}
+#consequence-card{display:none;margin-top:1rem;}
+.cbanner{padding:1.1rem 1.25rem;border-radius:8px;margin-bottom:1rem;}
+.cbanner.ok{background:var(--green-bg);border:1px solid #A8D5A8;}.cbanner.warning{background:var(--amber);border:1px solid #E5CB6A;}.cbanner.danger{background:var(--red-bg);border:1px solid #EEB8B8;}
+.ctitle{font-weight:700;font-size:1rem;margin-bottom:.35rem;}
+.cbanner.ok .ctitle{color:var(--green);}.cbanner.warning .ctitle{color:#7A5000;}.cbanner.danger .ctitle{color:var(--red);}
+.ctext{font-size:.88rem;line-height:1.6;}
+#save-panel{display:none;background:white;border:2px dashed var(--border);border-radius:8px;padding:1.25rem;margin:.75rem 0;}
+.stitle{font-weight:700;font-size:.95rem;color:var(--navy-dark);margin-bottom:.2rem;}
+.ssub{font-size:.79rem;color:var(--muted);margin-bottom:.75rem;}
+#save-out{width:100%;height:80px;font-family:monospace;font-size:.76rem;border:1px solid var(--border);border-radius:4px;padding:.5rem;resize:none;color:#2A2A2A;background:#FAFAFA;}
+.sbtns{display:flex;gap:.6rem;margin-top:.6rem;flex-wrap:wrap;}
+.fsc{background:var(--navy-dark);color:white;border-radius:10px;padding:2rem;text-align:center;margin-bottom:1.25rem;}
+.fslabel{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;opacity:.65;margin-bottom:.5rem;}
+.fsnum{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:700;line-height:1;margin-bottom:.4rem;}
+.fsname{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;}
+.fsdesc{font-size:.87rem;opacity:.82;line-height:1.6;max-width:480px;margin:0 auto;}
+.fstats{margin-top:1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;}
+.fstat{background:rgba(255,255,255,.1);border-radius:6px;padding:.75rem;}
+.fstat-label{font-size:.62rem;opacity:.65;text-transform:uppercase;letter-spacing:.08em;}
+.fstat-val{font-weight:700;font-size:.95rem;margin-top:.2rem;}
+.ref-card{background:white;border-radius:8px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem;}
+.ref-q{font-weight:700;color:var(--navy-dark);margin-bottom:.65rem;font-size:.95rem;line-height:1.45;}
+.ref-ta{width:100%;border:2px solid var(--border);border-radius:6px;padding:.75rem;font-family:'Source Sans 3',sans-serif;font-size:.9rem;line-height:1.55;resize:vertical;min-height:80px;}
+.ref-ta:focus{outline:none;border-color:var(--navy);}
+.ref-item{margin-bottom:1.25rem;}.ref-item:last-child{margin-bottom:0;}
+.exp-sec{background:white;border-radius:10px;border:2px solid var(--navy);padding:1.75rem;margin-bottom:1.25rem;}
+.exp-title{font-weight:700;font-size:1.1rem;color:var(--navy-dark);margin-bottom:.3rem;}
+.exp-sub{font-size:.83rem;color:var(--muted);margin-bottom:1rem;line-height:1.5;}
+#export-out{width:100%;height:300px;font-family:monospace;font-size:.74rem;border:1px solid var(--border);border-radius:4px;padding:.75rem;resize:vertical;background:#FAFAFA;color:#2A2A2A;}
+.logitem{padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.84rem;color:#2A2A2A;line-height:1.5;}
+.logitem:last-child{border-bottom:none;}
+.nlcard{background:#E8F0FB;border:1px solid #BDD0F5;border-radius:8px;padding:1.5rem;text-align:center;margin-bottom:2rem;}
+@media(max-width:580px){.tier-grid,.fstats{grid-template-columns:1fr;}.cb-grid{grid-template-columns:1fr;}.yn-grid{grid-template-columns:1fr 1fr;}.fico-section{flex-direction:column;align-items:flex-start;}.psteps{font-size:.62rem;}.minpay-table{font-size:.77rem;}}
+</style>
+</head>
+<body>
+<div id="sticky">
+  <div><div class="s-brand">Financial Foundations</div><div class="s-sub">Lesson 5 · Credit: Scores &amp; Cards</div></div>
+  <div class="s-right"><div id="s-name"></div><div id="s-round" style="opacity:.65;font-size:.72rem;margin-top:.1rem"></div></div>
+</div>
+
+<div id="phase-passport">
+  <div id="pp0">
+    <div class="phase-hdr">
+      <div class="eyebrow">Financial Foundations · Lesson 5 of 10</div>
+      <h1 class="phase-title">Credit: Scores &amp; Cards</h1>
+      <p class="phase-sub">What builds a score, what wrecks it, and how interest traps people who don't see it coming.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep active">Your Name</div><div class="pstep">Character</div><div class="pstep">Confirm</div></div>
+      <div class="card" style="background:#E8F0FB;border-color:#BDD0F5">
+        <div class="card-title" style="color:var(--navy)">🪪 Bring Your Character Passport</div>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65">The missed payment flag from Lesson 1 surfaces directly in this simulation. Make sure you have your Passport from your Google Doc — especially the "Missed Payment on Record" field.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">What should your teacher call you?</div>
+        <label class="field-label" for="name-input">Your Name</label>
+        <input class="field-input" id="name-input" type="text" placeholder="First Last" autocomplete="name">
+        <div style="margin-top:1.25rem"><button class="btn btn-primary btn-full" id="btn-pp0">Continue →</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pp1" style="display:none">
+    <div class="phase-hdr">
+      <div class="eyebrow">Lesson 5 · Step 2 of 3</div>
+      <h1 class="phase-title">Enter Your Character Info</h1>
+      <p class="phase-sub">Copy from your Passport — especially the missed payment flag.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep active">Character</div><div class="pstep">Confirm</div></div>
+      <div class="card">
+        <label class="field-label" for="inp-cname">Character Name</label>
+        <input class="field-input" id="inp-cname" type="text" placeholder="e.g. Jordan Rivera" autocomplete="off" style="margin-bottom:1rem">
+        <div class="card-title" style="margin-top:.5rem">Economic Tier</div>
+        <div class="tier-grid">
+          <button class="tier-opt t1" id="t-btn-1"><div class="ttag">Tier 1</div><div class="tname">Tight</div><div class="tdetail">$175/week gross</div></button>
+          <button class="tier-opt t2" id="t-btn-2"><div class="ttag">Tier 2</div><div class="tname">Managing</div><div class="tdetail">$275/week gross</div></button>
+          <button class="tier-opt t3" id="t-btn-3"><div class="ttag">Tier 3</div><div class="tname">Comfortable</div><div class="tdetail">$375/week gross</div></button>
+        </div>
+        <label class="field-label" for="inp-savings" style="margin-top:.75rem">Current Savings (from Passport)</label>
+        <input class="field-input" id="inp-savings" type="number" placeholder="e.g. 850" min="0" max="9999" style="margin-bottom:1rem">
+        <div style="margin-bottom:.75rem">
+          <div class="field-label">⚠️ Missed payment on record? (from Lesson 1 Passport)</div>
+          <div class="tgl-row">
+            <button class="tgl" data-grp="missed" data-val="false">No missed payment</button>
+            <button class="tgl" data-grp="missed" data-val="true">Yes — missed payment on record</button>
+          </div>
+        </div>
+        <div>
+          <div class="field-label">Emergency fund established?</div>
+          <div class="tgl-row">
+            <button class="tgl" data-grp="ef" data-val="false">No</button>
+            <button class="tgl" data-grp="ef" data-val="true">Yes</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-pp1" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <div id="pp2" style="display:none">
+    <div class="phase-hdr">
+      <div class="eyebrow">Lesson 5 · Step 3 of 3</div>
+      <h1 class="phase-title">Character Confirmed</h1>
+      <p class="phase-sub">Here's who you're bringing into Lesson 5.</p>
+    </div>
+    <div class="container">
+      <div class="psteps"><div class="pstep done">Your Name</div><div class="pstep done">Character</div><div class="pstep active">Confirm</div></div>
+      <div id="char-confirm-box"></div>
+      <div class="card" style="background:#E8F0FB;border-color:#BDD0F5">
+        <div class="card-title" style="color:var(--navy)">What Lesson 5 covers</div>
+        <p style="font-size:.87rem;color:var(--muted);line-height:1.65">A short read on how credit scores work, what the five FICO factors are, and how credit card interest compounds — then 8 simulation rounds where every decision affects the score revealed at the end. About 1 hour.</p>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-pp2">Start Reading →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-read" style="display:none">
+  <div class="phase-hdr">
+    <div class="eyebrow">Lesson 5 · Before You Simulate</div>
+    <h1 class="phase-title">The Number That Controls More Than You Think</h1>
+    <p class="phase-sub">How credit scores work, what destroys them, and how cards trap people.</p>
+  </div>
+  <div class="container">
+    <div class="read-art">
+      <div class="read-hdr">
+        <div class="read-tag">Personal Finance · Credit &amp; Debt</div>
+        <div class="read-ttl">Your Credit Score: What It Is, Why It Matters, and Who Sees It</div>
+      </div>
+      <div class="read-body">
+        <p>Your credit score is a three-digit number between 300 and 850 that lenders use to decide whether to loan you money — and at what interest rate. But it doesn't stop there. Landlords check it before renting you an apartment. Some employers check it before hiring you. Insurance companies use it to set premiums. A number you can't see directly controls doors you can't always see closing.</p>
+        <p>Understanding how it works — and how to protect it — is one of the most practical things you can learn at 18.</p>
+
+        <h3>The Credit Score Range</h3>
+        <div class="score-range-wrap">
+          <div class="score-bar">
+            <div class="score-seg seg-poor">Poor</div>
+            <div class="score-seg seg-fair">Fair</div>
+            <div class="score-seg seg-good">Good</div>
+            <div class="score-seg seg-vgood">Very Good</div>
+            <div class="score-seg seg-exc">Exceptional</div>
+          </div>
+          <div class="score-labels">
+            <div class="score-label">300–579</div>
+            <div class="score-label">580–669</div>
+            <div class="score-label">670–739</div>
+            <div class="score-label">740–799</div>
+            <div class="score-label">800–850</div>
+          </div>
+        </div>
+        <p>The difference between "Fair" (580) and "Good" (670) can mean 3–5% higher interest rates on a car loan — thousands of dollars over the life of the loan. Getting from "Good" to "Very Good" (740) can mean the difference between being approved for an apartment or not.</p>
+
+        <h3>The Five Factors — What Actually Moves Your Score</h3>
+        <div class="fico-section">
+          <div class="fico-donut"></div>
+          <div class="fico-legend">
+            <div class="fl-item"><div class="fl-dot" style="background:var(--navy)"></div><div class="fl-label">Payment History</div><div class="fl-pct">35%</div></div>
+            <div class="fl-item"><div class="fl-dot" style="background:#C49A1A"></div><div class="fl-label">Amounts Owed</div><div class="fl-pct">30%</div></div>
+            <div class="fl-item"><div class="fl-dot" style="background:#1565A0"></div><div class="fl-label">Length of History</div><div class="fl-pct">15%</div></div>
+            <div class="fl-item"><div class="fl-dot" style="background:#6A1B9A"></div><div class="fl-label">New Credit</div><div class="fl-pct">10%</div></div>
+            <div class="fl-item"><div class="fl-dot" style="background:var(--green)"></div><div class="fl-label">Credit Mix</div><div class="fl-pct">10%</div></div>
+          </div>
+        </div>
+        <p><strong>Payment history (35%)</strong> is the single largest factor. One missed payment, reported 30+ days late, can drop a score by 50–100 points and stays on your report for 7 years. Paying on time — every time — is the non-negotiable foundation.</p>
+        <p><strong>Amounts owed (30%)</strong> is largely about <em>credit utilization</em> — the percentage of your available credit you're using. Keep it below 30%. Above 30% starts hurting your score. Above 50% hurts significantly. The goal isn't zero — lenders like to see credit being used responsibly — it's using less than a third of what's available.</p>
+        <p><strong>Length of history (15%)</strong> rewards patience. Your oldest account, your newest account, and the average age of all accounts all matter. This is why closing old credit cards — even ones you don't use — is often a mistake. It shortens your history.</p>
+
+        <div class="pq">"Never miss a payment. Never max out a card. Start as early as you can. Those three rules explain most of what separates an 800 score from a 620."</div>
+
+        <h3>Credit Cards: Tool vs. Trap</h3>
+        <p>Used correctly, a credit card is a free short-term loan with fraud protection and credit-building benefits. Used incorrectly, it becomes a debt machine. The difference is one habit: paying the full balance every month.</p>
+        <p>If you pay the full balance by the due date: no interest, ever. The card is free money management. If you carry a balance — even $1 — interest accrues on the average daily balance at the annual percentage rate (APR).</p>
+
+        <h3>The Minimum Payment Trap</h3>
+        <p>Credit card companies set minimum payments low on purpose. Here's what "just paying the minimum" actually costs:</p>
+        <table class="minpay-table">
+          <tr><th>Balance</th><th>APR</th><th>Min Payment</th><th>Months to Pay Off</th><th>Total Interest</th></tr>
+          <tr><td>$500</td><td>24%</td><td>$25/mo</td><td class="danger-cell">24 months</td><td class="danger-cell">$102</td></tr>
+          <tr><td>$1,000</td><td>24%</td><td>$25/mo</td><td class="danger-cell">56 months</td><td class="danger-cell">$373</td></tr>
+          <tr><td>$2,000</td><td>24%</td><td>$25/mo</td><td class="danger-cell">166 months</td><td class="danger-cell">$1,476</td></tr>
+          <tr><td>$500</td><td>24%</td><td>Full balance</td><td class="ok-cell">1 month</td><td class="ok-cell">$0</td></tr>
+        </table>
+        <p>Paying the minimum on a $2,000 balance takes nearly 14 years and costs $1,476 in interest — almost as much as the original balance. The card company makes more from the interest than from the purchase you made.</p>
+
+        <div class="yn-box" id="yn-box">
+          <div class="yn-title" id="yn-title">Your Character's Credit Snapshot</div>
+          <div id="yn-missed-flag"></div>
+          <div class="yn-grid">
+            <div class="yn-item"><div class="yn-val" id="yn-est-score">—</div><div class="yn-label">Est. Starting Score</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-rec-card">—</div><div class="yn-label">Recommended Card</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-safe-util">—</div><div class="yn-label">Safe Balance (30%)</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-card-limit">—</div><div class="yn-label">Expected Credit Limit</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-savings-now">—</div><div class="yn-label">Current Savings</div></div>
+            <div class="yn-item"><div class="yn-val" id="yn-risk">—</div><div class="yn-label">Risk Level</div></div>
+          </div>
+        </div>
+        <p style="font-size:.82rem;color:var(--muted)">Credit score estimates are illustrative — actual scores vary. The simulation tracks your decisions and shows an estimated year-end score based on what you choose.</p>
+      </div>
+    </div>
+
+    <div style="background:var(--navy-dark);color:white;border-radius:10px;padding:1.5rem;margin-bottom:1.25rem">
+      <div style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:.35rem">Check Your Understanding</div>
+      <div style="font-size:.85rem;opacity:.8">Three questions. All correct to proceed.</div>
+    </div>
+
+    <div class="qcard" id="qcard-0">
+      <div class="qnum">Question 1 of 3</div>
+      <div class="qq">What is the single largest factor in calculating your FICO credit score?</div>
+      <div class="qopts" id="qopts-0">
+        <button class="qopt" data-q="0" data-a="false">Length of credit history (15%)</button>
+        <button class="qopt" data-q="0" data-a="true">Payment history (35%) — whether you pay on time</button>
+        <button class="qopt" data-q="0" data-a="false">Amounts owed / credit utilization (30%)</button>
+        <button class="qopt" data-q="0" data-a="false">New credit inquiries (10%)</button>
+      </div>
+      <div class="qfb" id="qfb-0"></div>
+    </div>
+
+    <div class="qcard" id="qcard-1" style="display:none">
+      <div class="qnum">Question 2 of 3</div>
+      <div class="qq">You have a credit card with a $500 limit and currently have $280 charged to it. What is your credit utilization rate — and is it in the healthy zone?</div>
+      <div class="qopts" id="qopts-1">
+        <button class="qopt" data-q="1" data-a="false">28% — perfectly fine, under 30%</button>
+        <button class="qopt" data-q="1" data-a="true">56% — above the 30% threshold, this is hurting the score</button>
+        <button class="qopt" data-q="1" data-a="false">56% — fine because it's not maxed out</button>
+        <button class="qopt" data-q="1" data-a="false">It doesn't matter — utilization only counts if you miss a payment</button>
+      </div>
+      <div class="qfb" id="qfb-1"></div>
+    </div>
+
+    <div class="qcard" id="qcard-2" style="display:none">
+      <div class="qnum">Question 3 of 3</div>
+      <div class="qq">Which of the following will hurt your credit score the most?</div>
+      <div class="qopts" id="qopts-2">
+        <button class="qopt" data-q="2" data-a="false">Opening a new credit card account</button>
+        <button class="qopt" data-q="2" data-a="false">Keeping credit utilization below 30%</button>
+        <button class="qopt" data-q="2" data-a="true">Missing a credit card payment by 30+ days</button>
+        <button class="qopt" data-q="2" data-a="false">Checking your own credit score (soft inquiry)</button>
+      </div>
+      <div class="qfb" id="qfb-2"></div>
+    </div>
+
+    <div id="quiz-complete" style="display:none">
+      <div class="card" style="background:var(--green-bg);border:1px solid #A8D5A8;text-align:center">
+        <div style="font-size:1.8rem;margin-bottom:.5rem">✓</div>
+        <div style="font-weight:700;color:var(--green);font-size:1.05rem;margin-bottom:.35rem">Reading complete.</div>
+        <div style="font-size:.87rem;color:var(--muted)" id="quiz-summary"></div>
+      </div>
+      <button class="btn btn-primary btn-full btn-start" id="btn-start-sim" style="margin-top:.75rem">Start the Simulation →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-sim" style="display:none">
+  <div id="main" class="container" style="padding-top:1.25rem">
+    <div id="dashboard">
+      <div class="drow">
+        <div class="ditem"><div class="dlabel">Savings</div><div class="dval" id="d-savings">$—</div></div>
+        <div class="ditem"><div class="dlabel">Financial Health</div><div class="dval" id="d-fh">—</div><div class="btrack"><div class="bfill" id="d-fh-bar" style="width:50%"></div></div></div>
+        <div class="ditem"><div class="dlabel">Card Balance</div><div class="dval sm" id="d-balance">No card</div></div>
+        <div class="ditem"><div class="dlabel">Interest Paid</div><div class="dval sm" id="d-interest">$0</div></div>
+      </div>
+    </div>
+    <div class="card" id="round-card"></div>
+    <div id="consequence-card">
+      <div id="cq-area"><div class="cbanner" id="con-banner"><div class="ctitle" id="con-title"></div><div class="ctext" id="con-text"></div></div></div>
+      <div id="save-panel">
+        <div class="stitle">💾 Save Your Progress</div>
+        <div class="ssub">Copy this into your Google Doc before closing the browser.</div>
+        <textarea id="save-out" readonly></textarea>
+        <div class="sbtns">
+          <button class="btn btn-secondary btn-sm" id="save-gen-btn">Refresh Snapshot</button>
+          <button class="btn btn-primary btn-sm" id="save-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="next-btn" style="margin-top:.75rem">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<div id="phase-final" style="display:none">
+  <div class="phase-hdr"><div class="eyebrow">Lesson 5 Complete</div><h1 class="phase-title">Credit Report Card</h1><p class="phase-sub">Your estimated year-end credit score — and what drove it.</p></div>
+  <div class="container">
+    <div class="fsc" id="final-card"></div>
+    <div class="card"><div class="card-title">Decision Log</div><div id="f-log"></div></div>
+    <div class="ref-card">
+      <div class="card-title" style="margin-bottom:1rem">Reflection Questions</div>
+      <div class="ref-item rq"><div class="ref-q">1. Looking at <span class="ref-cn"></span>'s decisions, which one had the biggest impact on the credit score — positive or negative? Why does that factor carry so much weight?</div><textarea class="ref-ta" id="ref1" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">2. Explain the minimum payment trap in your own words. If someone owed $1,000 at 24% APR and only paid $25/month, what would actually happen over time?</div><textarea class="ref-ta" id="ref2" placeholder="Write your answer here..."></textarea></div>
+      <div class="ref-item rq"><div class="ref-q">3. <span class="ref-cn"></span>'s credit history is just beginning. What two specific habits would you recommend they maintain for the next 12 months to build the strongest possible score?</div><textarea class="ref-ta" id="ref3" placeholder="Write your answer here..."></textarea></div>
+    </div>
+    <div class="exp-sec">
+      <div class="exp-title">🪪 Updated Character Passport + Lesson 5 Export</div>
+      <div class="exp-sub">Copy everything below into your Google Doc under a "Lesson 5" heading. Update the Passport block at the top. You'll need this for Lesson 6.</div>
+      <textarea id="export-out" readonly></textarea>
+      <div style="display:flex;gap:.75rem;margin-top:.85rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="export-gen-btn">Generate Passport &amp; Export</button>
+        <button class="btn btn-secondary" id="export-copy-btn" style="display:none">📋 Copy to Clipboard</button>
+      </div>
+    </div>
+    <div class="nlcard">
+      <div style="font-weight:700;color:var(--navy-dark);margin-bottom:.35rem">Up Next: Lesson 6 — Debt: Good, Bad &amp; Student Loans</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">FAFSA, subsidized vs. unsubsidized loans, and what repayment actually looks like the month after graduation. Bring your Passport.</div>
+      <a href="lesson-06.html" class="btn btn-primary btn-sm">Go to Lesson 6 →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const TIERS={
+  1:{label:'Tight',income:175,baseLimit:300,apr:0.2499},
+  2:{label:'Managing',income:275,baseLimit:500,apr:0.2299},
+  3:{label:'Comfortable',income:375,baseLimit:750,apr:0.2099}
+};
+const QE=[
+  {ok:'Correct — payment history is 35% of your FICO score. One missed payment can drop a score by 50–100 points.',bad:'Payment history is the single biggest factor at 35%. Paying on time, every time, is the most powerful thing you can do for your score.'},
+  {ok:'Correct — $280 of a $500 limit = 56% utilization. Above 30% starts hurting your score; above 50% hurts significantly.',bad:'$280 ÷ $500 = 56% utilization. The healthy threshold is below 30%. At 56%, the score is taking a hit. Paying down to below $150 would bring it back into the healthy range.'},
+  {ok:'Correct — a missed payment reported 30+ days late is the most damaging single event in credit scoring. It stays on your report for 7 years.',bad:'Missing a payment by 30+ days is the most damaging single event in credit. It can drop a score by 50–100 points and stays on the report for 7 years. Checking your own score (soft inquiry) has zero effect.'}
+];
+let char={studentName:'',charName:'',tier:0,tierLabel:'',savings:0,missedPayment:false,hasEF:false};
+let state={};
+let quizScore=0,currentQ=0,currentRound=0,log=[],selTier=0;
+const ppFlags={missed:null,ef:null};
+const $=id=>document.getElementById(id);
+function show(id){const e=$(id);if(e)e.style.display='block';}
+function hide(id){const e=$(id);if(e)e.style.display='none';}
+function fmt(n){return '$'+Math.round(n).toLocaleString();}
+function clamp(n,a,b){return Math.max(a,Math.min(b,n));}
+function pct(n){return Math.round(n*100)+'%';}
+
+function initState(){
+  if(!char.tier)char.tier=1;
+  if(!char.charName)char.charName='Alex';
+  const t=TIERS[char.tier]||TIERS[1];
+  const limit=char.missedPayment?t.baseLimit-100:t.baseLimit;
+  state={
+    savings:char.savings||t.income*2,
+    income:t.income,
+    score:100,fh:55,
+    missedPayment:char.missedPayment,
+    hasEF:char.hasEF,
+    creditCard:false,
+    cardType:'',
+    creditLimit:limit,
+    cardBalance:0,
+    cardAPR:t.apr+(char.missedPayment?0.02:0),
+    autopayFull:false,
+    cardMissedPayment:false,
+    totalInterest:0,
+    goodStreak:0,
+    utilization:0,
+    cosigned:false,
+    disputedDebt:false,
+    monitoringSetup:false,
+    creditScorePoints:char.missedPayment?-40:0
+  };
+  log=[];
+}
+
+function updateDash(){
+  $('d-savings').textContent=fmt(state.savings);
+  $('d-fh').textContent=state.fh+'/100';
+  const pct=clamp(state.fh,0,100);
+  const bar=$('d-fh-bar');
+  bar.style.width=pct+'%';
+  bar.style.background=pct>=60?'var(--green)':pct>=35?'#C49A1A':'var(--red)';
+  $('d-balance').textContent=state.creditCard?fmt(state.cardBalance)+' ('+Math.round(state.utilization*100)+'% util)':'No card';
+  $('d-balance').style.color=state.utilization>0.5?'var(--red)':state.utilization>0.3?'#C49A1A':'inherit';
+  $('d-interest').textContent=fmt(state.totalInterest);
+  $('s-name').textContent=char.charName;
+}
+function updateSticky(t){$('s-round').textContent=t;$('sticky').className='on';}
+
+$('name-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-pp0').click();});
+$('inp-cname').addEventListener('keydown',e=>{if(e.key==='Enter')$('btn-pp1').click();});
+
+$('btn-pp0').onclick=function(){
+  const n=$('name-input').value.trim();if(!n){$('name-input').focus();return;}
+  char.studentName=n;hide('pp0');show('pp1');
+};
+[1,2,3].forEach(t=>{
+  $('t-btn-'+t).onclick=function(){
+    document.querySelectorAll('.tier-opt').forEach(el=>el.classList.remove('selected'));
+    this.classList.add('selected');selTier=t;checkReady();
+  };
+});
+document.querySelectorAll('.tgl').forEach(btn=>{
+  btn.onclick=function(){
+    const g=this.dataset.grp;
+    document.querySelectorAll('.tgl[data-grp="'+g+'"]').forEach(el=>el.classList.remove('on'));
+    this.classList.add('on');ppFlags[g]=this.dataset.val;checkReady();
+  };
+});
+function checkReady(){
+  const cn=$('inp-cname').value.trim();
+  const ok=selTier&&cn&&ppFlags.missed!==null&&ppFlags.ef!==null;
+  const b=$('btn-pp1');b.disabled=!ok;if(ok)b.textContent='Continue →';
+}
+$('inp-cname').addEventListener('input',checkReady);
+
+$('btn-pp1').onclick=function(){
+  const cn=$('inp-cname').value.trim();if(!cn||!selTier)return;
+  char.charName=cn;char.tier=selTier;char.tierLabel=TIERS[selTier].label;
+  char.savings=parseInt($('inp-savings').value)||TIERS[selTier].income*2;
+  char.missedPayment=ppFlags.missed==='true';
+  char.hasEF=ppFlags.ef==='true';
+  buildConfirm();hide('pp1');show('pp2');
+};
+function buildConfirm(){
+  const t=TIERS[char.tier];
+  const limit=char.missedPayment?t.baseLimit-100:t.baseLimit;
+  $('char-confirm-box').innerHTML=`<div class="char-box"><div class="cb-name">${char.charName}</div><div class="cb-tag">Lesson 5 Entry · Tier ${char.tier} — ${char.tierLabel}</div><div class="cb-grid"><div class="cb-stat"><div class="cb-label">Savings</div><div class="cb-val">${fmt(char.savings)}</div></div><div class="cb-stat"><div class="cb-label">Missed Payment</div><div class="cb-val" style="${char.missedPayment?'color:#FF9999':'color:#90EE90'}">${char.missedPayment?'⚠ YES — affects score':'✓ None on record'}</div></div><div class="cb-stat"><div class="cb-label">Expected Credit Limit</div><div class="cb-val">${fmt(limit)}</div></div><div class="cb-stat"><div class="cb-label">Est. Starting Score</div><div class="cb-val">${char.missedPayment?'~615':'~650'}</div></div></div></div>`;
+}
+$('btn-pp2').onclick=function(){hide('pp2');startReading();};
+
+function startReading(){
+  const t=TIERS[char.tier];
+  const limit=char.missedPayment?t.baseLimit-100:t.baseLimit;
+  $('yn-title').textContent=char.charName+"'s Credit Snapshot";
+  $('yn-est-score').textContent=char.missedPayment?'~615':'~650';
+  $('yn-rec-card').textContent=char.missedPayment?'Secured':'Student';
+  $('yn-safe-util').textContent=fmt(limit*.3);
+  $('yn-card-limit').textContent=fmt(limit);
+  $('yn-savings-now').textContent=fmt(char.savings);
+  $('yn-risk').textContent=char.missedPayment?'Elevated':'Moderate';
+  if(char.missedPayment){
+    $('yn-missed-flag').innerHTML='<div class="missed-flag"><strong>⚠ Missed Payment Detected:</strong> The late payment from Lesson 1 is on record. This lowers your starting score by approximately 35–50 points and limits your initial credit options. This is why payment history is the #1 factor.</div>';
+  }
+  show('phase-read');
+}
+
+document.querySelectorAll('.qopt').forEach(btn=>{
+  btn.onclick=function(){
+    const q=parseInt(this.dataset.q);if(q!==currentQ)return;
+    const opts=document.querySelectorAll('#qopts-'+q+' .qopt');
+    const fb=$('qfb-'+q);const correct=this.dataset.a==='true';
+    opts.forEach(o=>o.disabled=true);
+    this.className='qopt '+(correct?'correct':'incorrect');
+    fb.className='qfb show '+(correct?'ok':'bad');
+    if(correct){
+      quizScore++;
+      fb.innerHTML=`✓ ${QE[q].ok} <button class="btn btn-primary btn-sm" id="qnext-${q}" style="margin-top:.6rem;display:block">${q<2?'Next Question →':'See Results →'}</button>`;
+      $('qnext-'+q).onclick=()=>advQ(q);
+    } else {
+      fb.innerHTML=`✗ ${QE[q].bad} <button class="btn btn-secondary btn-sm" id="qretry-${q}" style="margin-top:.6rem;display:block">Try Again</button>`;
+      $('qretry-'+q).onclick=()=>retryQ(q);
+    }
+  };
+});
+function retryQ(q){document.querySelectorAll('#qopts-'+q+' .qopt').forEach(o=>{o.disabled=false;o.className='qopt';});$('qfb-'+q).className='qfb';}
+function advQ(q){
+  if(q<2){hide('qcard-'+q);currentQ=q+1;show('qcard-'+currentQ);}
+  else{hide('qcard-2');$('quiz-summary').textContent=`You got ${quizScore} out of 3. `+(quizScore===3?'Perfect. Now build the score.':quizScore===2?'Solid — the simulation reinforces the rest.':'Use the simulation to see these in action.');show('quiz-complete');}
+}
+$('btn-start-sim').onclick=function(){hide('phase-read');initState();startSim();};
+
+const ROUNDS=[
+  {month:'September · Freshman Year',title:'First Credit Card Offer',noGood:false,
+   situation:()=>`${char.charName} just turned 18. Credit card offers are arriving in the mail. ${state.missedPayment?'The missed payment from last summer is already on record — which limits options and makes lenders more cautious.':''} Three real card types. Each has different requirements, limits, and purposes.`,
+   context:'The type of card you choose — and whether you get one at all — is the first credit decision. For someone new to credit, starting simple beats starting ambitious.',
+   extra:()=>`<div class="card-preview"><div class="cp-type">Available Options</div><div class="cp-limit">Credit limit: ${fmt(state.creditLimit)} (student/secured)</div><div class="cp-row"><span>APR: ${Math.round(state.cardAPR*100)}%</span><span>Annual fee: $0</span><span>Min payment: $25</span></div></div>`,
+   options:[
+    {label:'Student credit card — built for beginners',detail:'Designed for thin credit files. Low limit, no annual fee, easy approval.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.creditCard=true;state.cardType='student';state.creditScorePoints+=10;state.goodStreak=0;state.score+=8;state.fh+=5;log.push('Card: Chose student card — appropriate for credit newcomer');return{type:'ok',title:'Right tool for the situation.',text:`${char.charName} applied for a student card designed for exactly this situation. Low limit, no frills, and built to help establish credit responsibly. Used correctly — small recurring purchases, paid in full every month — this becomes a genuine credit-building tool.`};}},
+    {label:'Secured card — guaranteed approval, requires deposit',detail:`Deposit $200–300. That becomes your limit. Guaranteed approval — even with the missed payment.`,tag:'balanced',unavail:()=>null,
+     apply:()=>{state.creditCard=true;state.cardType='secured';state.savings-=200;state.creditScorePoints+=8;state.score+=7;state.fh+=4;log.push('Card: Chose secured card — $200 deposit, guaranteed approval');return{type:'ok',title:'The safest path for building from scratch.',text:`${char.charName} put down a $200 deposit. That's now the credit limit. It's not a great deal financially — but it's a guaranteed path to building credit, even with a missed payment on record. Most issuers upgrade to a regular card after 12 months of good behavior.`};}},
+    {label:'Rewards card — better benefits, harder to get',detail:'Cash back or travel points. Higher approval requirements.',tag:'risky',unavail:()=>state.missedPayment?'Likely to be denied — missed payment on record makes rewards card approval unlikely.':null,
+     apply:()=>{state.creditCard=true;state.cardType='rewards';state.creditScorePoints-=5;state.score+=3;state.fh+=2;log.push('Card: Applied for rewards card — possible hard inquiry, marginal choice for new credit');return{type:'warning',title:'Got it — but was this the right first card?',text:`Approved, but at a higher APR than advertised. The rewards are real — but as a first credit card with no history, this card is working against the goal. A student card would have built credit just as well with lower risk of overspending for "points."`};}},
+    {label:'No card — not ready for this yet',detail:'Skip credit cards for now. Cash and debit only.',tag:'neutral',unavail:()=>null,
+     apply:()=>{state.creditCard=false;state.cardType='none';state.creditScorePoints-=8;state.score+=2;log.push('Card: Declined all options — no credit card, no credit building this year');return{type:'warning',title:'Safe — but credit does not build itself.',text:`${char.charName} stayed card-free. No risk of overspending or interest. But credit history requires credit accounts to exist — and the longer a thin file stays thin, the longer it takes to build a usable score. A secured card with a $0 balance would have built credit with essentially zero risk.`};}}
+   ]
+  },
+  {month:'September · Week 3',title:'Setting Up Payments',noGood:false,
+   situation:()=>state.creditCard?`The card has arrived. The bank app is asking how ${char.charName} wants to handle monthly payments. This single setup decision affects every month for the life of the card.`:`${char.charName} doesn't have a credit card — but a new opportunity to start building credit has come up. A local credit union offers a credit-builder loan: a small loan where payments are reported to credit bureaus. No cash upfront.`,
+   context:()=>state.creditCard?'Autopay for the full balance is the only system that never fails. Manual payments get forgotten. Minimum-only autopay is a trap that feels like protection.':'A credit-builder loan is an alternative to a credit card for building history — especially useful for those without a card.',
+   extra:null,
+   options:[
+    {label:()=>state.creditCard?'Autopay — full balance every month':'Accept the credit-builder loan',detail:()=>state.creditCard?'Never pay interest. Never miss a payment. The best credit card habit there is.':'Small monthly payments reported to credit bureaus. Builds history without a card.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{
+      if(state.creditCard){state.autopayFull=true;state.goodStreak+=3;state.creditScorePoints+=20;state.score+=12;state.fh+=8;log.push('Payment: Autopay full balance set — zero interest guaranteed');}
+      else{state.creditScorePoints+=12;state.goodStreak+=3;state.score+=10;state.fh+=6;log.push('Credit-builder: Accepted credit-builder loan — building history without a card');}
+      return{type:'ok',title:'The single best credit habit.',text:state.creditCard?`Full balance autopay is set. ${char.charName} will never pay interest and will never miss a payment — the two most important outcomes in credit card management. Every month, a positive payment gets added to the credit report.`:`Credit-builder loan accepted. Monthly payments are reported to all three credit bureaus. History is building without the temptation of a revolving credit card.`};
+     }},
+    {label:()=>state.creditCard?'Autopay — minimum payment only':'Decline — too complicated',detail:()=>state.creditCard?'Guaranteed to never miss — but carries a balance and accrues interest.':'Skip the credit-builder loan for now.',tag:'risky',unavail:()=>null,
+     apply:()=>{
+      if(state.creditCard){state.autopayFull=false;state.score-=5;state.fh-=3;log.push('Payment: Autopay minimum only — interest will accrue on carried balance');}
+      else{state.creditScorePoints-=5;state.score+=0;log.push('Credit-builder: Declined — no credit history building this period');}
+      return{type:'warning',title:state.creditCard?'A dangerous default.':'Opportunity passed.',text:state.creditCard?`Minimum-only autopay feels safe — payments are never missed. But any balance carried month-to-month accrues interest at ${Math.round(state.cardAPR*100)}% APR. Over a year of carrying $300, that's ${fmt(Math.round(300*state.cardAPR))} in interest charges. This system works for the bank, not for ${char.charName}.`:`The credit-builder loan would have added history to a thin file. The decision to skip is understandable — but credit doesn't build itself. Delaying costs time, not just opportunity.`};
+     }},
+    {label:()=>state.creditCard?'No autopay — pay manually each month':'Ask more questions before deciding',detail:()=>state.creditCard?'Set a calendar reminder. Pay in full when the statement arrives.':'Research first. Credit-builder loans are legitimate but worth understanding.',tag:'balanced',unavail:()=>null,
+     apply:()=>{
+      if(state.creditCard){state.autopayFull=false;state.score+=5;state.fh+=3;state.goodStreak+=2;state.creditScorePoints+=10;log.push('Payment: Manual full-payment plan — relies on not forgetting');}
+      else{state.creditScorePoints+=5;state.score+=5;log.push('Credit-builder: Researching — decision deferred');}
+      return{type:'ok',title:state.creditCard?'Disciplined — but one forgotten month breaks it.':'Smart to verify.',text:state.creditCard?`${char.charName} is paying manually and in full — the right outcome, but the riskiest system. A forgotten payment or a hectic finals week can break the streak. Autopay for the full balance would deliver the same result without the dependency on memory.`:`Researching credit-builder loans before committing is smart. The key questions: which bureaus do they report to, what are the fees, and what happens if a payment is missed.`};
+     }},
+    {label:()=>state.creditCard?'Use the card but check the balance weekly':'Find a different way to build credit',detail:()=>state.creditCard?'Active monitoring, pay off anything before it accrues interest.':'Credit cards aren\'t the only path.',tag:'savvy',unavail:()=>null,
+     apply:()=>{
+      if(state.creditCard){state.autopayFull=false;state.score+=7;state.fh+=5;state.goodStreak+=3;state.creditScorePoints+=12;log.push('Payment: Weekly balance monitoring + full payment — active management');}
+      else{state.score+=4;log.push('Credit: Exploring alternative credit-building strategies');}
+      return{type:'ok',title:state.creditCard?'Active monitoring works — with discipline.':'Good instinct.',text:state.creditCard?`Checking the balance weekly and paying it off before the due date is a legitimate system. It requires discipline, but ${char.charName} never carries a balance and never pays interest. Many experienced credit users operate this way.`:`Becoming an authorized user on a parent\'s account, a credit-builder loan, or a secured card are all real alternatives to traditional credit cards for building a credit history.`};
+     }}
+   ]
+  },
+  {month:'October · Week 2',title:'The Utilization Problem',noGood:false,
+   situation:()=>{
+    if(!state.creditCard){return `${char.charName} doesn\'t have a credit card yet — but has been paying regular bills on time (phone, subscriptions). This consistent bill-payment history is building a thin credit profile. A secured card offer arrives.`;}
+    const bal=Math.round(state.creditLimit*.55);
+    state.cardBalance=bal;
+    state.utilization=bal/state.creditLimit;
+    return `Two months in. ${char.charName}\'s card has a balance of ${fmt(bal)} — charged across textbooks, a few meals, and a clothing purchase. The credit limit is ${fmt(state.creditLimit)}. That\'s ${Math.round(state.utilization*100)}% utilization — above the 30% threshold that starts hurting the score.`;
+   },
+   context:'Credit utilization is the second-biggest factor in your score. Above 30% hurts. Above 50% hurts significantly. The fix is either paying down the balance or requesting a credit limit increase — or both.',
+   extra:null,
+   options:[
+    {label:'Make an extra payment to bring utilization below 30%',detail:()=>state.creditCard?'Pay down to '+fmt(Math.round(state.creditLimit*.29))+' — puts utilization at 29%.':'Open the secured card to start building a credit file.',tag:'savvy',unavail:()=>null,
+     apply:()=>{
+      if(state.creditCard){
+        const paydown=Math.round(state.cardBalance-state.creditLimit*.29);
+        state.savings-=paydown;state.cardBalance=Math.round(state.creditLimit*.29);state.utilization=0.29;
+        state.creditScorePoints+=15;state.score+=10;state.fh+=6;
+        log.push(`Utilization: Extra payment of ${fmt(paydown)} — utilization down to 29%`);
+        return{type:'ok',title:'Utilization fixed.',text:`${char.charName} paid ${fmt(paydown)} extra to bring the balance to ${fmt(state.cardBalance)}. Utilization: 29% — just inside the healthy zone. This alone can add 10–15 points to the score within the next billing cycle.`};
+      }
+      state.creditCard=true;state.cardType='secured';state.savings-=200;state.creditScorePoints+=8;state.score+=8;
+      log.push('Credit: Opened secured card — began building credit history');
+      return{type:'ok',title:'Credit history begins.',text:`${char.charName} opened a secured card with a $200 deposit. Monthly charges, paid in full, will start adding positive payment history to the credit report. Starting is the hardest part — it\'s done.`};
+     }},
+    {label:'Request a credit limit increase',detail:'Same balance, higher limit — reduces utilization ratio without paying down.',tag:'balanced',unavail:()=>!state.creditCard?'No card to request an increase on.':null,
+     apply:()=>{
+      const newLimit=Math.round(state.creditLimit*1.5);
+      state.creditLimit=newLimit;state.utilization=state.cardBalance/newLimit;
+      state.creditScorePoints+=8;state.score+=6;state.fh+=3;
+      log.push(`Utilization: Requested and received limit increase to ${fmt(newLimit)} — utilization now ${Math.round(state.utilization*100)}%`);
+      return{type:'ok',title:'Limit up, utilization down.',text:`${char.charName} requested a credit limit increase and received ${fmt(newLimit)}. The balance stayed the same — but utilization dropped to ${Math.round(state.utilization*100)}%. A small hard inquiry is the only cost; the utilization benefit typically outweighs it.`};
+     }},
+    {label:'Pay the minimum and let the balance stay',detail:'Minimum payment covers the interest. Utilization stays above 30%.',tag:'risky',unavail:()=>!state.creditCard?'No card.':null,
+     apply:()=>{
+      const interest=Math.round(state.cardBalance*state.cardAPR/12);
+      state.totalInterest+=interest;state.savings-=25;state.cardBalance-=Math.max(0,25-interest);
+      state.creditScorePoints-=10;state.score-=5;state.fh-=3;
+      log.push(`Utilization: Paid minimum only — balance barely moved, interest ${fmt(interest)} charged`);
+      return{type:'danger',title:'High utilization continues.',text:`Minimum payment paid. ${fmt(interest)} in interest charged this month. The balance dropped by only ${fmt(Math.max(0,25-interest))}. Utilization is still above 50%. This pattern, month after month, is exactly how the minimum payment trap works.`};
+     }},
+    {label:'Ignore it — one high month won\'t matter',detail:'Don\'t worry about utilization. It\'ll sort itself out.',tag:'risky',unavail:()=>!state.creditCard?'No card.':null,
+     apply:()=>{
+      state.creditScorePoints-=15;state.score-=8;state.fh-=5;
+      log.push('Utilization: Ignored high utilization — score impact accumulating');
+      return{type:'danger',title:'It does matter — every month.',text:`Credit scores are calculated monthly. A month at 55% utilization is a month with a lower score. For a thin credit file, this impact is proportionally larger. Lenders who check during this period see the high utilization — and it affects approval odds.`};
+     }}
+   ]
+  },
+  {month:'December · Finals Week',title:'The Holiday Crunch',noGood:true,
+   situation:()=>{
+    if(!state.creditCard){return `${char.charName} doesn\'t have a credit card — but a student loan interest charge arrived unexpectedly in December, drawing from savings.`;}
+    const bal=Math.round(state.creditLimit*.65);
+    state.cardBalance=Math.max(state.cardBalance,bal);
+    state.utilization=state.cardBalance/state.creditLimit;
+    const interest=Math.round(state.cardBalance*state.cardAPR/12);
+    return `Finals week. The card balance is at ${fmt(state.cardBalance)} — holiday gifts, end-of-semester expenses, a few too many late-night food orders. Interest this month: ${fmt(interest)}. The full balance due: ${fmt(state.cardBalance)}. Savings are tight. Neither option is comfortable.`;
+   },
+   context:'⚠️ No good option. Paying the minimum keeps money in savings but feeds the interest machine. Paying in full protects the credit score and eliminates interest but strains savings.',
+   extra:null,
+   options:[
+    {label:'Pay the full balance — zero interest, protect the score',detail:()=>state.creditCard?'Cost: '+fmt(state.cardBalance)+' from savings. Benefit: $0 interest, no balance on record.':'Address the surprise charge from savings.',tag:'disciplined',unavail:()=>state.creditCard&&state.savings<state.cardBalance?'Not enough savings to pay in full.':null,
+     apply:()=>{
+      if(state.creditCard){state.savings-=state.cardBalance;state.cardBalance=0;state.utilization=0;state.goodStreak+=1;state.creditScorePoints+=15;state.score+=8;state.fh+=5;log.push(`Holiday: Paid full balance ${fmt(state.cardBalance+state.totalInterest)} — zero interest, score protected`);}
+      else{state.savings-=150;state.score+=5;log.push('Holiday: Paid unexpected charge from savings');}
+      return{type:'ok',title:'Financially right — personally hard.',text:`Full balance paid. Zero interest charged. Credit score protected. Savings took the hit — but the card is clear. This is why an emergency fund matters: the ability to absorb a month like this without going into debt.`};
+     }},
+    {label:'Pay half — compromise between savings and interest',detail:()=>state.creditCard?'Pay '+fmt(Math.round(state.cardBalance/2))+'. Carry the rest. Some interest accrues.':'Split the charge over two months.',tag:'balanced',unavail:()=>null,
+     apply:()=>{
+      if(state.creditCard){const half=Math.round(state.cardBalance/2);const interest=Math.round(half*state.cardAPR/12);state.savings-=half;state.cardBalance=half;state.utilization=half/state.creditLimit;state.totalInterest+=interest;state.creditScorePoints+=5;state.score+=3;log.push(`Holiday: Paid half balance — ${fmt(interest)} interest on carried portion`);}
+      else{state.savings-=75;state.score+=3;log.push('Holiday: Split charge across two months');}
+      return{type:'warning',title:'Reasonable — but interest is real.',text:`Half paid. The remaining balance carries into January at ${Math.round(state.cardAPR*100)}% APR. Interest accrues on the average daily balance. This is how a holiday month can still cost money in February.`};
+     }},
+    {label:'Pay the minimum — keep cash in savings',detail:()=>state.creditCard?'$25 minimum. Rest carries at '+Math.round(state.cardAPR*100)+'% APR.':'Delay addressing the charge.',tag:'risky',unavail:()=>null,
+     apply:()=>{
+      if(state.creditCard){const interest=Math.round(state.cardBalance*state.cardAPR/12);state.totalInterest+=interest;state.savings-=25;state.cardBalance-=Math.max(0,25-interest);state.creditScorePoints-=5;state.score-=3;log.push(`Holiday: Minimum payment only — ${fmt(interest)} interest charged, balance barely moved`);}
+      else{state.score-=3;log.push('Holiday: Delayed addressing charge — postponing problem');}
+      return{type:'danger',title:'Short-term savings, long-term cost.',text:`$25 paid. Balance barely moved after interest. The cash stays in the account — but the interest meter runs on the remaining balance. January will have the same problem, with a slightly higher starting balance.`};
+     }},
+    {label:'Skip the payment entirely this month',detail:'Handle it next paycheck. A late payment is a late payment.',tag:'risky',unavail:()=>null,
+     apply:()=>{
+      state.cardMissedPayment=true;state.creditScorePoints-=55;state.score-=20;state.fh-=12;
+      log.push('Holiday: SKIPPED PAYMENT — missed payment flag, major credit score damage');
+      return{type:'danger',title:'This is the most damaging credit mistake.',text:`${char.charName} skipped a payment. If it goes 30+ days late, a derogatory mark hits the credit report — a potential 50–100 point drop that stays for 7 years. One skipped payment during finals week can follow a person for years. Call the issuer and ask for hardship assistance before missing a payment.`};
+     }}
+   ]
+  },
+  {month:'January · New Semester',title:'The Co-Sign Request',noGood:false,
+   situation:()=>`${char.charName}'s close friend needs a co-signer for a used car loan — $8,000 at 14% APR. The friend doesn't have enough credit history to qualify alone. As a co-signer, ${char.charName} would be equally responsible for every payment.${state.missedPayment?' The existing missed payment on record means co-signing would add another risk layer on top of an already-challenged credit file.':''} The friend promises to never miss a payment.`,
+   context:'Co-signing transfers full legal liability. If your friend misses a payment, your credit score drops. If they default, you owe the entire balance. "They promised" is not financial protection.',
+   extra:null,
+   options:[
+    {label:'Decline — this is too much risk',detail:'Protect your own financial position. Explain the risk honestly.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.score+=10;state.fh+=6;state.creditScorePoints+=5;log.push('Co-sign: Declined — protected own credit from third-party risk');return{type:'ok',title:'The right call for the right reasons.',text:`${char.charName} said no — and explained why. The friend needs their own credit-building path. Co-signing puts ${char.charName}\'s score and financial health at the mercy of someone else\'s behavior. Even the best friendships shouldn\'t carry this kind of financial entanglement at 18.`};}},
+    {label:'Co-sign — they\'re a good friend and it\'s important to them',detail:'Agree to share legal responsibility for the loan.',tag:'risky',unavail:()=>null,
+     apply:()=>{state.cosigned=true;state.creditScorePoints-=10;state.score-=8;state.fh-=5;log.push('Co-sign: Agreed to co-sign $8,000 car loan — full liability accepted');return{type:'danger',title:'A meaningful gesture with serious consequences.',text:`${char.charName} co-signed. The loan now appears on both credit reports. Every payment is tracked on both scores. If the friend misses one month, ${char.charName}\'s score drops too. If they default, ${char.charName} owes $8,000. This is real. The friendship might survive it. The credit record will carry it for years.`};}},
+    {label:'Offer to help them get a secured card instead',detail:'Suggest a path to building credit that doesn\'t require a co-signer.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.score+=8;state.fh+=5;state.creditScorePoints+=5;log.push('Co-sign: Declined but helped friend find credit-building alternative');return{type:'ok',title:'Better for both of you.',text:`${char.charName} declined the co-sign and suggested a secured card with a $200 deposit as a way to start building credit without needing anyone else. The friend builds their own history. ${char.charName}\'s file stays clean. This is the kind of financial advice that actually helps.`};}},
+    {label:'Ask to see their income and payment history first',detail:'Treat this like a financial decision, not just a favor.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{state.score+=6;state.fh+=4;log.push('Co-sign: Asked for financial information before deciding — smart diligence');return{type:'ok',title:'Due diligence before a major decision.',text:`${char.charName} asked to see the friend\'s income, existing debt, and payment history before deciding. This is the right instinct — co-signing is a financial contract, not a favor. After reviewing, the decision is more informed, whatever it turns out to be.`};}}
+   ]
+  },
+  {month:'February · Interest Reveal',title:'The Interest Accumulation',noGood:false,
+   situation:()=>{
+    if(!state.creditCard||state.totalInterest===0){return `${char.charName} has been paying the full balance every month — five months in, zero dollars in interest charged. The card is a free financial tool.`;}
+    return `Five months in. ${char.charName} has been carrying a partial balance since ${state.cardMissedPayment?'missing a payment in December':'the holiday crunch'}. Interest charged to date: ${fmt(state.totalInterest)}. At ${Math.round(state.cardAPR*100)}% APR, the current balance of ${fmt(state.cardBalance)} will cost approximately ${fmt(Math.round(state.cardBalance*state.cardAPR/12))} per month to sit there.`;
+   },
+   context:()=>state.totalInterest===0?'Zero interest is not an accident. It\'s the result of a deliberate system — autopay in full, every month. This is what using a credit card correctly looks like.':'The compound effect of credit card interest is real. Every dollar carried costs more than a dollar.',
+   extra:null,
+   options:[
+    {label:'Pay off the entire remaining balance now',detail:()=>state.creditCard&&state.cardBalance>0?'Clear '+fmt(state.cardBalance)+'. End the interest charges completely.':'Maintain the zero-balance discipline.',tag:'disciplined',unavail:()=>state.creditCard&&state.cardBalance>state.savings?'Not enough savings to pay in full.':null,
+     apply:()=>{
+      if(state.creditCard&&state.cardBalance>0){state.savings-=state.cardBalance;state.cardBalance=0;state.utilization=0;state.creditScorePoints+=12;state.score+=10;state.fh+=7;log.push(`Interest: Paid off full remaining balance ${fmt(state.cardBalance+state.totalInterest)} — interest charges ended`);}
+      else{state.creditScorePoints+=8;state.score+=8;state.fh+=5;log.push('Interest: Maintained zero-balance habit — confirmed discipline');}
+      return{type:'ok',title:state.cardBalance>0?'Balance cleared. Interest meter stopped.':'Five months, zero interest. This is how it\'s done.',text:state.cardBalance>0?`${char.charName} cleared the balance. The interest charges stop immediately. The ${fmt(state.totalInterest)} already paid is gone — but it stops growing. The lesson: carrying a balance is expensive, and ending it is worth the short-term savings hit.`:`A perfect first half of the year. No interest, no missed payments, credit history building cleanly. This is exactly what responsible credit card use looks like.`};
+     }},
+    {label:'Continue minimum payments — momentum matters',detail:'Keep the same approach. Slowly chip away at the balance.',tag:'risky',unavail:()=>!state.creditCard||state.cardBalance===0?'No balance to pay down.':null,
+     apply:()=>{const interest=Math.round(state.cardBalance*state.cardAPR/12);state.totalInterest+=interest;state.score-=5;state.fh-=3;log.push(`Interest: Continued minimum payments — ${fmt(interest)} more interest charged`);return{type:'warning',title:'Another month, more interest.',text:`${fmt(interest)} charged this month. The balance dropped by ${fmt(Math.max(0,25-interest))}. At this rate, the balance will take months to clear — with significantly more interest paid along the way than the original purchases cost.`};}},
+    {label:'Call the credit card company about the interest rate',detail:'Request a rate reduction. Issuers often agree for good customers.',tag:'savvy',unavail:()=>!state.creditCard||state.cardBalance===0?'No balance and no interest — nothing to negotiate.':null,
+     apply:()=>{const reduction=0.04;const newAPR=state.cardAPR-reduction;state.cardAPR=newAPR;state.score+=7;state.fh+=5;state.creditScorePoints+=5;log.push(`Interest: Called issuer — rate reduced by 4% to ${Math.round(newAPR*100)}% APR`);return{type:'ok',title:'The call that most people never make.',text:`${char.charName} called the issuer and asked for a rate reduction. Because of consistent payments, the request was granted — a 4% reduction. That\'s real money on a carried balance. This call takes five minutes and most people never make it.`};}},
+    {label:'Open a 0% intro APR card and transfer the balance',detail:'Move the balance to a card with 0% for 12 months. Pay no interest during that window.',tag:'balanced',unavail:()=>!state.creditCard||state.cardBalance===0?'No balance to transfer.':null,
+     apply:()=>{state.creditScorePoints-=3;state.score+=5;state.fh+=4;log.push('Interest: Balance transfer to 0% intro APR card — buying time to pay without interest');return{type:'ok',title:'Smart move — with a deadline.',text:`${char.charName} moved the balance to a 0% intro APR card. No interest charges for 12 months — as long as the balance is paid off before the intro period ends. If it\'s not, the rate typically jumps to 25%+. This works. It requires discipline to finish what was started.`};}}
+   ]
+  },
+  {month:'April · Spring',title:'Checking the Score',noGood:false,
+   situation:()=>`Seven months of credit history. ${char.charName} checks their credit score for the first time using a free service. The number reflects everything — the card choices, the payment history, the utilization decisions, and the missed payment history (if any) from last summer.`,
+   context:'Checking your own credit score is a soft inquiry — it does not affect your score. Free monitoring is available through most banks, credit card issuers, and services like Credit Karma. You should check at minimum annually.',
+   extra:null,
+   options:[
+    {label:'Set up free credit score monitoring',detail:'Most major banks and cards offer this free. Set an alert for significant changes.',tag:'savvy',unavail:()=>null,
+     apply:()=>{state.monitoringSetup=true;state.creditScorePoints+=5;state.score+=10;state.fh+=7;log.push('Score: Set up credit monitoring — proactive score tracking established');return{type:'ok',title:'Proactive and free.',text:`${char.charName} set up credit score monitoring through their bank or card issuer. Alerts for significant score changes, new accounts, and hard inquiries are now enabled. Fraud gets caught early. Changes get noticed. This costs nothing and protects everything.`};}},
+    {label:'Review the full credit report for errors',detail:'Free annually at AnnualCreditReport.com. Errors on reports are common and disputable.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{state.creditScorePoints+=8;state.score+=8;state.fh+=5;log.push('Score: Pulled full credit report — reviewed for errors, dispute-ready');return{type:'ok',title:'One of the most valuable 30 minutes in personal finance.',text:`${char.charName} pulled the full credit report from AnnualCreditReport.com. One account showed an incorrect late payment — already disputed. Errors on credit reports are more common than people realize, and they\'re disputable. This review is worth doing annually.`};}},
+    {label:'Use the score as a benchmark and set a goal',detail:'Current score is what it is. Set a specific target for 12 months from now.',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.creditScorePoints+=5;state.score+=6;state.fh+=4;log.push('Score: Set credit score improvement goal — benchmark established');return{type:'ok',title:'Goals change behavior.',text:`${char.charName} wrote down the current score and set a target for next year. Goals make the abstract concrete. Every missed payment, every high utilization month, and every positive streak now has a number to point toward.`};}},
+    {label:'Check it once and move on — nothing to do about it anyway',detail:'The score is what it is. Life goes on.',tag:'neutral',unavail:()=>null,
+     apply:()=>{state.score+=3;log.push('Score: Checked score once — no action plan or monitoring set up');return{type:'warning',title:'Awareness without action.',text:`${char.charName} saw the number. Good. But credit scores are dynamic — they change month to month based on activity. Checking once gives a snapshot. Setting up monitoring gives a continuous picture. The number is useful; knowing how it moves is more useful.`};}}
+   ]
+  },
+  {month:'May · End of Freshman Year',title:'Year-End Credit Assessment',noGood:false,
+   situation:()=>{
+    let est=650+state.creditScorePoints+(state.missedPayment?0:10);
+    est=clamp(est,520,780);
+    state._estScore=est;
+    const trend=est>=670?'on track for "Good" territory':est>=620?'in "Fair" range with room to grow':'below average — recovery is the priority';
+    return `Freshman year is over. ${char.charName}\'s credit history is now seven months old. Based on the decisions made this year, the estimated credit score is around ${est} — ${trend}. One more decision before year two: what does the credit strategy look like going forward?`;
+   },
+   context:'The habits formed in the first year of credit either compound into strength or dig a hole. This final round is about committing to a plan for year two.',
+   extra:null,
+   options:[
+    {label:'Commit to paying in full every month — no exceptions',detail:'The single most powerful credit habit. Zero interest, positive payment history, perfect record.',tag:'disciplined',unavail:()=>null,
+     apply:()=>{state.creditScorePoints+=15;state.score+=12;state.fh+=8;log.push('Year-end: Committed to full-balance payment every month — year 2 plan locked');return{type:'ok',title:'The foundation is set.',text:`${char.charName} commits to one rule: pay the full statement balance by the due date, every month. This single habit eliminates interest, builds payment history, and keeps utilization in check. Everything else in credit management is a footnote to this.`};}},
+    {label:'Request a credit limit increase to improve the utilization ratio',detail:'Higher limit, same spending = lower utilization = better score.',tag:'savvy',unavail:()=>!state.creditCard?'No card to request an increase on.':null,
+     apply:()=>{state.creditLimit=Math.round(state.creditLimit*1.3);state.utilization=state.cardBalance/state.creditLimit;state.creditScorePoints+=8;state.score+=8;state.fh+=5;log.push(`Year-end: Requested limit increase to ${fmt(state.creditLimit)} — lower utilization ratio`);return{type:'ok',title:'Structural improvement.',text:`Credit limit increased to ${fmt(state.creditLimit)}. If spending stays the same, utilization drops proportionally. This is a legitimate strategy — as long as the higher limit doesn\'t become an invitation to carry a larger balance.`};}},
+    {label:'Add another credit account to improve credit mix',detail:'A student loan, a second card, or a credit-builder loan. Mix matters (10% of score).',tag:'balanced',unavail:()=>null,
+     apply:()=>{state.creditScorePoints+=6;state.score+=6;state.fh+=4;log.push('Year-end: Added second credit account to improve credit mix');return{type:'ok',title:'Diversification — with caution.',text:`${char.charName} added another account type to the credit file. Credit mix is worth 10% of the FICO score. The key: only open accounts that serve a real purpose. A credit account opened just to improve mix — with no real use — often creates more temptation than benefit.`};}},
+    {label:'Focus on rebuilding if the year was rough — patience first',detail:'If there were missed payments or high utilization, the fix is time and consistency.',tag:'cautious',unavail:()=>null,
+     apply:()=>{state.creditScorePoints+=5;state.score+=5;state.fh+=4;log.push('Year-end: Committed to patient rebuild strategy — consistency as the priority');return{type:'ok',title:'Recovery is a plan, not a hope.',text:`${char.charName} acknowledges the rough patches and commits to consistency: pay on time, keep utilization below 30%, and wait. Credit scores improve slowly and recover even more slowly after damage. Patience plus consistency is the only real path.`};}}
+   ]
+  }
+];
+
+function startSim(){show('phase-sim');updateSticky('Round 1 of 8');updateDash();showRound(0);}
+
+function showRound(n){
+  currentRound=n;
+  const r=ROUNDS[n];
+  updateSticky('Round '+(n+1)+' of '+ROUNDS.length);
+  updateDash();
+  hide('consequence-card');show('round-card');
+  const ctx=typeof r.context==='function'?r.context():r.context;
+  const extraHTML=typeof r.extra==='function'?r.extra():r.extra||'';
+  let optsHTML='';
+  r.options.forEach((opt,i)=>{
+    const um=opt.unavail();
+    const dis=um?'disabled':'';
+    const detail=typeof opt.detail==='function'?opt.detail():opt.detail;
+    const dTxt=um?`<div class="odetail opt-det" style="color:#999;font-style:italic">${um}</div>`:`<div class="odetail opt-det">${detail}</div>`;
+    const lbl=typeof opt.label==='function'?opt.label():opt.label;
+    optsHTML+=`<button class="obtn opt" id="ob-${n}-${i}" ${dis}><div class="otag tag-${um?'unavailable':opt.tag}">${um?'UNAVAILABLE':opt.tag.toUpperCase()}</div><div class="olabel">${lbl}</div>${dTxt}</button>`;
+  });
+  const ngBanner=r.noGood?'<div class="nogood"><strong>⚠️ No good option this round.</strong> Every choice has a cost. Pick the one with the best long-term logic and explain your reasoning.</div>':'';
+  $('round-card').innerHTML=`<div class="rhdr"><div class="rbadge">${n+1}</div><div><div class="rmonth">${r.month}</div><div class="rtitle-el" id="rtitle">${r.title}</div></div></div>${ngBanner}<div class="situation">${r.situation()}</div>${extraHTML}<div class="ctxbox"><strong>Context:</strong> ${ctx}</div><div class="olist">${optsHTML}</div>`;
+  r.options.forEach((opt,i)=>{
+    const btn=$('ob-'+n+'-'+i);
+    if(btn&&!btn.disabled)btn.onclick=()=>pick(n,i);
+  });
+}
+
+function pick(rIdx,oIdx){
+  const r=ROUNDS[rIdx];
+  const result=r.options[oIdx].apply();
+  r.options.forEach((_,i)=>{
+    const b=$('ob-'+rIdx+'-'+i);
+    if(b){b.disabled=true;b.style.opacity=i===oIdx?'1':'0.35';}
+  });
+  const cc=$('consequence-card');
+  $('con-banner').className='cbanner '+result.type;
+  $('con-title').textContent=result.title;
+  $('con-text').textContent=result.text;
+  cc.style.display='block';
+  genSave();show('save-panel');
+  const nb=$('next-btn');
+  const isLast=rIdx===ROUNDS.length-1;
+  nb.textContent=isLast?'See My Results →':'Continue →';
+  nb.onclick=isLast?showFinal:()=>showRound(rIdx+1);
+  try{cc.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
+}
+
+function genSave(){
+  $('save-out').value=buildSave();
+  const cb=$('save-copy-btn');cb.style.display='inline-block';
+  $('save-gen-btn').onclick=()=>{$('save-out').value=buildSave();cb.style.display='inline-block';};
+  cb.onclick=()=>{navigator.clipboard.writeText($('save-out').value).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('save-out').select();document.execCommand('copy');});};
+}
+
+function buildSave(){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  return['=== LESSON 5 PROGRESS SAVE ===',`Date: ${now}`,`Student: ${char.studentName}`,`Character: ${char.charName} | Tier ${char.tier} — ${char.tierLabel}`,`Round: ${currentRound+1} of ${ROUNDS.length}`,'--- STATUS ---',`Savings: ${fmt(state.savings)}`,`Card: ${state.cardType||'none'}, Balance: ${fmt(state.cardBalance)}`,`Interest Paid: ${fmt(state.totalInterest)}`,`Score: ${state.score}`,'--- LOG ---',...log.map((l,i)=>`${i+1}. ${l}`)].join('\n');
+}
+
+function showFinal(){
+  hide('phase-sim');show('phase-final');
+  const fc=$('final-card');if(fc)fc.style.display='block';
+  const rc=$('round-card');if(rc)rc.innerHTML='';
+  document.querySelectorAll('.ref-cn').forEach(el=>el.textContent=char.charName);
+  const sc=clamp(state.score,0,100);
+  const estScore=state._estScore||clamp(650+state.creditScorePoints,520,780);
+  let scoreLabel,scoreBand,scoreTc;
+  if(estScore>=740){scoreLabel='Very Good';scoreBand='Strong foundation. Keep the habits consistent.';scoreTc='#1B5E1B';}
+  else if(estScore>=670){scoreLabel='Good';scoreBand='On track. One more year of this gets into Very Good territory.';scoreTc='#1565A0';}
+  else if(estScore>=620){scoreLabel='Fair';scoreBand='Working credit history with some setbacks. Consistency from here matters most.';scoreTc='#8B6914';}
+  else{scoreLabel='Needs Work';scoreBand='Significant damage this year. Recovery is slow but real — it starts with the next on-time payment.';scoreTc='#7A0000';}
+  let tn,td,tc;
+  if(sc>=80){tn='Credit Literate';td='Smart decisions throughout. You understand how scores are built, how cards work, and what to protect.';tc='#1B5E1B';}
+  else if(sc>=60){tn='Getting There';td:'Good instincts with some costly moments. The habits are forming — keep refining.';tc='#8B6914';}
+  else if(sc>=40){tn='Hard Lessons';td:'Some expensive decisions. The concepts are there — the patterns need to change.';tc='#C45A00';}
+  else{tn='Starting Over';td:'Major credit damage this year. Understanding why is the first step.';tc='#7A0000';}
+  fc.innerHTML=`<div class="fslabel">Final Score</div><div class="fsnum" id="final-score">${sc}</div><div class="fsname" style="color:${tc}">${tn}</div><div class="fsdesc">${td}</div><div class="fstats"><div class="fstat"><div class="fstat-label">Est. Credit Score</div><div class="fstat-val">${estScore} — <span style="color:${scoreTc}">${scoreLabel}</span></div></div><div class="fstat"><div class="fstat-label">Total Interest Paid</div><div class="fstat-val">${fmt(state.totalInterest)}</div></div><div class="fstat"><div class="fstat-label">Card Balance</div><div class="fstat-val">${fmt(state.cardBalance)}</div></div></div>`;
+  $('f-log').innerHTML=log.map((l,i)=>`<div class="logitem">${i+1}. ${l}</div>`).join('');
+  $('export-gen-btn').onclick=function(){
+    const txt=buildExport(estScore);
+    $('export-out').value=txt;
+    const cb=$('export-copy-btn');cb.style.display='inline-block';
+    try{
+      localStorage.setItem('fs_student_name',char.studentName);
+      localStorage.setItem('fs_character_name',char.charName);
+      localStorage.setItem('fs_tier',char.tier);
+      localStorage.setItem('fs_tier_label',char.tierLabel);
+      localStorage.setItem('fs_savings',state.savings);
+      localStorage.setItem('fs_fh',state.fh);
+      localStorage.setItem('fs_missed_payment',state.missedPayment);
+      localStorage.setItem('fs_has_ef',state.hasEF);
+      localStorage.setItem('fs_credit_score',estScore);
+      localStorage.setItem('fs_card_type',state.cardType);
+      localStorage.setItem('fs_card_balance',state.cardBalance);
+      localStorage.setItem('fs_card_missed',state.cardMissedPayment);
+      localStorage.setItem('fs_total_interest',state.totalInterest);
+      localStorage.setItem('fs_cosigned',state.cosigned);
+      localStorage.setItem('fs_passport',txt);
+      localStorage.setItem('fs_lesson_05_complete','true');
+    }catch(e){}
+    cb.onclick=()=>{navigator.clipboard.writeText(txt).then(()=>{cb.textContent='✓ Copied!';setTimeout(()=>cb.textContent='📋 Copy to Clipboard',2000);}).catch(()=>{$('export-out').select();document.execCommand('copy');});};
+  };
+  try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
+}
+
+function buildExport(estScore){
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const r1=$('ref1').value||'[No response]';
+  const r2=$('ref2').value||'[No response]';
+  const r3=$('ref3').value||'[No response]';
+  return[
+    '╔══════════════════════════════════════════════╗',
+    '║   FINANCIAL FOUNDATIONS — CHARACTER PASSPORT  ║',
+    '╚══════════════════════════════════════════════╝',
+    '',`STUDENT: ${char.studentName}`,`DATE: ${now}`,'',
+    '--- CHARACTER ---',`Name: ${char.charName}`,`Tier: ${char.tier} — ${char.tierLabel}`,'',
+    '--- FINANCES ---',
+    `Weekly Gross: ${fmt(TIERS[char.tier]?TIERS[char.tier].income:175)}`,
+    `Current Savings: ${fmt(state.savings)}`,
+    `Financial Health: ${state.fh}/100`,
+    `Missed Payment (original): ${state.missedPayment?'YES':'No'}`,
+    `Missed Card Payment: ${state.cardMissedPayment?'YES — significant credit damage':'No'}`,
+    `Card Type: ${state.cardType||'None'}`,
+    `Card Balance: ${fmt(state.cardBalance)}`,
+    `Total Interest Paid: ${fmt(state.totalInterest)}`,
+    `Co-signed a Loan: ${state.cosigned?'YES — liability on record':'No'}`,
+    `Credit Monitoring: ${state.monitoringSetup?'YES':'No'}`,'',
+    '--- LESSON 5 RESULTS ---',
+    `Final Score: ${clamp(state.score,0,100)}/100`,
+    `Estimated Credit Score: ${estScore||'N/A'}`,'',
+    '--- DECISION LOG ---',...log.map((l,i)=>`${i+1}. ${l}`),'',
+    '--- REFLECTION ---',`Q1: ${r1}`,`Q2: ${r2}`,`Q3: ${r3}`,'',
+    '--- LESSON STATUS ---',
+    '✓ Lesson 1 — Budgeting & Cash Flow: COMPLETE',
+    '✓ Lesson 2 — Your First Paycheck: COMPLETE',
+    '✓ Lesson 3 — Careers & Earning Potential: COMPLETE',
+    '✓ Lesson 4 — Banking & Your Safety Net: COMPLETE',
+    '✓ Lesson 5 — Credit: Scores & Cards: COMPLETE',
+    '  Lesson 6 — Debt: Good, Bad & Student Loans: Pending',
+    '  Lesson 7 — Inflation & Investing: Pending',
+    '  Lesson 8 — Insurance: Pending',
+    '  Lesson 9 — The True Cost of a Car: Pending',
+    '  Lesson 10 — Renting vs. Buying: Pending','',
+    '══════════════════════════════════════════════',
+    'Paste this block at the top of your Google Doc.',
+    '══════════════════════════════════════════════'
+  ].join('\n');
+}
+</script>
+</body>
+</html>
